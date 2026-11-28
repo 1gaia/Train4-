@@ -11,6 +11,13 @@ namespace LineFour.Streets
         readonly List<Vector3> vertices = new();
         readonly List<Vector2> uvs = new();
         readonly List<int> indices = new();
+        readonly List<Color> colors = new();
+        StreetMesh road;
+        StreetMesh lod;
+        public StreetMesh Lod => lod ??= new StreetMesh();
+        public bool HasLod => lod != null;
+        public StreetMesh Road => road ??= new StreetMesh();
+        public bool HasRoad => road != null;
         Vector3 offset;
         public void Origin(float x, float z) => offset = new Vector3(x, 0, z);
 
@@ -19,6 +26,9 @@ namespace LineFour.Streets
             int start = vertices.Count;
             vertices.Add(a + offset); vertices.Add(b + offset);
             vertices.Add(c + offset); vertices.Add(d + offset);
+            float floor = Mathf.Max(a.y,b.y,c.y,d.y) <= .1f &&
+                Vector3.Cross(b-a,c-a).normalized.y > .8f ? (tile==4?.25f:tile==48?.5f:tile==490?.75f:0) : 0;
+            for(int i=0;i<4;i++) colors.Add(new Color(floor,0,0,1));
             float u = (tile % 16) / 16f, v = 1 - (tile / 16 + 1) / 32f;
             const float pad = .00065f;
             uvs.Add(new Vector2(u + pad, v + pad)); uvs.Add(new Vector2(u + pad, v + .03125f - pad));
@@ -51,9 +61,7 @@ namespace LineFour.Streets
         {
             Origin(0,0);
             Solid(-length/2, -.175f, -4.75f, length/2, -.025f, 12.4f, 4, 490);
-            Solid(-length/2, -.175f,-8.3f,length/2,-.12f,-4.75f,4,48);
-            for(float x=-length/2+2;x<length/2-2;x+=8)
-                Solid(x,-.12f,-7.98f,x+3,-.10f,-7.90f,12,12);
+            // The carriageway is now a continuous route sweep, including alley gaps.
         }
 
         public void Building(System.Random rng, Architecture form, float width, float depth,
@@ -61,6 +69,7 @@ namespace LineFour.Streets
         {
             float l=-width/2, r=width/2, floor=2.65f+(float)rng.NextDouble()*.8f;
             float crown=3.65f+(floors-1)*floor;
+            Lod.Solid(l,0,0,r,crown,depth,wall,roof:492);
             float inset=form==Architecture.Arcade?1.45f:0;
             int trim = new[]{6,9,5,12}[rng.Next(4)];
             Solid(l,0,inset,r,3.65f,depth,wall,trim);
@@ -163,6 +172,7 @@ namespace LineFour.Streets
         {
             var mesh=new Mesh { name=name };
             mesh.SetVertices(vertices);mesh.SetUVs(0,uvs);mesh.SetTriangles(indices,0);
+            mesh.SetColors(colors);
             mesh.RecalculateNormals();mesh.RecalculateBounds();
             return mesh;
         }

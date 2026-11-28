@@ -13,12 +13,18 @@ namespace LineFour.Oido
         };
         [SerializeField, Min(.3f)] float sleeperSpacing = .6f;
         [SerializeField] TextAsset mappedTrack;
+        [SerializeField] TextAsset precisionDefinition;
+        [SerializeField] GameObject precisionRailStrip;
+        [SerializeField] TextAsset oidoJeongwangForward;
+        [SerializeField] TextAsset oidoJeongwangReverse;
+        [SerializeField] TextAsset blenderUpgrade;
         [SerializeField] Material foundation;
         [SerializeField] Material ballast;
         [SerializeField] Material rail;
         [SerializeField] Material sleeper;
 
-        public TrackPath Build() => new TrackPath(knots, Mathf.Max(.3f, sleeperSpacing), mappedTrack);
+        public TrackPath Build() => new TrackPath(knots, Mathf.Max(.3f, sleeperSpacing), mappedTrack,
+            Resources.Load<TextAsset>("Line4Elevation"), precisionDefinition, precisionRailStrip, oidoJeongwangForward, oidoJeongwangReverse, blenderUpgrade);
         internal Material[] Materials => new[] { foundation, ballast, rail, sleeper };
     }
 
@@ -40,6 +46,8 @@ namespace LineFour.Oido
     {
         public const float ParallelOffset = 5.3f;
         public const float SourceStart = -260;
+        internal float AuthoredEndSource => Upgrade?.EndSource ?? AuthoredOido?.EndSource ?? SourceStart;
+        public float GeneratedTrackStart => TravelAt(AuthoredEndSource);
         public static float SourceEnd => RouteSchedule.Stops[RouteSchedule.Stops.Length - 1] + 150;
         const float SampleStep = .5f;
         const float StretchStart = 60;
@@ -52,6 +60,19 @@ namespace LineFour.Oido
         readonly TrackFrame arrival;
         readonly Quaternion inverseArrival;
         readonly MappedTrack mapped;
+        readonly float upgradeGroundDatum;
+        TrackElevation elevation;
+        OidoStationTracks stationTracks;
+        internal RouteSurfaceLayout SurfaceLayout;
+        internal Vector2[] RestoredRailRanges = Array.Empty<Vector2>();
+        internal AuthoredOidoApproach AuthoredOido { get; }
+        internal AuthoredRouteChain Upgrade { get; }
+        internal OidoStationTracks StationTracks => HasMappedTrack && !UsesPrecisionStations ? stationTracks ??= new OidoStationTracks(this) : null;
+        internal GameObject PrecisionRailStrip { get; }
+        public bool UsesPrecisionStations { get; }
+        public float PrecisionRailStart { get; }
+        public float PrecisionRailEnd { get; }
+        internal float PrecisionAnsanHeight { get; }
         TrackStructures structures;
         public bool HasMappedTrack => mapped != null;
         public TrackStructures Structures => structures ??= new TrackStructures(this);
@@ -60,7 +81,16 @@ namespace LineFour.Oido
         public float FirstCurveEnd { get; }
         public float SleeperSpacing { get; }
 
-        public TrackPath(Vector3[] points, float sleeperSpacing = .6f, TextAsset mappedTrack = null)
+        public bool TryGetAuthoredOidoPlacement(out Vector3 position, out Quaternion rotation)
+        {
+            position = AuthoredOido?.ModelPosition ?? Vector3.zero;
+            rotation = AuthoredOido?.ModelRotation ?? Quaternion.identity;
+            return AuthoredOido != null;
+        }
+
+        public TrackPath(Vector3[] points, float sleeperSpacing = .6f, TextAsset mappedTrack = null,
+            TextAsset elevationData = null, TextAsset precisionDefinition = null, GameObject precisionRailStrip = null,
+            TextAsset oidoJeongwangForward = null, TextAsset oidoJeongwangReverse = null, TextAsset blenderUpgrade = null)
         {
             SleeperSpacing = Mathf.Max(.3f, sleeperSpacing);
             var knots = new List<Vector3> { Vector3.zero };
@@ -77,23 +107,65 @@ namespace LineFour.Oido
             Vector3 direction = knots[knots.Count - 1] - knots[knots.Count - 2];
             bool level = Mathf.Abs(direction.y) < .001f;
             direction.y = 0;
-            SampleSpline(knots, Vector3.forward, direction.sqrMagnitude > .01f ? direction.normalized : Vector3.forward, level,
-                out approachDistance, out approachFrames);
+            if (oidoJeongwangForward)
+            {
+                AuthoredOido = new AuthoredOidoApproach(oidoJeongwangForward, oidoJeongwangReverse);
+                approachDistance = AuthoredOido.Distances;
+                approachFrames = AuthoredOido.Frames;
+            }
+            else
+                SampleSpline(knots, Vector3.forward, direction.sqrMagnitude > .01f ? direction.normalized : Vector3.forward, level,
+                    out approachDistance, out approachFrames);
             approachParallelDistance = ParallelDistances(approachFrames);
             double parallelLength = approachParallelDistance[approachParallelDistance.Length - 1];
             arrival = approachFrames[approachFrames.Length - 1];
             inverseArrival = Quaternion.Inverse(arrival.Rotation);
             FirstCurveStart = FindTurn(false);
             FirstCurveEnd = FindTurn(true);
+            if (blenderUpgrade)
+            {
+                Upgrade = new AuthoredRouteChain(blenderUpgrade);
+                int station = Upgrade.LastStation;
+                var stop = Upgrade.Frame(Upgrade.StopDistance(station));
+                float lift = TrackElevation.OriginalHeightAt(elevationData, Upgrade.EndSource);
+                var planar = new TrackFrame(stop.Position - Vector3.up * lift, stop.Rotation);
+                upgradeGroundDatum = planar.Position.y;
+                mapped = MappedTrack.Read(mappedTrack, planar, Upgrade.StopDistance(station), Upgrade.StopDistance(station, true), false, station);
+                if (mapped == null) throw new FormatException("BlenderUpgrade requires the existing route beyond Gojan.");
+                elevation = new TrackElevation(this, elevationData, resumeSource: Upgrade.EndSource);
+                UsesPrecisionStations = true;
+                return;
+            }
             try
             {
-                mapped = MappedTrack.Read(mappedTrack, arrival, FirstLength, (float)parallelLength);
+                mapped = MappedTrack.Read(mappedTrack, arrival, FirstLength, (float)parallelLength, precisionDefinition);
             }
             catch (FormatException error)
             {
                 Debug.LogWarning(error.Message);
             }
-            if (mapped != null) return;
+            if (mapped != null)
+            {
+                if (precisionDefinition)
+                {
+                    var definition = JsonUtility.FromJson<PrecisionDefinition>(precisionDefinition.text);
+                    if (definition?.grades == null || definition.grades.Length < 4)
+                        throw new FormatException("The precision rail strip requires a matched elevation profile.");
+                    PrecisionRailStrip = precisionRailStrip;
+                    UsesPrecisionStations = true;
+                    var grades = definition.grades;
+                    PrecisionAnsanHeight = grades[grades.Length - 1].height;
+                    elevation = new TrackElevation(this, elevationData,
+                        Array.ConvertAll(grades, sample => new Vector2(sample.distance, sample.height)));
+                    float start = PlanTravelAt(RouteSchedule.Stops[2]);
+                    float end = PlanTravelAt(RouteSchedule.Stops[3]);
+                    PrecisionRailStart = elevation.TravelAt(start + grades[1].distance, false);
+                    float arrivalStraight = grades[grades.Length - 1].distance - grades[grades.Length - 2].distance;
+                    PrecisionRailEnd = elevation.TravelAt(end - arrivalStraight, false);
+                }
+                else if (elevationData) elevation = new TrackElevation(this, elevationData);
+                return;
+            }
 
             float firstStop = RouteSchedule.Stops[1];
             int samples = Mathf.RoundToInt((SourceEnd - firstStop) / SampleStep) + 1;
@@ -113,6 +185,9 @@ namespace LineFour.Oido
                 previous = current;
             }
         }
+
+        [Serializable] sealed class PrecisionDefinition { public Grade[] grades; }
+        [Serializable] sealed class Grade { public float distance, height; }
 
         internal static float[] ParallelDistances(TrackFrame[] frames)
         {
@@ -192,6 +267,22 @@ namespace LineFour.Oido
 
         public TrackFrame Frame(float source)
         {
+            if (Upgrade != null && source <= Upgrade.EndSource) return Upgrade.Frame(Upgrade.TravelAt(source, false));
+            var frame = PlanFrame(source);
+            return elevation != null ? elevation.Apply(frame, source) : frame;
+        }
+
+        internal TrackFrame PlanFrame(float source)
+        {
+            if (Upgrade != null && source < Upgrade.EndSource)
+            {
+                var frame = Upgrade.Frame(Upgrade.TravelAt(source, false));
+                var position = frame.Position;
+                position.y = upgradeGroundDatum;
+                var forward = frame.Rotation * Vector3.forward;
+                forward.y = 0;
+                return new TrackFrame(position, Quaternion.LookRotation(forward));
+            }
             if (source <= 0) return new TrackFrame(Vector3.forward * source, Quaternion.identity);
             float firstStop = RouteSchedule.Stops[1];
             if (source < firstStop) return ApproachFrame(FirstTravel(source));
@@ -222,11 +313,24 @@ namespace LineFour.Oido
         public TrackFrame OutboundTransform =>
             new TrackFrame(arrival.Position - arrival.Rotation * Vector3.forward * RouteSchedule.Stops[1], arrival.Rotation);
 
-        internal Vector3 SceneryPoint(Vector3 original)
+        internal Vector3 SceneryPoint(Vector3 original, bool followElevation = true)
         {
             if (mapped == null && original.z >= RouteSchedule.Stops[1]) return OutboundFrame(original.z).Point(original.x, original.y);
-            return inverseArrival * (Frame(original.z).Point(original.x, original.y) - OutboundTransform.Position);
+            var frame = followElevation ? Frame(original.z) : PlanFrame(original.z);
+            return inverseArrival * (frame.Point(original.x, original.y) - OutboundTransform.Position);
         }
+
+        internal TrackFrame SceneryFrame(float source, bool followElevation)
+        {
+            if (mapped == null && source >= RouteSchedule.Stops[1]) return OutboundFrame(source);
+            var frame=followElevation?Frame(source):PlanFrame(source);
+            return new TrackFrame(inverseArrival*(frame.Position-OutboundTransform.Position),inverseArrival*frame.Rotation);
+        }
+
+        public float ElevationAt(float source) => elevation?.HeightAt(source) ?? 0;
+        internal bool ElevatedAt(float source) => elevation != null && elevation.Contains(source);
+        internal float ElevationStart => elevation?.Start ?? 0;
+        internal float ElevationEnd => elevation?.End ?? 0;
 
         internal static int Section(float source)
         {
@@ -276,6 +380,13 @@ namespace LineFour.Oido
 
         public float TravelAt(float source, bool parallel = false)
         {
+            float flat = PlanTravelAt(source, parallel);
+            return elevation != null ? elevation.TravelAt(flat, parallel) : flat;
+        }
+
+        internal float PlanTravelAt(float source, bool parallel = false)
+        {
+            if (Upgrade != null && source <= Upgrade.EndSource) return Upgrade.TravelAt(source, parallel);
             if (source <= 0) return source;
             float firstStop = RouteSchedule.Stops[1];
             if (source < firstStop)
@@ -293,6 +404,13 @@ namespace LineFour.Oido
 
         public float SourceAt(float travel, bool parallel = false)
         {
+            float flat = elevation != null ? elevation.PlanAt(travel, parallel) : travel;
+            return PlanSourceAt(flat, parallel);
+        }
+
+        internal float PlanSourceAt(float travel, bool parallel = false)
+        {
+            if (Upgrade != null && travel <= Upgrade.End(parallel)) return Upgrade.SourceAt(travel, parallel);
             if (travel <= 0) return travel;
             float firstLength = parallel ? approachParallelDistance[approachParallelDistance.Length - 1] : FirstLength;
             if (travel < firstLength) return FirstSource(parallel
@@ -310,20 +428,37 @@ namespace LineFour.Oido
 
         public TrackFrame AtTravel(float travel, bool parallel = false)
         {
+            float flat = elevation != null ? elevation.PlanAt(travel, parallel) : travel;
+            if (Upgrade != null && flat <= Upgrade.End(parallel)) return Upgrade.Frame(flat, parallel);
+            var frame = PlanAtTravel(flat, parallel);
+            return elevation != null ? elevation.Apply(frame, PlanSourceAt(flat, parallel)) : frame;
+        }
+
+        internal TrackFrame PlanAtTravel(float travel, bool parallel = false)
+        {
+            if (Upgrade != null && travel <= Upgrade.End(parallel)) return Upgrade.Frame(travel, parallel);
             TrackFrame frame;
             if (travel > 0 && travel < (parallel ? approachParallelDistance[approachParallelDistance.Length - 1] : FirstLength))
                 frame = ApproachFrame(parallel ? InterpolateDistance(travel, approachParallelDistance, approachDistance) : travel);
             else if (mapped != null && travel >= (parallel ? approachParallelDistance[approachParallelDistance.Length - 1] : FirstLength))
                 frame = mapped.AtTravel(travel, parallel);
             else
-                frame = Frame(SourceAt(travel, parallel));
-            return parallel ? new TrackFrame(frame.Point(ParallelOffset, 0), frame.Rotation) : frame;
+                frame = PlanFrame(PlanSourceAt(travel, parallel));
+            return parallel ? new TrackFrame(frame.Point(ParallelOffsetAtSource(PlanSourceAt(travel, true)), 0), frame.Rotation) : frame;
         }
+
+        internal float ParallelOffsetAtSource(float source) => Upgrade?.ParallelOffsetAt(source) ?? AuthoredOido?.ParallelOffsetAt(source) ?? ParallelOffset;
+
+        internal bool PlatformOnRight(int station) => Upgrade != null && station <= Upgrade.LastStation
+            ? Upgrade.OpensRight(station) : station == 0 && UsesPrecisionStations;
 
         internal bool TryMappedCurve(float travel, float warningDistance, float trainLength, out float remaining)
         {
             remaining = 0;
-            return mapped != null && mapped.TryCurve(travel, warningDistance, trainLength, out remaining);
+            float flat = elevation != null ? elevation.PlanAt(travel, false) : travel;
+            bool found = mapped != null && mapped.TryCurve(flat, warningDistance, trainLength, out remaining);
+            if (found && elevation != null) remaining = elevation.TravelAt(flat + remaining, false) - travel;
+            return found;
         }
     }
 }

@@ -17,6 +17,7 @@ namespace LineFour.Oido.EditorTools
 
         void OnEnable()
         {
+            if(RouteScenePreview.Enabled)section=RouteScenePreview.Section;
             SceneView.duringSceneGui += DrawPreview;
             Undo.undoRedoPerformed += Refresh;
         }
@@ -29,6 +30,7 @@ namespace LineFour.Oido.EditorTools
 
         public override void OnInspectorGUI()
         {
+            if(RouteScenePreview.Enabled&&section!=RouteScenePreview.Section){section=RouteScenePreview.Section;railLines=sleeperLines=null;}
             using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
             {
                 if (DrawDefaultInspector()) Refresh();
@@ -42,7 +44,20 @@ namespace LineFour.Oido.EditorTools
                 if (selected != section)
                 {
                     section = selected;
+                    if(RouteScenePreview.Enabled)RouteScenePreview.SetSection(section);
                     Refresh();
+                }
+                if (GUILayout.Button("선로 전방 보기"))
+                {
+                    var view = SceneView.lastActiveSceneView;
+                    if (view)
+                    {
+                        var path=((TrackAlignment)target).Build();
+                        var frame=path.Frame(RouteSchedule.Stops[section]+38);
+                        var focus = RouteScenePreview.Enabled?frame.Point(0,2.9f):new Vector3(0,2.9f,RouteSchedule.Stops[section]+38);
+                        view.in2DMode = false;
+                        view.LookAt(focus,RouteScenePreview.Enabled?frame.Rotation:Quaternion.identity,18,false);
+                    }
                 }
                 if (GUILayout.Button("Frame selected section"))
                 {
@@ -54,8 +69,14 @@ namespace LineFour.Oido.EditorTools
                         bounds.Encapsulate(path.AtTravel(s).Position);
                     bounds.Encapsulate(path.AtTravel(to).Position);
                     var view = SceneView.lastActiveSceneView;
-                    if (view) view.LookAt(bounds.center, Quaternion.Euler(90, 0, 0),
-                        Mathf.Max(bounds.size.x, bounds.size.z) * .69f, true);
+                    if (view)
+                    {
+                        Vector3 direction = path.AtTravel(to).Position - path.AtTravel(from).Position;
+                        float yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg - 25;
+                        view.in2DMode = false;
+                        view.LookAt(bounds.center, Quaternion.Euler(30, yaw, 0),
+                            Mathf.Max(bounds.size.x, bounds.size.z) * .69f, false);
+                    }
                 }
             }
         }
@@ -64,6 +85,7 @@ namespace LineFour.Oido.EditorTools
         {
             railLines = sleeperLines = null;
             CurveRoute.ResetPath();
+            if(RouteScenePreview.Enabled)RouteScenePreview.Invalidate();
             SceneView.RepaintAll();
         }
 

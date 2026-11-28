@@ -1,0 +1,24 @@
+{
+  "unit": "metre",
+  "scope": "Map this route root into one neighboring route frame. Use one copy of the shared station.",
+  "links": [
+    {
+      "neighbor_asset": "Line4_Ansan_Singil_Route_v1",
+      "shared_station": "Ansan",
+      "blender_new_root_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "blender_new_root_yaw_rad": 0.0,
+      "unity_new_root_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unity_new_root_yaw_deg": -0.0,
+      "marker_positions_compared": 14,
+      "max_marker_error_m": 0.0
+    }
+  ]
+}

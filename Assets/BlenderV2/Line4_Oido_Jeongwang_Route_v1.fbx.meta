@@ -1,0 +1,706 @@
+fileFormatVersion: 2
+guid: 9ebe9a207461a334db25b60ce848f841
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jeongwang_district_brick
+    second: {fileID: 2100000, guid: 53a34bfcaaf2e0545b7a2dc2706d7ec8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jeongwang_district_cream
+    second: {fileID: 2100000, guid: 2b5d627a441ea1c41a77330c4bed3143, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jeongwang_district_gray
+    second: {fileID: 2100000, guid: 27e908058e3186547b7cf407c66e1926, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jeongwang_district_green
+    second: {fileID: 2100000, guid: 7068738f6638f484cb234b274562a128, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jeongwang_district_pastel
+    second: {fileID: 2100000, guid: 9d851d47654cb7440a15fa42b3b2518b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jeongwang_district_plaster
+    second: {fileID: 2100000, guid: 7f32ed50de8a748448c784a8785c23b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Jeongwang_district_service_roof
+    second: {fileID: 2100000, guid: 5e05265b8892f7c49ac02a67897bcffb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_PlatformPolishedTile
+    second: {fileID: 2100000, guid: 68138be63cf0ea74c9d2e7bae74cfb37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_eave_cyan
+    second: {fileID: 2100000, guid: 33f6d67e92190f94797d3511a0d013db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_psd_silver
+    second: {fileID: 2100000, guid: 23fbe207663c71344a4ed4bdd76754b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_psd_white
+    second: {fileID: 2100000, guid: 0776b726771487d41af9351b997fc2d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_rib_yellow
+    second: {fileID: 2100000, guid: b6cdd912be2c2cb44b5ae69c52bcfed7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_roof_polycarb
+    second: {fileID: 2100000, guid: 935212700310bc1458779c7fa6883ef0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_roof_polycarb_matte
+    second: {fileID: 2100000, guid: b04d267739c619d40b6c2178502a01d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_roof_red
+    second: {fileID: 2100000, guid: 33a31c806a11c6c4887db5959a9a3be3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_roof_teal
+    second: {fileID: 2100000, guid: a8a91917d5629f342868ab516f694fcf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_side_glass
+    second: {fileID: 2100000, guid: 8d8f5f9fae8a161429cc7185481a052c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_truss
+    second: {fileID: 2100000, guid: fdaef7e35aedd0c49a78b80fa9f2643c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JW_jw_wall_tile
+    second: {fileID: 2100000, guid: 51de525642624df49a1a45794588c76c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JeongwangLettering_Ivory
+    second: {fileID: 2100000, guid: 6e9662e84303aa0498254d21d8505120, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_JeongwangLettering_Navy
+    second: {fileID: 2100000, guid: c1d53b88a2d05f342b7351a47b59c7b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_asphalt
+    second: {fileID: 2100000, guid: 7df98aa90b9c79c409e6f079065ad8a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_ballast
+    second: {fileID: 2100000, guid: 2ed9c5124c203fa4ba8afef2547fb2e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_blue
+    second: {fileID: 2100000, guid: 1c612feb5a2a0d24e85ecc71fa4e55d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_bronze
+    second: {fileID: 2100000, guid: b1fcf04a9e51c73459e0e53c4e6e9ff2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_concrete
+    second: {fileID: 2100000, guid: ddee8a8c7d5ad834c9df1a193669b2e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_dark
+    second: {fileID: 2100000, guid: e5a53ee6e6899434f818f28ee3684eb7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_display
+    second: {fileID: 2100000, guid: fc339f673231f0e4197925090f79d044, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_facade
+    second: {fileID: 2100000, guid: 85b29d32934ce424090e00660442c74e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_facade_shadow
+    second: {fileID: 2100000, guid: 2ab44d48474c74e4798e38a7bca755d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_fastener
+    second: {fileID: 2100000, guid: 51d43c6e8874c8746bc4562df10066e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_foliage_card
+    second: {fileID: 2100000, guid: 1fdf55fe6bd525140b20ff07a3ee8d7c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_galvanized
+    second: {fileID: 2100000, guid: 6a705a75550d40748b43f23c78d9c6e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_glass
+    second: {fileID: 2100000, guid: bca1d4fd87bbc04439fda69a618fe6ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_green
+    second: {fileID: 2100000, guid: a3234328337c40b48b88e2d372905a35, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_ground
+    second: {fileID: 2100000, guid: e3cea3c6f4758b04b9b8670a2a6405ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_led_amber
+    second: {fileID: 2100000, guid: de00c13bb9b22004897e5bb26b5f26c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_light
+    second: {fileID: 2100000, guid: dd16423a9da5eed4c97aa6488da7c10e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_line4
+    second: {fileID: 2100000, guid: 7ea71a0a4134b654783c2d6dbf705f4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_muted
+    second: {fileID: 2100000, guid: 30fe51dc7719f574cb75dd4a1d8a5c57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_paving
+    second: {fileID: 2100000, guid: 0a7a459227ca87a4e9083dd5939ec31e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_psd_powder
+    second: {fileID: 2100000, guid: 68329c111f03b5a4bbdc2065c48469a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_rail
+    second: {fileID: 2100000, guid: a7b7dca88c41b84439783a9263cf7f6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_rail_web
+    second: {fileID: 2100000, guid: 6ffb3d5930257184e876fdf0334d8258, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_red
+    second: {fileID: 2100000, guid: 3f3c995081f1c51468a25272ac389d8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_roof
+    second: {fileID: 2100000, guid: b7e439fc301d5494c8313b3f42633dc5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_roof_panel
+    second: {fileID: 2100000, guid: 3fe9d4540ac865a468d45186b97cc514, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_bark
+    second: {fileID: 2100000, guid: b456bffcf585756469c01a977b47c6df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_field
+    second: {fileID: 2100000, guid: fc67074188c18024587a3fbc42efedef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_leaf_0
+    second: {fileID: 2100000, guid: 27428979c4dc23a4fac9f3c4d075eaf5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_leaf_1
+    second: {fileID: 2100000, guid: b0267378dfd747044bc150f43ccf8b41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_meadow
+    second: {fileID: 2100000, guid: d8f98a45fd71c3b45ac27454a9ae5d59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_roof
+    second: {fileID: 2100000, guid: bb525605b76e06646a7befd56f229fff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_subgrade
+    second: {fileID: 2100000, guid: 7a5a5559e04fd3d4184660ff5c80fa59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_wall_silver
+    second: {fileID: 2100000, guid: f3de8c6219966d949a490533c68cca63, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_wall_stone
+    second: {fileID: 2100000, guid: dd39e572a0a00bb4f9efbb48684a2630, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_route_wall_warm
+    second: {fileID: 2100000, guid: 5abd22b6349efa941985b759d30be881, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_sign
+    second: {fileID: 2100000, guid: 50988176312d8484baaaa08ea87b12f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_sign_atlas_0
+    second: {fileID: 2100000, guid: 6783a58d2e9d1d34183a961981981838, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_sign_atlas_1
+    second: {fileID: 2100000, guid: 1e6701bdfebbbce48aebf456df33cfe9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_sleeper
+    second: {fileID: 2100000, guid: 0bcee91f68053a546b050be7578a6bb8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_steel
+    second: {fileID: 2100000, guid: ac89434e2d5a77d48a114babc9d10c1c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_tactile
+    second: {fileID: 2100000, guid: 4abc6ae47b5fe9f46a2572d8d68d0da8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_tile
+    second: {fileID: 2100000, guid: d7300715a5185854599014a5fb8d2736, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_white
+    second: {fileID: 2100000, guid: 0370edaf95c893047ab9449367ca9ab4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_window_dark
+    second: {fileID: 2100000, guid: 169f7cb100a176a498087ec29da6c784, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_wood
+    second: {fileID: 2100000, guid: ca95021b0a125aa4da3e0448aa769e20, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Line4_yellow
+    second: {fileID: 2100000, guid: 5b3fb297fe2e71b45a12ca68fb24686a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_asphalt
+    second: {fileID: 2100000, guid: 6580f4d7ec4858b4e92ec0d43268d6be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_ballast
+    second: {fileID: 2100000, guid: e889f229c046ba94d99043acaaf5555c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_blue
+    second: {fileID: 2100000, guid: ab8c02e789499a3409bd4e7d5faa88e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_brick
+    second: {fileID: 2100000, guid: 2923b14333b785743994e1ff411012f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_canopy_mint
+    second: {fileID: 2100000, guid: ecd1c4c4820cb5443b1bfd405cd27049, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_column_gray
+    second: {fileID: 2100000, guid: 3d8687c708ddb864db8e9f60f53da0fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_column_orange
+    second: {fileID: 2100000, guid: 19025373768dabb4ebba766cbead3ded, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_concrete
+    second: {fileID: 2100000, guid: ed13065ccb0b99c429961810974adb30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_dark
+    second: {fileID: 2100000, guid: 863c60fedd6caff448b861b16c0cd5e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_display
+    second: {fileID: 2100000, guid: 43248d627a840e1448ce4afa00f33604, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_entrance_copper
+    second: {fileID: 2100000, guid: c05b2969abf8a914cb9bfe9389c22342, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_environment_roof
+    second: {fileID: 2100000, guid: e03c0e0b1268f7849af57319b42bed8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_environment_wall_cool
+    second: {fileID: 2100000, guid: c230f07ede3a3b24786bf92eda29f8fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_environment_wall_light
+    second: {fileID: 2100000, guid: 5aae59a5ce98f4247862a214b7653f30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_environment_wall_warm
+    second: {fileID: 2100000, guid: 48b5059d9851ea04683347337666324a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_facade
+    second: {fileID: 2100000, guid: d03cf3ba87fae3c4aa7df6f298a104d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_facade_glass
+    second: {fileID: 2100000, guid: 58137925d5070354ca8760422408e9b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_facade_shadow
+    second: {fileID: 2100000, guid: ba84b79cdd80b29489af49c785ddd996, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_fastener
+    second: {fileID: 2100000, guid: 85def8fd5a6cada4495dc7a97b68f01a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_foliage_card
+    second: {fileID: 2100000, guid: ccb472a9bd4102d46b03732d18f29e98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_galvanized
+    second: {fileID: 2100000, guid: 5c5316cfda74e8e42a292405106dbe89, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_glass
+    second: {fileID: 2100000, guid: cfc132e7316823d46831b217e768c1ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_green
+    second: {fileID: 2100000, guid: 5396c915bae60e042a6af08642dc8a92, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_ground
+    second: {fileID: 2100000, guid: 2453bba7665a1c949a7a993ef597f7df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_light
+    second: {fileID: 2100000, guid: a031557cb1971bf46ab793d20926995a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_line4
+    second: {fileID: 2100000, guid: 2438fca0f829a044285a037c842799a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_louver_cream
+    second: {fileID: 2100000, guid: 8234ebf22ca61db4d94ea62f739c34d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_muted
+    second: {fileID: 2100000, guid: 7490ec7c5bad8334ea3fc2cfad23f622, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_paving
+    second: {fileID: 2100000, guid: f0a537d95e4cd9444b21d404006eace7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_perforated_white
+    second: {fileID: 2100000, guid: 04e0a85dd57f3eb4196370db0c634bdf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_psd_powder
+    second: {fileID: 2100000, guid: 8d6ba5b9da3a9094e92a350c3f3d84b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_rail
+    second: {fileID: 2100000, guid: 196a7263324212546a64266b3851f645, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_rail_web
+    second: {fileID: 2100000, guid: c559dbcd8c7209742ab0f31782d1ba4e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_red
+    second: {fileID: 2100000, guid: c9aa55c823d0a7e44a71b289eaf5b737, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_road_marking
+    second: {fileID: 2100000, guid: a4fbf13f7953f2d4790914c133913fed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_roof
+    second: {fileID: 2100000, guid: 48afd43fd9f5aae4aa870d68a622face, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_roof_panel
+    second: {fileID: 2100000, guid: 9f12aa3b5579b5743850c696204e667f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_rubber
+    second: {fileID: 2100000, guid: eab91850dd514e740b2a03ca977f227b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_sign
+    second: {fileID: 2100000, guid: 2de1378f92c88b94f93d9e4fb3951968, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_sign_atlas_0
+    second: {fileID: 2100000, guid: 66b772d6c785e2d4e822f73bf6ae5849, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_sign_atlas_1
+    second: {fileID: 2100000, guid: 0aa344dda8652bc47a458c41d0e1d375, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_signal_red
+    second: {fileID: 2100000, guid: a18f4f9ed3b454c419622ddeb404b8be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_sleeper
+    second: {fileID: 2100000, guid: 72f9f7921bad4364a97a248cac0554e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_steel
+    second: {fileID: 2100000, guid: 26f80cc6fbd41cc4da6255cb5444bec0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_tactile
+    second: {fileID: 2100000, guid: f9422e2ca6aae4a4e896136fdd8228f0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_tile
+    second: {fileID: 2100000, guid: 322aa9316c4514445bda39f2b341b851, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_white
+    second: {fileID: 2100000, guid: 937d3c90dfdb6804786355452558ec6b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_window_dark
+    second: {fileID: 2100000, guid: 61a62682738500846ae11c592fca1043, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_wood
+    second: {fileID: 2100000, guid: 0d3af81c48c42964b9ec50395a40dc76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oido_yellow
+    second: {fileID: 2100000, guid: f3da0c43b70957749b31e669707dc348, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 1
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

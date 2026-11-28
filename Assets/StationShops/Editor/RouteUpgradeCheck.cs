@@ -117,6 +117,61 @@ public static class RouteUpgradeCheck {
         Check(structures.AtTravel(between(48,.9f))==TrackStructure.Tunnel,"Onam approach tunnel");
     }
 
+    public static void CheckElevatedStations(){
+        var path=CurveRoute.Path;
+        float[] heights={4.845f,4.645f,5.345f};
+        for(int i=4;i<=6;i++){
+            float stop=RouteSchedule.Stops[i];
+            foreach(float offset in new[]{-280f,-205f,0f,70f}){
+                var frame=path.Frame(stop+offset);
+                Check(Mathf.Abs(frame.Position.y-heights[i-4])<.002f,"Level elevated station "+i);
+                Check(Mathf.Abs((frame.Rotation*Vector3.forward).y)<.0001f,"Level platform tangent");
+                Check(path.Structures.AtTravel(path.TravelAt(stop+offset))==TrackStructure.Bridge,"Elevated structure classification");
+            }
+            var other=path.AtTravel(path.TravelAt(stop,true),true);
+            Check(Vector3.Distance(other.Position,path.Frame(stop).Point(5.3f,0))<.025f,"Parallel elevated track position");
+        }
+        foreach(bool parallel in new[]{false,true}){
+            float first=path.TravelAt(1980,parallel),last=path.TravelAt(4030,parallel);
+            float maxGrade=0;
+            for(float at=first;at<last-.6f;at+=.6f){
+                var a=path.AtTravel(at,parallel);var b=path.AtTravel(at+.6f,parallel);
+                Check(Mathf.Abs(Vector3.Distance(a.Position,b.Position)-.6f)<.008f,"Sleeper pitch on vertical profile");
+                maxGrade=Mathf.Max(maxGrade,Mathf.Abs((a.Rotation*Vector3.forward).y));
+                Check(Mathf.Abs(path.TravelAt(path.SourceAt(at,parallel),parallel)-at)<.025f,"3D distance round trip");
+            }
+            Check(maxGrade>.001f && maxGrade<.035f,"Smooth grade into elevated stations");
+        }
+        Check(path.Frame(1979).Position.y==0 && path.Frame(4031).Position.y==0,"Vertical profile joins original route");
+    }
+
+    public static void CheckOidoStationTracks(){
+        var path=CurveRoute.Path;
+        var mesh=TrackMesh.Build(path,-30,-20,out var origin);
+        try{
+            var points=mesh.vertices;
+            var heads=mesh.GetTriangles(2).Select(i=>points[i]+origin)
+                .Where(p=>Mathf.Abs(p.z+30)<.001f && Mathf.Abs(p.y-TrackMesh.RailTop)<.001f)
+                .Select(p=>p.x).Distinct().OrderBy(x=>x).ToArray();
+            Check(heads.Length==16,"Oido has four tracks and eight rails");
+            float[] centers={-8.34f,0,5.3f,13.64f};
+            for(int i=0;i<4;i++){
+                Check(Mathf.Abs((heads[i*4]+heads[i*4+3])*.5f-centers[i])<.001f,"Oido platform track center");
+                Check(Mathf.Abs(heads[i*4+2]-heads[i*4+1]-1.435f)<.001f,"Gauge of every Oido track");
+            }
+            var sleepers=mesh.GetTriangles(3).Select(i=>points[i]+origin).ToArray();
+            Check(sleepers.All(p=>p.y<=TrackMesh.RailSeat+.0001f),"Oido sleepers remain below rails");
+        }finally{Object.DestroyImmediate(mesh);}
+        var joined=TrackMesh.Build(path,270,280,out _);
+        try{
+            // Both auxiliary curves end before the first large map curve.
+            var ordinary=new TrackPath(new[]{Vector3.zero,Vector3.forward*620});
+            var reference=TrackMesh.Build(ordinary,270,280,out _);
+            try{Check(joined.GetTriangles(2).Length==reference.GetTriangles(2).Length,"Oido auxiliary tracks join the two-track route");}
+            finally{Object.DestroyImmediate(reference);}
+        }finally{Object.DestroyImmediate(joined);}
+    }
+
     static void Tick(){
         int stage=SessionState.GetInt("RouteCheck",0);
         if(stage==0||!EditorApplication.isPlaying||Time.frameCount<Math.Max(25,frame))return;
@@ -128,6 +183,8 @@ public static class RouteUpgradeCheck {
                 CheckTrackGeometry();
                 CheckMappedTrack();
                 CheckMappedStructures();
+                CheckElevatedStations();
+                CheckOidoStationTracks();
                 foreach(var s in RouteSchedule.Stops){
                     var across=CurveRoute.Map(new Vector3(5.3f,0,s))-CurveRoute.Map(new Vector3(0,0,s));
                     Check(Vector3.Distance(across,CurveRoute.Heading(s)*Vector3.right*5.3f)<.01f,"Station alignment");

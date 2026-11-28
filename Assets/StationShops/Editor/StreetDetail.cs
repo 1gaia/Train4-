@@ -114,6 +114,7 @@ namespace LineFour.Streets
         public void CityTower(float width,float depth,int floors,Random rng,int sign)
         {
             float l=-width/2,r=width/2;
+            Lod.Solid(l,0,0,r,5+floors*2.85f,depth,6,491);
             Solid(l,0,0,r,5,depth,6,491);
             Panel(l+.25f,.3f,r-.25f,3.6f,-.025f,495+rng.Next(4));
             Panel(l+.4f,3.65f,r-.4f,4.75f,-.035f,sign);
@@ -142,6 +143,7 @@ namespace LineFour.Streets
         public void Apartment(float w,float d,int floors,int finish)
         {
             float l=-w/2,r=w/2,h=floors*2.84f;
+            Lod.Solid(l,0,0,r,h,d,finish,491);
             Solid(l,0,0,r,h,d,finish,491);
             int bays=Mathf.Max(3,Mathf.RoundToInt(w/3f));
             for(int i=0;i<floors;i++){

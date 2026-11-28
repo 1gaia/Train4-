@@ -18,3 +18,4 @@
 *.pfx
 .DS_Store
 Thumbs.db
+/Backups/

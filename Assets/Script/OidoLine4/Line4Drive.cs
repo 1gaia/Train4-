@@ -8,7 +8,7 @@ namespace LineFour.Oido
         public static readonly float[] Stops = RouteSchedule.Stops;
         public static readonly string[] Names = RouteSchedule.Names;
         public const float Tolerance=4;
-        public const float MaxSpeed = 18;
+        public const float MaxSpeed = 100f / 3.6f;
         public bool CurveBraking { get; private set; }
         internal bool[] ScreenDoorStops;
         float stopError;
@@ -220,13 +220,15 @@ namespace LineFour.Oido
             run.Step(Time.deltaTime,power,brake,emergency);
             float weight=100*Mathf.SmoothStep(0,1,run.DoorTravel);
             if(weight!=lastDoorWeight) {
-                for(int i=0;i<doorCars.Length;i++) doorCars[i].SetBlendShapeWeight(platformShapes[i],weight);
                 // Closing the last few millimeters can advance the target to the next station.
                 if (weight > 0 && lastDoorWeight <= 0)
                 {
                     movingScreenDoors = run.Target < screenDoors.Length ? screenDoors[run.Target] : null;
                     screenDoorDirection = CurveRoute.Heading(RunState.Stops[run.Target]) * Vector3.forward;
+                    openingRight = CurveRoute.Path.PlatformOnRight(run.Target);
                 }
+                for (int i = 0; i < doorCars.Length; i++)
+                    doorCars[i].SetBlendShapeWeight(openingRight ? 1 - platformShapes[i] : platformShapes[i], weight);
                 if (movingScreenDoors) movingScreenDoors.SetOpening(weight / 100f, screenDoorDirection);
                 if (weight == 0) movingScreenDoors = null;
                 lastDoorWeight=weight;
@@ -240,6 +242,7 @@ namespace LineFour.Oido
         }
 
         Vector3 saloonEye=new Vector3(0,2.82f,-5.4f);
+        bool openingRight;
         float orbitDistance=42;
         void Walk(Vector2 input,float dt)
         {

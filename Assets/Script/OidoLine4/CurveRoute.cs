@@ -41,39 +41,96 @@ namespace LineFour.Oido
         public static bool TryCurveLimit(float source, out float remaining, out int limitKmh) =>
             TryCurveLimitAtTravel(Path.TravelAt(source), out remaining, out limitKmh);
 
-        internal static bool TryCurveLimitAtTravel(float travel, out float remaining, out int limitKmh)
+
+        static int GetCurveSpeed(float radius)
         {
+            if (radius < 200f) return 40;
+            if (radius < 400f) return 55;
+            if (radius < 600f) return 70;
+            if (radius < 800f) return 80;
+
+            return 100;
+        }
+
+        static float GetCurveRadius(TrackPath path, float travel)
+        {
+            const float halfWindow = 25f;
+
+            float a = Mathf.Max(0f, travel - halfWindow);
+            float b = travel + halfWindow;
+
+            Vector3 forwardA =
+                path.AtTravel(a).Rotation * Vector3.forward;
+
+            Vector3 forwardB =
+                path.AtTravel(b).Rotation * Vector3.forward;
+
+            forwardA.y = 0f;
+            forwardB.y = 0f;
+
+            if (forwardA.sqrMagnitude < 0.0001f ||
+                forwardB.sqrMagnitude < 0.0001f)
+                return float.PositiveInfinity;
+
+            float angle = Vector3.Angle(forwardA, forwardB)
+                          * Mathf.Deg2Rad;
+
+            if (angle < 0.0001f)
+                return float.PositiveInfinity;
+
+            return (b - a) / angle;
+        }
+
+        internal static bool TryCurveLimitAtTravel(
+            float travel,
+            out float remaining,
+            out int limitKmh)
+        {
+            const float lookAhead = 450f;
+            const float sampleStep = 20f;
+            const float deceleration = 0.8f;
+
             TrackPath path = Path;
-            float toFirstCurve = path.FirstCurveStart - travel;
-            if (path.FirstCurveEnd > path.FirstCurveStart && travel <= path.FirstCurveEnd + TrainLength && toFirstCurve <= WarningDistance)
+
+            float bestAllowed = float.PositiveInfinity;
+
+            remaining = 0f;
+            limitKmh = 0;
+
+            for (float ahead = -TrainLength;
+                 ahead <= lookAhead;
+                 ahead += sampleStep)
             {
-                remaining = toFirstCurve;
-                limitKmh = 40;
-                return true;
-            }
-            if (path.HasMappedTrack)
-            {
-                bool hasCurve = path.TryMappedCurve(travel, WarningDistance, TrainLength, out remaining);
-                limitKmh = hasCurve ? 45 : 0;
-                return hasCurve;
+                float sample = travel + ahead;
+
+                if (sample < 0f)
+                    continue;
+
+                float radius = GetCurveRadius(path, sample);
+                int limit = GetCurveSpeed(radius);
+
+                if (limit >= 100)
+                    continue;
+
+                float distance = Mathf.Max(0f, ahead - 25f);
+                float speed = limit / 3.6f;
+
+                float allowed = Mathf.Sqrt(
+                    speed * speed +
+                    2f * deceleration * distance
+                );
+
+                if (allowed < bestAllowed)
+                {
+                    bestAllowed = allowed;
+                    remaining = distance;
+                    limitKmh = limit;
+                }
             }
 
-            int first = Mathf.Max(1, TrackPath.Section(path.SourceAt(travel - TrainLength)));
-            int last = Mathf.Min(RouteSchedule.Stops.Length - 2, TrackPath.Section(path.SourceAt(travel + WarningDistance)));
-            for (int section = first; section <= last; section++)
-            {
-                TrackPath.LaterCurveBounds(section, out float start, out float end);
-                start = path.TravelAt(start);
-                end = path.TravelAt(end);
-                if (travel > end + TrainLength || start - travel > WarningDistance) continue;
-                remaining = start - travel;
-                limitKmh = 45;
-                return true;
-            }
-            remaining = 0;
-            limitKmh = 0;
-            return false;
+            return limitKmh > 0;
         }
+
 
         public void Prepare(Line4Drive drive)
         {
@@ -83,6 +140,7 @@ namespace LineFour.Oido
             bool generateTrack = materials != null && Array.TrueForAll(materials, material => material);
             TrackFrame outbound = Path.OutboundTransform;
             Vector3 nose = drive.consist.position;
+            RouteSceneGeometry.PrepareLayout(Path, drive.gameObject.scene);
             foreach (var group in drive.consist.GetComponentsInChildren<LODGroup>())
                 cars.Add(new Car { Lod = group, Center = group.transform.position - nose, RestRotation = group.transform.rotation });
             cars.Sort((a, b) => b.Center.z.CompareTo(a.Center.z));
@@ -105,74 +163,48 @@ namespace LineFour.Oido
             {
                 if (root == drive.gameObject || root == drive.consist.gameObject || root == drive.cabCamera.gameObject || root.GetComponent<Light>())
                     continue;
+                if (root.GetComponent<AuthoredOidoRoute>()) continue;
                 bool routeRoot = root.name == "Oido - Geumjeong" || root.name == "Geumjeong - Jinjeop";
                 foreach (var filter in root.GetComponentsInChildren<MeshFilter>(true))
                 {
-                    if (generateTrack && Path.Structures.HasMapData && IsLegacyCorridor(filter))
+                    if (!filter.gameObject.activeInHierarchy) continue;
+                    if (generateTrack && Path.Structures.HasMapData && RouteSceneGeometry.IsLegacyCorridor(filter))
                     {
                         filter.GetComponent<MeshRenderer>().enabled = false;
                         continue;
                     }
-                    if (generateTrack && routeRoot && IsLegacyTrack(filter))
+                    if (generateTrack && routeRoot && RouteSceneGeometry.IsLegacyTrack(filter))
                     {
                         filter.GetComponent<MeshRenderer>().enabled = false;
                         continue;
                     }
-                    WarpMesh(filter);
+                    WarpMesh(filter, root.name != "역세권 상가");
                 }
                 // Preserve the authored local transforms used by screen doors and station assets.
                 var t = root.transform;
                 t.SetPositionAndRotation(outbound.Position + outbound.Rotation * t.position, outbound.Rotation * t.rotation);
+                // Running rails must remain visible independently from station distance culling.
+                if (routeRoot)
+                    foreach (var rail in root.GetComponentsInChildren<AuthoredRailSection>())
+                        if (rail.TryGetRange(Path, out _)) rail.transform.SetParent(t, true);
+                foreach(var lod in root.GetComponentsInChildren<LODGroup>(true)){
+                    if(!lod.enabled)continue;
+                    float size=lod.size;lod.RecalculateBounds();lod.size=root.name=="역세권 상가"?25:size;
+                }
             }
             if (generateTrack) railway = new RailwayTrack(Path, transform, materials);
             ShowTrack(nose.z, drive.cabCamera.farClipPlane);
             PlaceTrain(nose);
+            if(!drive.GetComponent<RouteStationVisibility>())drive.gameObject.AddComponent<RouteStationVisibility>();
+            if(RouteVisualStyle.Load()&&!drive.cabCamera.GetComponent<RouteImageGrade>())drive.cabCamera.gameObject.AddComponent<RouteImageGrade>();
         }
-
-        static bool IsLegacyTrack(MeshFilter filter) =>
-            (filter.name.StartsWith("Track_", StringComparison.Ordinal) ||
-             filter.name.StartsWith("Track ", StringComparison.Ordinal)) && filter.GetComponent<MeshRenderer>();
-
-        static bool IsLegacyCorridor(MeshFilter filter) =>
-            (filter.name == "TunnelShared" || filter.name.StartsWith("Tunnel ", StringComparison.Ordinal) ||
-             filter.name == "Tunnel equipment" || filter.name == "Open railway" ||
-             filter.name.StartsWith("Wayside_", StringComparison.Ordinal) || filter.name.StartsWith("Wayside ", StringComparison.Ordinal))
-            && filter.GetComponent<MeshRenderer>();
 
         public void ShowTrack(float source, float viewDistance) => railway?.ShowAround(source, viewDistance);
 
-        void WarpMesh(MeshFilter filter)
+        void WarpMesh(MeshFilter filter, bool followElevation)
         {
-            var source = filter.sharedMesh;
-            if (!source || !source.isReadable) return;
-            if (filter.TryGetComponent<MeshRenderer>(out var renderer) && !renderer.enabled) return;
-            var localToWorld = filter.transform.localToWorldMatrix;
-            var worldToLocal = filter.transform.worldToLocalMatrix;
-            if (Path.HasMappedTrack && (filter.name.StartsWith("Tunnel ", StringComparison.Ordinal) ||
-                filter.name == "TunnelShared" || filter.name == "Open railway"))
-            {
-                Mesh corridor = SceneryWarp.Corridor(Path, source, localToWorld, worldToLocal);
-                filter.sharedMesh = corridor;
-                generated.Add(corridor);
-                return;
-            }
-            var points = source.vertices;
-            bool changed = false;
-            for (int i = 0; i < points.Length; i++)
-            {
-                Vector3 world = localToWorld.MultiplyPoint3x4(points[i]);
-                Vector3 curved = Path.SceneryPoint(world);
-                if ((world - curved).sqrMagnitude > .000001f) changed = true;
-                points[i] = worldToLocal.MultiplyPoint3x4(curved);
-            }
-            if (!changed) return;
-            var mesh = Instantiate(source);
-            mesh.name = source.name + " curved";
-            mesh.vertices = points;
-            mesh.RecalculateNormals();
-            mesh.RecalculateBounds();
-            filter.sharedMesh = mesh;
-            generated.Add(mesh);
+            var mesh=RouteSceneGeometry.Apply(Path,filter,followElevation);
+            if(mesh)generated.Add(mesh);
         }
 
         public void PlaceTrain(Vector3 nose)

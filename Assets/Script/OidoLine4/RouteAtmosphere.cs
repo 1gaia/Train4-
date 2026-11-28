@@ -27,6 +27,7 @@ namespace LineFour.Oido
             drive=GetComponent<Line4Drive>();
             foreach(var light in FindObjectsByType<Light>(FindObjectsSortMode.None))
                 if(light.type==LightType.Directional){sun=light;break;}
+            if(sun){sun.shadows=LightShadows.Soft;sun.shadowStrength=.8f;sun.shadowBias=.025f;sun.shadowNormalBias=.18f;sun.shadowCustomResolution=2048;}
             cabin=new GameObject("Cab and saloon lighting",typeof(Light)).GetComponent<Light>();
             cabin.transform.SetParent(drive.cabCamera.transform,false);cabin.transform.localPosition=new Vector3(0,.55f,-.25f);
             cabin.type=LightType.Point;cabin.range=8;cabin.color=new Color(1,.92f,.77f);cabin.shadows=LightShadows.None;
@@ -35,9 +36,6 @@ namespace LineFour.Oido
             for(int i=0;i<street.Length;i++){
                 var light=new GameObject("Street lighting "+i,typeof(Light)).GetComponent<Light>();
                 light.type=LightType.Point;light.range=19;light.color=new Color(1,.76f,.43f);light.shadows=LightShadows.None;
-                var bulb=GameObject.CreatePrimitive(PrimitiveType.Sphere);Destroy(bulb.GetComponent<Collider>());
-                bulb.transform.SetParent(light.transform,false);bulb.transform.localScale=Vector3.one*.17f;
-                bulb.GetComponent<Renderer>().sharedMaterial=lamp;
                 street[i]=light;
             }
             sky=new Material(Shader.Find("LineFour/Changing Sky"));RenderSettings.skybox=sky;
@@ -81,7 +79,7 @@ namespace LineFour.Oido
             if(sun){
                 sun.transform.rotation=Quaternion.Euler(phase*360,phase*35-35,0);
                 sun.color=Color.Lerp(new Color(1,.36f,.16f),new Color(1,.94f,.81f),Mathf.Clamp01(altitude*3));
-                sun.intensity=Mathf.Lerp(.05f,1.12f,Daylight)*(1-cloud*.62f);
+                sun.intensity=Mathf.Lerp(.04f,.95f,Daylight)*(1-cloud*.62f);
             }
             RenderSettings.ambientSkyColor=Color.Lerp(new Color(.055f,.075f,.15f),new Color(.60f,.69f,.80f),Daylight);
             RenderSettings.ambientEquatorColor=Color.Lerp(new Color(.055f,.065f,.10f),new Color(.43f,.47f,.51f),Daylight);
@@ -99,7 +97,10 @@ namespace LineFour.Oido
             cabin.intensity=Mathf.Lerp(.32f,1.35f,1-Daylight);
             for(int i=0;i<street.Length;i++){
                 float distance=Mathf.Floor(travel/25)*25+(i/2-1)*25;
-                street[i].transform.position=path.AtTravel(distance).Point(i%2==0?-19:24.3f,5);
+                var frame=RailwayCorridor.GroundFrame(path,distance);
+                float source=path.SourceAt(distance);
+                float shift=path.SurfaceLayout?.Shift(source,i%2!=0)??0;
+                street[i].transform.position=frame.Point(i%2==0?-19-shift:24.3f+shift,5);
                 street[i].gameObject.SetActive(Daylight<.70f);
                 street[i].intensity=(1-Daylight)*2.5f;
             }

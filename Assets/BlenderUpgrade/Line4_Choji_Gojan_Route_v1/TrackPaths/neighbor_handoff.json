@@ -1,0 +1,24 @@
+{
+  "unit": "metre",
+  "scope": "Map this route root into one neighboring route frame. Use one copy of the shared station.",
+  "links": [
+    {
+      "neighbor_asset": "Line4_Ansan_Choji_Route_v1",
+      "shared_station": "Choji",
+      "blender_new_root_xyz": [
+        -131.91554260253906,
+        1698.353271484375,
+        0.0
+      ],
+      "blender_new_root_yaw_rad": -0.008806943893432617,
+      "unity_new_root_xyz": [
+        -131.915543,
+        0.0,
+        1698.353271
+      ],
+      "unity_new_root_yaw_deg": 0.504600715502202,
+      "marker_positions_compared": 15,
+      "max_marker_error_m": 1.52587890625e-05
+    }
+  ]
+}

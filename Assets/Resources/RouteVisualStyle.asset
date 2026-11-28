@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c8d3c375cb81a84a819977fd344479e, type: 3}
+  m_Name: RouteVisualStyle
+  m_EditorClassIdentifier: Assembly-CSharp::LineFour.Oido.RouteVisualStyle
+  Concrete: {fileID: 2100000, guid: 94fe25b65a06db14b96dc33d5529daba, type: 2}
+  Ballast: {fileID: 2100000, guid: cfa1373c23c21634e8903c5fce5de5bd, type: 2}
+  Rail: {fileID: 2100000, guid: 6304d5b59ce07cc4e8fa89cdf4c40c99, type: 2}
+  Sleeper: {fileID: 2100000, guid: 181330da76141204493e37b07d16f5ca, type: 2}
+  Ground: {fileID: 2100000, guid: f88018b8d01b565429b1cdaefef32a58, type: 2}
+  Wire: {fileID: 2100000, guid: 1c79a65669b172e4fb964b1878abe0fc, type: 2}
+  Asphalt: {fileID: 2100000, guid: b7c47e333a024144a903960c706b8ec0, type: 2}
+  Street: {fileID: 2100000, guid: 455c86b7025aaba41af3fec4f5d4fe62, type: 2}
+  Grade: {fileID: 2100000, guid: 31c796e29f4153f4a85008aa6bd7c050, type: 2}

@@ -1,0 +1,13 @@
+{
+  "description": "Game elevations from supplied Choji/Gojan/Jungang models, with their ground at -0.42m. Not surveyed railway heights.",
+  "points": [
+    { "source": 1980, "height": 0 },
+    { "source": 2210, "height": 4.845 },
+    { "source": 2620, "height": 4.845 },
+    { "source": 2760, "height": 4.645 },
+    { "source": 3170, "height": 4.645 },
+    { "source": 3360, "height": 5.345 },
+    { "source": 3770, "height": 5.345 },
+    { "source": 4030, "height": 0 }
+  ]
+}

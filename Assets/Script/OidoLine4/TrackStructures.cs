@@ -36,11 +36,13 @@ namespace LineFour.Oido
         }
 
         readonly Span[] spans;
+        readonly TrackPath path;
         public bool HasMapData { get; }
         internal IReadOnlyList<Span> Spans => spans;
 
         internal TrackStructures(TrackPath path)
         {
+            this.path = path;
             var asset = path.HasMappedTrack ? Resources.Load<TextAsset>("Line4Structures") : null;
             var ranges = new List<Span>();
             if (asset)
@@ -94,6 +96,7 @@ namespace LineFour.Oido
 
         public TrackStructure AtTravel(float travel)
         {
+            if (path.ElevatedAt(path.SourceAt(travel))) return TrackStructure.Bridge;
             int low = 0, high = spans.Length;
             while (low < high)
             {
@@ -107,11 +110,25 @@ namespace LineFour.Oido
 
         internal IEnumerable<float> Boundaries(float from, float to)
         {
+            var boundaries = new List<float>();
             foreach (Span span in spans)
             {
-                if (span.Start >= to) yield break;
-                if (span.Start > from) yield return span.Start;
-                if (span.End > from && span.End < to) yield return span.End;
+                if (span.Start >= to) break;
+                if (span.Start > from) boundaries.Add(span.Start);
+                if (span.End > from && span.End < to) boundaries.Add(span.End);
+            }
+            foreach (float source in new[] { path.ElevationStart, path.ElevationEnd })
+            {
+                float travel = path.TravelAt(source);
+                if (source > 0 && travel > from && travel < to) boundaries.Add(travel);
+            }
+            boundaries.Sort();
+            float previous = float.NegativeInfinity;
+            foreach (float boundary in boundaries)
+            {
+                if (boundary - previous < .001f) continue;
+                yield return boundary;
+                previous = boundary;
             }
         }
     }

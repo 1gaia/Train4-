@@ -100,10 +100,13 @@ namespace LineFour.Oido
                     float doorZ = doors[Mathf.RoundToInt(j * (doors.Length - 1f) / (count - 1))];
                     float offset = (j % 3 - 1) * .18f;
                     float trainZ = path.SourceAt(trainTravel + doorZ);
-                    var inside = new Vector3(-.64f, 1.40f, trainZ + .6f);
-                    var doorway = new Vector3(-1.51f, 1.30f, trainZ);
-                    var wait = new Vector3(-3.08f - .17f * (j % 3), 1.265f, stop + doorZ + .48f + offset);
-                    var exit = new Vector3(-4.1f - .20f * (j % 4), 1.265f, (alreadyExited ? previous : stop) + doorZ - 1.15f + offset);
+                    int station = alreadyExited ? r.Target - 1 : r.Target;
+                    float side = path.PlatformOnRight(station) ? 1 : -1;
+                    var inside = new Vector3(side * .64f, 1.40f, trainZ + .6f);
+                    var doorway = new Vector3(side * 1.51f, 1.30f, trainZ);
+                    var wait = new Vector3(side * (3.08f + .17f * (j % 3)), 1.265f, stop + doorZ + .48f + offset);
+                    float exitAcross = side > 0 ? 2.75f + .15f * (j % 4) : 4.1f + .20f * (j % 4);
+                    var exit = new Vector3(side * exitAcross, 1.265f, (alreadyExited ? previous : stop) + doorZ - 1.15f + offset);
 
                     // Let alighting passengers clear the doors before the waiting group boards.
                     float delay = (boarding ? 1.4f : 0) + .045f * (j % 5);
@@ -117,7 +120,7 @@ namespace LineFour.Oido
 
                     bool walking = progress > 0 && progress < 1;
                     float swing = 0;
-                    float heading = boarding ? 90 : -90;
+                    float heading = boarding ? -side * 90 : side * 90;
                     if (walking)
                     {
                         WalkingCount++;

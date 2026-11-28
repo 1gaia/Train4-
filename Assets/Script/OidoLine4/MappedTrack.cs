@@ -17,7 +17,8 @@ namespace LineFour.Oido
         readonly float[] parallelStops;
         readonly List<Vector2> curves = new List<Vector2>();
 
-        internal static MappedTrack Read(TextAsset asset, TrackFrame firstArrival, float firstLength, float firstParallelLength)
+        internal static MappedTrack Read(TextAsset asset, TrackFrame firstArrival, float firstLength, float firstParallelLength,
+            bool precision = false, int firstSection = 1)
         {
             if (!asset) return null;
             var points = new List<Vector3>[RouteSchedule.Stops.Length - 1];
@@ -35,7 +36,7 @@ namespace LineFour.Oido
                         !float.IsFinite(x) || !float.IsFinite(z))
                         throw new FormatException("Invalid record in " + asset.name + ": " + line);
                     var sectionPoints = points[section] ??= new List<Vector3>();
-                    Vector3 point = firstArrival.Position + firstArrival.Rotation * new Vector3(x, 0, z);
+                    Vector3 point = new Vector3(x, 0, z);
                     if (sectionPoints.Count == 0 || (point - sectionPoints[sectionPoints.Count - 1]).sqrMagnitude > .01f)
                         sectionPoints.Add(point);
                 }
@@ -43,26 +44,36 @@ namespace LineFour.Oido
             for (int i = 1; i < points.Length; i++)
                 if (points[i] == null || points[i].Count < 2)
                     throw new FormatException("Missing mapped section " + RouteSchedule.Names[i] + " – " + RouteSchedule.Names[i + 1]);
-            return new MappedTrack(points, firstArrival, firstLength, firstParallelLength);
+            Vector3 pivot = firstSection == 1 ? Vector3.zero : points[firstSection][0];
+            Quaternion rotation = firstArrival.Rotation;
+            if (firstSection > 1)
+            {
+                var prior = points[firstSection - 1];
+                rotation *= Quaternion.Inverse(Quaternion.LookRotation(prior[^1] - prior[^2]));
+            }
+            for (int section = firstSection; section < points.Length; section++)
+            for (int i = 0; i < points[section].Count; i++)
+                points[section][i] = firstArrival.Position + rotation * (points[section][i] - pivot);
+            return new MappedTrack(points, firstArrival, firstLength, firstParallelLength, precision, firstSection);
         }
 
-        MappedTrack(List<Vector3>[] points, TrackFrame firstArrival, float firstLength, float firstParallelLength)
+        MappedTrack(List<Vector3>[] points, TrackFrame firstArrival, float firstLength, float firstParallelLength, bool precision, int firstSection)
         {
             stops = new float[RouteSchedule.Stops.Length];
             parallelStops = new float[stops.Length];
             segments = new Segment[stops.Length - 1];
-            stops[1] = firstLength;
-            parallelStops[1] = firstParallelLength;
+            stops[firstSection] = firstLength;
+            parallelStops[firstSection] = firstParallelLength;
             TrackFrame previous = firstArrival;
             double distance = firstLength, parallelDistance = firstParallelLength;
-            for (int i = 1; i < segments.Length; i++)
+            for (int i = firstSection; i < segments.Length; i++)
             {
                 var knots = points[i];
                 if (Vector3.Distance(knots[0], previous.Position) > .1f)
                     throw new FormatException("Mapped track endpoints do not meet at " + RouteSchedule.Names[i]);
                 knots[0] = previous.Position;
                 Vector3 finalDirection = (knots[knots.Count - 1] - knots[knots.Count - 2]).normalized;
-                var segment = new Segment(i, knots, previous.Rotation * Vector3.forward, finalDirection);
+                var segment = new Segment(i, knots, previous.Rotation * Vector3.forward, finalDirection, precision && i == 2);
                 segments[i] = segment;
                 AddCurves(segment, stops[i]);
                 distance += segment.Length;
@@ -150,12 +161,27 @@ namespace LineFour.Oido
             internal float ParallelLength => parallelDistance[parallelDistance.Length - 1];
             internal TrackFrame Last => frames[frames.Length - 1];
 
-            internal Segment(int section, List<Vector3> knots, Vector3 initialDirection, Vector3 finalDirection)
+            internal Segment(int section, List<Vector3> knots, Vector3 initialDirection, Vector3 finalDirection, bool authoredRail)
             {
                 sourceStart = RouteSchedule.Stops[section];
                 sourceLength = RouteSchedule.Stops[section + 1] - sourceStart;
                 stretchEnd = sourceLength - ArrivalClearance;
-                TrackPath.SampleSpline(knots, initialDirection, finalDirection, false, out distance, out frames);
+                if (authoredRail)
+                {
+                    // Use the measured chords of the supplied rails. Interpolate
+                    // heading across the rings while keeping each position on the rail.
+                    distance = new float[knots.Count];
+                    frames = new TrackFrame[knots.Count];
+                    frames[0] = new TrackFrame(knots[0], Quaternion.LookRotation(initialDirection));
+                    for (int i = 1; i < knots.Count; i++)
+                    {
+                        Vector3 before = knots[i] - knots[i - 1];
+                        distance[i] = distance[i - 1] + before.magnitude;
+                        Vector3 tangent = i + 1 < knots.Count ? before.normalized + (knots[i + 1] - knots[i]).normalized : finalDirection;
+                        frames[i] = new TrackFrame(knots[i], Quaternion.LookRotation(tangent));
+                    }
+                }
+                else TrackPath.SampleSpline(knots, initialDirection, finalDirection, false, out distance, out frames);
                 parallelDistance = TrackPath.ParallelDistances(frames);
             }
 

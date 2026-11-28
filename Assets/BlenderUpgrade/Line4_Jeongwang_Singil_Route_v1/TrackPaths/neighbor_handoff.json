@@ -1,0 +1,42 @@
+{
+  "unit": "metre",
+  "scope": "Map this route root into one neighboring route frame. Use one copy of the shared station.",
+  "links": [
+    {
+      "neighbor_asset": "Line4_Oido_Jeongwang_Route_v2",
+      "shared_station": "Jeongwang",
+      "blender_new_root_xyz": [
+        743.0924072265625,
+        -937.4017944335938,
+        0.0
+      ],
+      "blender_new_root_yaw_rad": -1.5913479328155518,
+      "unity_new_root_xyz": [
+        743.092407,
+        0.0,
+        -937.401794
+      ],
+      "unity_new_root_yaw_deg": 91.1775202871992,
+      "marker_positions_compared": 10,
+      "max_marker_error_m": 6.103515625e-05
+    },
+    {
+      "neighbor_asset": "Line4_Ansan_Singil_Route_v1",
+      "shared_station": "SingilOncheon",
+      "blender_new_root_xyz": [
+        -402.1172180175781,
+        -4872.2802734375,
+        0.0
+      ],
+      "blender_new_root_yaw_rad": 0.16339391469955444,
+      "unity_new_root_xyz": [
+        -402.117218,
+        0.0,
+        -4872.280273
+      ],
+      "unity_new_root_yaw_deg": -9.361781710405053,
+      "marker_positions_compared": 14,
+      "max_marker_error_m": 0.0002483950896621659
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 480c208128c30ba419544f8e176aa86f, type: 3}
+  m_Name: Line4Catenary
+  m_EditorClassIdentifier: Assembly-CSharp::LineFour.Oido.CatenaryProfile
+  Detail: {fileID: 4300000, guid: ed46185d16c804545a764eecdb1652dc, type: 2}
+  Distant: {fileID: 4300000, guid: 7a0072ab7ad14944e976fce73b78e9a8, type: 2}
+  StationDetail: {fileID: 4300000, guid: 1992c9e5d8c292e4da94c9d7b829ddcc, type: 2}
+  StationDistant: {fileID: 4300000, guid: a92a6fd8ee8120741b5f0e86ba51433c, type: 2}
+  Materials:
+  - {fileID: 2100000, guid: ea75082f61e54224a90f383cb41a2f18, type: 2}
+  - {fileID: 2100000, guid: 69e41dd4e3a5e7648aa81b213d10be0a, type: 2}
+  - {fileID: 2100000, guid: 956745f56a0d99041829a0327ad3fde4, type: 2}
+  - {fileID: 2100000, guid: 821894537504b524889f12bb917fddf6, type: 2}
+  - {fileID: 2100000, guid: b652db05f66811d4b999071982451309, type: 2}
+  - {fileID: 2100000, guid: 644247045cf8fba43a295b8767ed690b, type: 2}
+  - {fileID: 2100000, guid: 38ef6dce578385941b0c0b592a66794e, type: 2}
+  - {fileID: 2100000, guid: 2ead38cbe0c2b8049a0749ff5c6d1ae0, type: 2}
+  - {fileID: 2100000, guid: 568daec1e7f10664989a1e06f150a733, type: 2}
+  - {fileID: 2100000, guid: 091933a814bda0e4289265c20a80f5d7, type: 2}
+  - {fileID: 2100000, guid: 7b44b17ff7c791541a0e1a9098eee0d2, type: 2}
+  - {fileID: 2100000, guid: 44066b345aaa82945b6e7c83f3f0426d, type: 2}

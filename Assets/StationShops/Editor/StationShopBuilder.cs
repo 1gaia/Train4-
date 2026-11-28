@@ -54,13 +54,7 @@ namespace LineFour.Streets
 
         static float Surface(int station) => RouteSchedule.Tunnel(station)?7.52f:-.42f;
 
-        static float Elevation(float z)
-        {
-            var stops=RouteSchedule.Stops;
-            int next=Array.FindIndex(stops,stop=>z<=stop+30);
-            if(next<=0)return next==0?Surface(0):Surface(stops.Length-1);
-            return Mathf.Lerp(Surface(next-1),Surface(next),(z-stops[next-1]-30)/125f);
-        }
+        static float Elevation(float z) => RouteSurfaceLayout.BuildingDatum(z);
 
         sealed class Neighborhood
         {
@@ -109,7 +103,7 @@ namespace LineFour.Streets
             {
                 var g=new StreetMesh();
                 bool core=Mathf.Abs(center+70)<210;
-                g.Pavement(length);
+                g.Road.Pavement(length);
                 float x=-length/2;
                 int lot=0;
                 while(length/2-x>5)
@@ -146,7 +140,7 @@ namespace LineFour.Streets
                     x+=width;count++;lot++;forms.Add(kind);
                     if(!distant)nearCount++;
                 }
-                g.Furnish(length,rng,distant,core);
+                g.Road.Furnish(length,rng,distant,core);
                 if(core || distant){
                     float start=-length/2+1;
                     while(start<length/2-8){
@@ -175,7 +169,8 @@ namespace LineFour.Streets
                 Mesh mesh=g.Finish(name);
                 // Grades occur only at the open/underground transitions.
                 float halfSpan=mesh.bounds.extents.x+1;
-                if(!Mathf.Approximately(Elevation(worldZ-halfSpan),Elevation(worldZ+halfSpan))){
+                if(!name.EndsWith("_Surface") && !name.EndsWith("_Ground") &&
+                    !Mathf.Approximately(Elevation(worldZ-halfSpan),Elevation(worldZ+halfSpan))){
                     var points=mesh.vertices;
                     for(int i=0;i<points.Length;i++)
                         points[i].y+=Elevation(worldZ-side*points[i].x)-surface;
@@ -187,6 +182,7 @@ namespace LineFour.Streets
                 {
                     stored.Clear();
                     stored.vertices=mesh.vertices;stored.uv=mesh.uv;stored.normals=mesh.normals;
+                    stored.colors=mesh.colors;
                     stored.triangles=mesh.triangles;stored.bounds=mesh.bounds;
                     stored.UploadMeshData(false);Object.DestroyImmediate(mesh);
                     EditorUtility.SetDirty(stored);
@@ -195,14 +191,22 @@ namespace LineFour.Streets
                 var row=new GameObject(name,typeof(MeshFilter),typeof(MeshRenderer));
                 row.transform.SetParent(parent,false);
                 row.transform.localPosition=new Vector3((side>0?5.3f:0)+side*lateral,surface,center);
-                if(station<4 && !name.EndsWith("_Ground")){
-                    if(worldZ+halfSpan>RouteSchedule.Stops[station]-245 && worldZ-halfSpan<RouteSchedule.Stops[station]+48)
-                        row.transform.localPosition+=Vector3.right*(side*85);
-                }
                 row.transform.localRotation=Quaternion.Euler(0,side*90,0);
                 row.GetComponent<MeshFilter>().sharedMesh=stored;
                 var renderer=row.GetComponent<MeshRenderer>();renderer.sharedMaterial=material;
                 if(distant)renderer.shadowCastingMode=ShadowCastingMode.Off;
+                if(g.HasLod){
+                    string lodPath=Blocks+"/"+name+"_LOD.asset";
+                    var proxy=g.Lod.Finish(name+" LOD");
+                    var old=AssetDatabase.LoadAssetAtPath<Mesh>(lodPath);
+                    if(old){EditorUtility.CopySerialized(proxy,old);Object.DestroyImmediate(proxy);EditorUtility.SetDirty(old);}else{old=proxy;AssetDatabase.CreateAsset(old,lodPath);}
+                    var child=new GameObject(name+" LOD",typeof(MeshFilter),typeof(MeshRenderer));child.transform.SetParent(row.transform,false);
+                    child.GetComponent<MeshFilter>().sharedMesh=old;var proxyRenderer=child.GetComponent<MeshRenderer>();proxyRenderer.sharedMaterial=material;proxyRenderer.shadowCastingMode=ShadowCastingMode.Off;
+                    var lodGroup=row.AddComponent<LODGroup>();
+                    lodGroup.SetLODs(new[]{new LOD(.08f,new Renderer[]{renderer}),new LOD(.001f,new Renderer[]{proxyRenderer})});
+                    lodGroup.fadeMode=LODFadeMode.CrossFade;lodGroup.animateCrossFading=true;lodGroup.RecalculateBounds();lodGroup.size=25;
+                }
+                if(g.HasRoad)SaveBlock(g.Road,name+"_Surface",side,distant?68:22,center,distant);
             }
 
             public string Audit()
@@ -259,7 +263,7 @@ namespace LineFour.Streets
             if(!EditorSceneManager.SaveScene(scene))throw new IOException("Scene save failed");
             lines.Insert(0,$"Saved {total} buildings at {Main.Length} stations; {root.GetComponentsInChildren<MeshFilter>().Length} block and road meshes.");
             File.WriteAllLines(Report,lines);
-            Preview();
+            if(!Application.isBatchMode)Preview();
         }
 
         static void Preview()

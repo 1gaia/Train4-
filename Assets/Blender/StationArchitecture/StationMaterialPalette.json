@@ -1,0 +1,826 @@
+{
+  "entries": [
+    {
+      "name": "Line4_asphalt",
+      "rgba": [
+        0.15000000596046448,
+        0.15000000596046448,
+        0.15000000596046448,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_ballast",
+      "rgba": [
+        0.18000000715255737,
+        0.17000000178813934,
+        0.1599999964237213,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_blue",
+      "rgba": [
+        0.11500000208616257,
+        0.2800000011920929,
+        0.3700000047683716,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_brick",
+      "rgba": [
+        0.3700000047683716,
+        0.2199999988079071,
+        0.15000000596046448,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_bronze",
+      "rgba": [
+        0.23999999463558197,
+        0.15000000596046448,
+        0.07999999821186066,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_concrete",
+      "rgba": [
+        0.4099999964237213,
+        0.41999998688697815,
+        0.38999998569488525,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_dark",
+      "rgba": [
+        0.03799999877810478,
+        0.052000001072883606,
+        0.06599999964237213,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_display",
+      "rgba": [
+        0.00800000037997961,
+        0.014000000432133675,
+        0.012000000104308128,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_facade",
+      "rgba": [
+        0.6700000166893005,
+        0.6499999761581421,
+        0.6200000047683716,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_facade_shadow",
+      "rgba": [
+        0.33000001311302185,
+        0.3499999940395355,
+        0.3400000035762787,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_fastener",
+      "rgba": [
+        0.11999999731779099,
+        0.07500000298023224,
+        0.04699999839067459,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_galvanized",
+      "rgba": [
+        0.2849999964237213,
+        0.30399999022483826,
+        0.30000001192092896,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_glass",
+      "rgba": [
+        0.6299999952316284,
+        0.7799999713897705,
+        0.7699999809265137,
+        0.1899999976158142
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_glass_green",
+      "rgba": [
+        0.3199999928474426,
+        0.5799999833106995,
+        0.4699999988079071,
+        0.33000001311302185
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_green",
+      "rgba": [
+        0.125,
+        0.20999999344348907,
+        0.08500000089406967,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_green_frame",
+      "rgba": [
+        0.1599999964237213,
+        0.3100000023841858,
+        0.23999999463558197,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_ground",
+      "rgba": [
+        0.23499999940395355,
+        0.30000001192092896,
+        0.17000000178813934,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_led_amber",
+      "rgba": [
+        1.0,
+        0.30000001192092896,
+        0.027000000700354576,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_light",
+      "rgba": [
+        0.8799999952316284,
+        0.9200000166893005,
+        0.8999999761581421,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_line4",
+      "rgba": [
+        0.00800000037997961,
+        0.3199999928474426,
+        0.5699999928474426,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_muted",
+      "rgba": [
+        0.3499999940395355,
+        0.4300000071525574,
+        0.4399999976158142,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_paving",
+      "rgba": [
+        0.3199999928474426,
+        0.3100000023841858,
+        0.30000001192092896,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_psd_powder",
+      "rgba": [
+        0.10999999940395355,
+        0.15000000596046448,
+        0.17000000178813934,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_rail",
+      "rgba": [
+        0.3199999928474426,
+        0.3400000035762787,
+        0.3499999940395355,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_rail_web",
+      "rgba": [
+        0.12999999523162842,
+        0.08399999886751175,
+        0.052000001072883606,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_red",
+      "rgba": [
+        0.6600000262260437,
+        0.07999999821186066,
+        0.054999999701976776,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_roof",
+      "rgba": [
+        0.41999998688697815,
+        0.5600000023841858,
+        0.5699999928474426,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_roof_panel",
+      "rgba": [
+        0.3400000035762787,
+        0.36000001430511475,
+        0.3700000047683716,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_sign",
+      "rgba": [
+        0.02500000037252903,
+        0.1599999964237213,
+        0.24500000476837158,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_sign_ink",
+      "rgba": [
+        0.017999999225139618,
+        0.02800000086426735,
+        0.03099999949336052,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_sleeper",
+      "rgba": [
+        0.23999999463558197,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_steel",
+      "rgba": [
+        0.36000001430511475,
+        0.4099999964237213,
+        0.41999998688697815,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_tactile",
+      "rgba": [
+        0.6000000238418579,
+        0.4300000071525574,
+        0.054999999701976776,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_tile",
+      "rgba": [
+        0.38999998569488525,
+        0.4000000059604645,
+        0.4099999964237213,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_white",
+      "rgba": [
+        0.7200000286102295,
+        0.7599999904632568,
+        0.7599999904632568,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_window_dark",
+      "rgba": [
+        0.061000000685453415,
+        0.10499999672174454,
+        0.1289999932050705,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_wood",
+      "rgba": [
+        0.23999999463558197,
+        0.1420000046491623,
+        0.08299999684095383,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_yellow",
+      "rgba": [
+        0.8799999952316284,
+        0.5799999833106995,
+        0.04500000178813934,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Ansan_v1.blend"
+    },
+    {
+      "name": "Line4_coral_post",
+      "rgba": [
+        0.3499999940395355,
+        0.07500000298023224,
+        0.08500000089406967,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_Jeongwang_v1.blend"
+    },
+    {
+      "name": "Line4_foliage",
+      "rgba": [
+        0.15000000596046448,
+        0.2800000011920929,
+        0.09000000357627869,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_SingilOncheon_v1.blend"
+    },
+    {
+      "name": "Line4_foliage_warm",
+      "rgba": [
+        0.1899999976158142,
+        0.2549999952316284,
+        0.07100000232458115,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_SingilOncheon_v1.blend"
+    },
+    {
+      "name": "Line4_rubber",
+      "rgba": [
+        0.027000000700354576,
+        0.032999999821186066,
+        0.03400000184774399,
+        1.0
+      ],
+      "source": "Assets/Blender/Line4_SingilOncheon_v1.blend"
+    },
+    {
+      "name": "Oido_asphalt",
+      "rgba": [
+        0.15000000596046448,
+        0.15000000596046448,
+        0.15000000596046448,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_ballast",
+      "rgba": [
+        0.18000000715255737,
+        0.17000000178813934,
+        0.1599999964237213,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_blue",
+      "rgba": [
+        0.11500000208616257,
+        0.2800000011920929,
+        0.3700000047683716,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_brick",
+      "rgba": [
+        0.3700000047683716,
+        0.2199999988079071,
+        0.15000000596046448,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_bronze",
+      "rgba": [
+        0.23999999463558197,
+        0.15000000596046448,
+        0.07999999821186066,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_concrete",
+      "rgba": [
+        0.4099999964237213,
+        0.41999998688697815,
+        0.38999998569488525,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_dark",
+      "rgba": [
+        0.03799999877810478,
+        0.052000001072883606,
+        0.06599999964237213,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_display",
+      "rgba": [
+        0.00800000037997961,
+        0.014000000432133675,
+        0.012000000104308128,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_facade",
+      "rgba": [
+        0.6700000166893005,
+        0.6499999761581421,
+        0.6200000047683716,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_facade_shadow",
+      "rgba": [
+        0.33000001311302185,
+        0.3499999940395355,
+        0.3400000035762787,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_fastener",
+      "rgba": [
+        0.11999999731779099,
+        0.07500000298023224,
+        0.04699999839067459,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_foliage",
+      "rgba": [
+        0.15000000596046448,
+        0.2800000011920929,
+        0.09000000357627869,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_foliage_warm",
+      "rgba": [
+        0.1899999976158142,
+        0.2549999952316284,
+        0.07100000232458115,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_galvanized",
+      "rgba": [
+        0.2849999964237213,
+        0.30399999022483826,
+        0.30000001192092896,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_glass",
+      "rgba": [
+        0.6299999952316284,
+        0.7799999713897705,
+        0.7699999809265137,
+        0.1599999964237213
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_green",
+      "rgba": [
+        0.125,
+        0.20999999344348907,
+        0.08500000089406967,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_ground",
+      "rgba": [
+        0.23499999940395355,
+        0.30000001192092896,
+        0.17000000178813934,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_led_amber",
+      "rgba": [
+        1.0,
+        0.30000001192092896,
+        0.027000000700354576,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_light",
+      "rgba": [
+        0.8799999952316284,
+        0.9200000166893005,
+        0.8999999761581421,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_line4",
+      "rgba": [
+        0.00800000037997961,
+        0.3199999928474426,
+        0.5699999928474426,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_muted",
+      "rgba": [
+        0.3499999940395355,
+        0.4300000071525574,
+        0.4399999976158142,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_paving",
+      "rgba": [
+        0.3199999928474426,
+        0.3100000023841858,
+        0.30000001192092896,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_psd_powder",
+      "rgba": [
+        0.10999999940395355,
+        0.15000000596046448,
+        0.17000000178813934,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_rail",
+      "rgba": [
+        0.3199999928474426,
+        0.3400000035762787,
+        0.3499999940395355,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_rail_web",
+      "rgba": [
+        0.12999999523162842,
+        0.08399999886751175,
+        0.052000001072883606,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_red",
+      "rgba": [
+        0.6600000262260437,
+        0.07999999821186066,
+        0.054999999701976776,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_roof",
+      "rgba": [
+        0.41999998688697815,
+        0.5600000023841858,
+        0.5699999928474426,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_roof_panel",
+      "rgba": [
+        0.3400000035762787,
+        0.36000001430511475,
+        0.3700000047683716,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_rubber",
+      "rgba": [
+        0.027000000700354576,
+        0.032999999821186066,
+        0.03400000184774399,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_sign",
+      "rgba": [
+        0.02500000037252903,
+        0.1599999964237213,
+        0.24500000476837158,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_sign_ink",
+      "rgba": [
+        0.017999999225139618,
+        0.02800000086426735,
+        0.03099999949336052,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_signal_red",
+      "rgba": [
+        0.75,
+        0.014999999664723873,
+        0.007000000216066837,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_sleeper",
+      "rgba": [
+        0.23999999463558197,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_steel",
+      "rgba": [
+        0.36000001430511475,
+        0.4099999964237213,
+        0.41999998688697815,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_tactile",
+      "rgba": [
+        0.6000000238418579,
+        0.4300000071525574,
+        0.054999999701976776,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_tile",
+      "rgba": [
+        0.38999998569488525,
+        0.4000000059604645,
+        0.4099999964237213,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_white",
+      "rgba": [
+        0.7200000286102295,
+        0.7599999904632568,
+        0.7599999904632568,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_window_dark",
+      "rgba": [
+        0.061000000685453415,
+        0.10499999672174454,
+        0.1289999932050705,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_wood",
+      "rgba": [
+        0.23999999463558197,
+        0.1420000046491623,
+        0.08299999684095383,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    },
+    {
+      "name": "Oido_yellow",
+      "rgba": [
+        0.8799999952316284,
+        0.5799999833106995,
+        0.04500000178813934,
+        1.0
+      ],
+      "source": "Assets/Blender/OidoStation_Line4_v2.blend"
+    }
+  ],
+  "conflicts": [],
+  "note": "Authored base colours, before FBX loses procedural inputs. Shared named palette for FBX-only models; not measured real colours."
+}

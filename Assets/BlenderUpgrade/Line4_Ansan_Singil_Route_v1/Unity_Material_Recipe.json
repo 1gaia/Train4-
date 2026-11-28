@@ -1,0 +1,1302 @@
+{
+  "materials": [
+    {
+      "name": "Ansan_district_brick",
+      "base_color_linear": [
+        0.4000000059604645,
+        0.2549999952316284,
+        0.19499999284744263
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_cool",
+      "base_color_linear": [
+        0.4000000059604645,
+        0.46799999475479126,
+        0.47600001096725464
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_cream",
+      "base_color_linear": [
+        0.6899999976158142,
+        0.6499999761581421,
+        0.5509999990463257
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_gravel",
+      "base_color_linear": [
+        0.28999999165534973,
+        0.25,
+        0.17800000309944153
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_gray",
+      "base_color_linear": [
+        0.5,
+        0.5049999952316284,
+        0.48500001430511475
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_green",
+      "base_color_linear": [
+        0.1679999977350235,
+        0.22599999606609344,
+        0.0949999988079071
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_meadow",
+      "base_color_linear": [
+        0.20999999344348907,
+        0.25200000405311584,
+        0.12099999934434891
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_plaster",
+      "base_color_linear": [
+        0.6399999856948853,
+        0.5899999737739563,
+        0.5099999904632568
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_roof",
+      "base_color_linear": [
+        0.19599999487400055,
+        0.20499999821186066,
+        0.19200000166893005
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_shelter",
+      "base_color_linear": [
+        0.1899999976158142,
+        0.24799999594688416,
+        0.22699999809265137
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Ansan_district_water",
+      "base_color_linear": [
+        0.07599999755620956,
+        0.14100000262260437,
+        0.12999999523162842
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6399999856948853,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_Ansan_Canopy_Frame",
+      "base_color_linear": [
+        0.04500000178813934,
+        0.17100000381469727,
+        0.13199999928474426
+      ],
+      "metallic": 0.5299999713897705,
+      "smoothness": 0.5800000131130219,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_Ansan_Glazing",
+      "base_color_linear": [
+        0.1120000034570694,
+        0.1850000023841858,
+        0.1589999943971634
+      ],
+      "metallic": 0.2199999988079071,
+      "smoothness": 0.75,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_Ansan_Masonry",
+      "base_color_linear": [
+        0.6899999976158142,
+        0.49000000953674316,
+        0.4000000059604645
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1600000262260437,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_brick_BaseColor_7ab2e9bd6963.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Line4_brick_Normal_5ff8a774fd6b.png"
+    },
+    {
+      "name": "Line4_Ansan_Mortar",
+      "base_color_linear": [
+        0.0729999989271164,
+        0.03400000184774399,
+        0.023000000044703484
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.12999999523162842,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_Ansan_Name_Navy",
+      "base_color_linear": [
+        0.00800000037997961,
+        0.02800000086426735,
+        0.07500000298023224
+      ],
+      "metallic": 0.15000000596046448,
+      "smoothness": 0.5399999916553497,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_Ansan_Sill",
+      "base_color_linear": [
+        0.36000001430511475,
+        0.4050000011920929,
+        0.41499999165534973
+      ],
+      "metallic": 0.550000011920929,
+      "smoothness": 0.6100000143051147,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_Ansan_Stone",
+      "base_color_linear": [
+        0.46000000834465027,
+        0.4650000035762787,
+        0.4399999976158142
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.36000001430511475,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_Ansan_Window_Back",
+      "base_color_linear": [
+        0.04500000178813934,
+        0.0560000017285347,
+        0.052000001072883606
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.20999997854232788,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_ansan_canopy_amber",
+      "base_color_linear": [
+        0.75,
+        0.5199999809265137,
+        0.14000000059604645
+      ],
+      "metallic": 0.07999999821186066,
+      "smoothness": 0.5800000131130219,
+      "surface": "Transparent",
+      "alpha": 0.72,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_ansan_canopy_roof",
+      "base_color_linear": [
+        0.04899999871850014,
+        0.13699999451637268,
+        0.13099999725818634
+      ],
+      "metallic": 0.5600000023841858,
+      "smoothness": 0.4399999976158142,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_ansan_canopy_steel",
+      "base_color_linear": [
+        0.2759999930858612,
+        0.3190000057220459,
+        0.22699999809265137
+      ],
+      "metallic": 0.4300000071525574,
+      "smoothness": 0.4300000071525574,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_ansan_canopy_teal",
+      "base_color_linear": [
+        0.019999999552965164,
+        0.28600001335144043,
+        0.23399999737739563
+      ],
+      "metallic": 0.28999999165534973,
+      "smoothness": 0.38999998569488525,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_ansan_platform_paver",
+      "base_color_linear": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.014999999664723873,
+      "smoothness": 0.1499999761581421,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Ansan_PlatformPaver_BaseColor_cd534c2a19fa.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Ansan_PlatformPaver_Normal_384755d8f292.png"
+    },
+    {
+      "name": "Line4_asphalt",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_asphalt_BaseColor_145e2d87487c.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_asphalt_Normal_0f1ee8150e9b.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_asphalt_MetallicSmoothness_a75eb1c6ecbb.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_asphalt_AO_2bcb753ab35a.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 6.0,
+      "resolution": 2048
+    },
+    {
+      "name": "Line4_ballast",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_ballast_BaseColor_941188f190e0.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_ballast_Normal_62b84e865b27.png",
+      "normal_scale": 0.65,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_ballast_MetallicSmoothness_3d9a5e1ae539.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_ballast_AO_9e9bf988394b.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 1.65,
+      "resolution": 1024
+    },
+    {
+      "name": "Line4_blue",
+      "base_color_linear": [
+        0.1,
+        0.22,
+        0.27
+      ],
+      "metallic": 0.28,
+      "smoothness": 0.45999999999999996,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_brick",
+      "base_color_linear": [
+        0.27,
+        0.13,
+        0.075
+      ],
+      "metallic": 0,
+      "smoothness": 0.16000000000000003,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_bronze",
+      "base_color_linear": [
+        0.23,
+        0.13,
+        0.065
+      ],
+      "metallic": 0.6,
+      "smoothness": 0.54,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_concrete",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_concrete_BaseColor_675f8ee95e8f.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_concrete_Normal_ec678261a758.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_concrete_MetallicSmoothness_ed9d88e7fc03.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_concrete_AO_fd1f7c60a1ff.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 2.4,
+      "resolution": 2048
+    },
+    {
+      "name": "Line4_dark",
+      "base_color_linear": [
+        0.025,
+        0.033,
+        0.04
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.35,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_display",
+      "base_color_linear": [
+        0.006,
+        0.011,
+        0.013
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.65,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_facade",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_facade_BaseColor_18e3a19f4af9.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_facade_Normal_6e0e7aa960c6.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_facade_MetallicSmoothness_cbf2dc2b8324.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_facade_AO_35960c5f5cf2.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 3.2,
+      "resolution": 2048
+    },
+    {
+      "name": "Line4_facade_shadow",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_facade_shadow_BaseColor_399a68c9a07f.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_facade_shadow_Normal_e29d492c405e.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_facade_shadow_MetallicSmoothness_06549d41a26c.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_facade_shadow_AO_9081326fab19.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 3.2,
+      "resolution": 1024
+    },
+    {
+      "name": "Line4_fastener",
+      "base_color_linear": [
+        0.12,
+        0.058,
+        0.03
+      ],
+      "metallic": 0.45,
+      "smoothness": 0.25,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_foliage",
+      "base_color_linear": [
+        0.085,
+        0.15,
+        0.046
+      ],
+      "metallic": 0,
+      "smoothness": 0.08999999999999997,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_foliage_card",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_foliage_card_BaseColor_901567404319.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_foliage_card_Normal_0165484eec1d.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_foliage_card_MetallicSmoothness_f3cca22f30af.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_foliage_card_AO_ed2595fcf315.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "AlphaClip",
+      "alpha_clip_threshold": 0.5,
+      "double_sided": true,
+      "tile_m": 0,
+      "resolution": 1024
+    },
+    {
+      "name": "Line4_foliage_warm",
+      "base_color_linear": [
+        0.115,
+        0.16,
+        0.048
+      ],
+      "metallic": 0,
+      "smoothness": 0.09999999999999998,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_galvanized",
+      "base_color_linear": [
+        0.31,
+        0.34,
+        0.34
+      ],
+      "metallic": 0.73,
+      "smoothness": 0.55,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_glass",
+      "base_color_linear": [
+        0.16,
+        0.3,
+        0.34
+      ],
+      "alpha": 0.29,
+      "metallic": 0.05,
+      "smoothness": 0.84,
+      "surface": "Transparent",
+      "blend": "Alpha",
+      "z_write": false,
+      "double_sided": false,
+      "thin_glass": true
+    },
+    {
+      "name": "Line4_glass_green",
+      "base_color_linear": [
+        0.3199999928474426,
+        0.5799999833106995,
+        0.4699999988079071
+      ],
+      "metallic": 0.02500000037252903,
+      "smoothness": 0.8879999965429306,
+      "surface": "Transparent",
+      "alpha": 0.33000001311302185,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_green",
+      "base_color_linear": [
+        0.075,
+        0.13,
+        0.045
+      ],
+      "metallic": 0,
+      "smoothness": 0.06000000000000005,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_green_frame",
+      "base_color_linear": [
+        0.1599999964237213,
+        0.3100000023841858,
+        0.23999999463558197
+      ],
+      "metallic": 0.25999999046325684,
+      "smoothness": 0.42000001668930054,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_ground",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_ground_BaseColor_adf413517213.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_ground_Normal_d40e5c8e12b1.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_ground_MetallicSmoothness_b80b557b8714.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_ground_AO_ed2595fcf315.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 39.0,
+      "resolution": 1024
+    },
+    {
+      "name": "Line4_light",
+      "base_color_linear": [
+        0.84,
+        0.9,
+        0.91
+      ],
+      "metallic": 0,
+      "smoothness": 0.63,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_line4",
+      "base_color_linear": [
+        0.006,
+        0.24,
+        0.48
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.5,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_muted",
+      "base_color_linear": [
+        0.28,
+        0.34,
+        0.35
+      ],
+      "metallic": 0.03,
+      "smoothness": 0.18999999999999995,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_paving",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_paving_BaseColor_2e5b975cab50.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_paving_Normal_ca6a0e307aee.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_paving_MetallicSmoothness_91a3dd3344ab.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_paving_AO_31554cea4238.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 1.8,
+      "resolution": 2048
+    },
+    {
+      "name": "Line4_platform_blue_roof",
+      "base_color_linear": [
+        0.04500000178813934,
+        0.17399999499320984,
+        0.25999999046325684
+      ],
+      "metallic": 0.4000000059604645,
+      "smoothness": 0.4599999785423279,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_platform_bumper",
+      "base_color_linear": [
+        0.8700000047683716,
+        0.5400000214576721,
+        0.04500000178813934
+      ],
+      "metallic": 0.05999999865889549,
+      "smoothness": 0.3799999952316284,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_platform_frame",
+      "base_color_linear": [
+        0.20999999344348907,
+        0.23499999940395355,
+        0.22499999403953552
+      ],
+      "metallic": 0.5600000023841858,
+      "smoothness": 0.5200000107288361,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_platform_ivory",
+      "base_color_linear": [
+        0.5600000023841858,
+        0.5,
+        0.38999998569488525
+      ],
+      "metallic": 0.2199999988079071,
+      "smoothness": 0.4300000071525574,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_platform_name_blue",
+      "base_color_linear": [
+        0.012000000104308128,
+        0.09099999815225601,
+        0.18400000035762787
+      ],
+      "metallic": 0.05999999865889549,
+      "smoothness": 0.5800000131130219,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_platform_soffit",
+      "base_color_linear": [
+        0.3700000047683716,
+        0.35499998927116394,
+        0.29100000858306885
+      ],
+      "metallic": 0.38999998569488525,
+      "smoothness": 0.3799999952316284,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_psd_powder",
+      "base_color_linear": [
+        0.095,
+        0.115,
+        0.125
+      ],
+      "metallic": 0.42,
+      "smoothness": 0.56,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_rail",
+      "base_color_linear": [
+        0.29,
+        0.32,
+        0.34
+      ],
+      "metallic": 0.87,
+      "smoothness": 0.73,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_rail_web",
+      "base_color_linear": [
+        0.15,
+        0.075,
+        0.036
+      ],
+      "metallic": 0.56,
+      "smoothness": 0.28,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_red",
+      "base_color_linear": [
+        0.55,
+        0.055,
+        0.032
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.33999999999999997,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_roof",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_roof_BaseColor_9a4c75167f6e.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_roof_Normal_3a9159450962.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_roof_MetallicSmoothness_b573db42de1a.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_roof_AO_ed2595fcf315.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 3.2,
+      "resolution": 1024
+    },
+    {
+      "name": "Line4_roof_panel",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_roof_panel_BaseColor_5dc199c834c1.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_roof_panel_Normal_f99ea7c68968.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_roof_panel_MetallicSmoothness_30269c95ac13.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_roof_panel_AO_ed2595fcf315.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 2.4,
+      "resolution": 1024
+    },
+    {
+      "name": "Line4_route_bank",
+      "base_color_linear": [
+        0.13600000739097595,
+        0.15199999511241913,
+        0.12600000202655792
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.0899999737739563,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_bark",
+      "base_color_linear": [
+        0.08500000089406967,
+        0.06300000101327896,
+        0.04100000113248825
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.06999999284744263,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_leaf_0",
+      "base_color_linear": [
+        0.07699999958276749,
+        0.1469999998807907,
+        0.04399999976158142
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1499999761581421,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_leaf_1",
+      "base_color_linear": [
+        0.11500000208616257,
+        0.17000000178813934,
+        0.061000000685453415
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1600000262260437,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_roof",
+      "base_color_linear": [
+        0.20399999618530273,
+        0.23999999463558197,
+        0.2460000067949295
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.19999998807907104,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_subgrade",
+      "base_color_linear": [
+        0.07699999958276749,
+        0.07699999958276749,
+        0.06700000166893005
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.12000000476837158,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_wall_silver",
+      "base_color_linear": [
+        0.4099999964237213,
+        0.4359999895095825,
+        0.4410000145435333
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.25,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_wall_stone",
+      "base_color_linear": [
+        0.3799999952316284,
+        0.39399999380111694,
+        0.36899998784065247
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.23000001907348633,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_wall_warm",
+      "base_color_linear": [
+        0.3779999911785126,
+        0.3160000145435333,
+        0.257999986410141
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_route_water",
+      "base_color_linear": [
+        0.04899999871850014,
+        0.0989999994635582,
+        0.11900000274181366
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6200000047683716,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Line4_rubber",
+      "base_color_linear": [
+        0.017,
+        0.021,
+        0.024
+      ],
+      "metallic": 0,
+      "smoothness": 0.12,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_sign",
+      "base_color_linear": [
+        0.018,
+        0.105,
+        0.16
+      ],
+      "metallic": 0.06,
+      "smoothness": 0.48,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_sign_atlas_0",
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_SignAtlas_0_5f057cc4daaf.png",
+      "surface": "AlphaClip",
+      "alpha_clip_threshold": 0.4
+    },
+    {
+      "name": "Line4_sleeper",
+      "base_color_linear": [
+        0.21,
+        0.22,
+        0.22
+      ],
+      "metallic": 0,
+      "smoothness": 0.13,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_steel",
+      "base_color_linear": [
+        0.35,
+        0.39,
+        0.4
+      ],
+      "metallic": 0.7,
+      "smoothness": 0.6599999999999999,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_tactile",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_tactile_BaseColor_ebba99aaeca3.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_tactile_Normal_127c9b7ce5aa.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_tactile_MetallicSmoothness_8e4983fed9a6.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_tactile_AO_1694d904364d.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 0.3,
+      "resolution": 1024
+    },
+    {
+      "name": "Line4_tile",
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Oido_tile_BaseColor_2118ee3d9eac.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Oido_tile_Normal_b2adaa0be98b.png",
+      "normal_scale": 1,
+      "metallic_smoothness_map": "Assets/BlenderUpgrade/Textures/Oido_tile_MetallicSmoothness_92afe8b28fd1.png",
+      "occlusion_map": "Assets/BlenderUpgrade/Textures/Oido_tile_AO_c40c9497ff61.png",
+      "normal_convention": "OpenGL +Y",
+      "base_color_srgb": true,
+      "mask_maps_srgb": false,
+      "surface": "Opaque",
+      "alpha_clip_threshold": 0,
+      "double_sided": false,
+      "tile_m": 2.4,
+      "resolution": 2048
+    },
+    {
+      "name": "Line4_white",
+      "base_color_linear": [
+        0.69,
+        0.71,
+        0.7
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.36,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_window_dark",
+      "base_color_linear": [
+        0.036,
+        0.075,
+        0.09
+      ],
+      "metallic": 0.13,
+      "smoothness": 0.78,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_wood",
+      "base_color_linear": [
+        0.18,
+        0.105,
+        0.047
+      ],
+      "metallic": 0,
+      "smoothness": 0.15000000000000002,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "Line4_yellow",
+      "base_color_linear": [
+        0.78,
+        0.48,
+        0.035
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.28,
+      "surface": "Opaque",
+      "alpha": 1,
+      "double_sided": false
+    },
+    {
+      "name": "SingilOncheon_Line4_sign_atlas_0",
+      "base_color_map": "Assets/BlenderUpgrade/Textures/SingilOncheon_Line4_SignAtlas_0_4e6d3eaa0e3f.png",
+      "surface": "AlphaClip",
+      "alpha_clip_threshold": 0.4
+    },
+    {
+      "name": "Singil_district_brick",
+      "base_color_linear": [
+        0.4000000059604645,
+        0.2549999952316284,
+        0.19499999284744263
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_cool",
+      "base_color_linear": [
+        0.4000000059604645,
+        0.46799999475479126,
+        0.47600001096725464
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_cream",
+      "base_color_linear": [
+        0.6899999976158142,
+        0.6499999761581421,
+        0.5509999990463257
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_gravel",
+      "base_color_linear": [
+        0.28999999165534973,
+        0.25,
+        0.17800000309944153
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_gray",
+      "base_color_linear": [
+        0.5,
+        0.5049999952316284,
+        0.48500001430511475
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_green",
+      "base_color_linear": [
+        0.1679999977350235,
+        0.22599999606609344,
+        0.0949999988079071
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_meadow",
+      "base_color_linear": [
+        0.20999999344348907,
+        0.25200000405311584,
+        0.12099999934434891
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_plaster",
+      "base_color_linear": [
+        0.6399999856948853,
+        0.5899999737739563,
+        0.5099999904632568
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_roof",
+      "base_color_linear": [
+        0.19599999487400055,
+        0.20499999821186066,
+        0.19200000166893005
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_shelter",
+      "base_color_linear": [
+        0.1899999976158142,
+        0.24799999594688416,
+        0.22699999809265137
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    },
+    {
+      "name": "Singil_district_water",
+      "base_color_linear": [
+        0.07599999755620956,
+        0.14100000262260437,
+        0.12999999523162842
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6399999856948853,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "double_sided": true
+    }
+  ]
+}
