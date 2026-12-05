@@ -68,26 +68,27 @@ namespace LineFour.Oido
             VisibleCount = WalkingCount = 0;
             if (doors == null || doors.Length < 4) return;
 
-            float stop = RunState.Stops[r.Target];
-            float previous = RunState.Stops[Mathf.Max(0, r.Target - 1)];
             var path = CurveRoute.Path;
-            float trainTravel = path.TravelAt(train.position.z);
-            float lastStopTravel = path.TravelAt(previous);
+            int direction = r.Direction;
+            int previous = r.StopNumber > 1 ? r.Target - direction : r.Target;
+            float stop = direction * r.StopTravel(r.Target);
+            float lastStopTravel = direction * r.StopTravel(previous);
+            float trainTravel = direction * path.TravelAt(train.position.z, r.Reverse);
             bool nearStop = Mathf.Abs(r.Remaining) < 250;
             bool doorsClosing = r.Phase == DoorPhase.Closing || r.Complete;
 
             for (int cohort = 0; cohort < 3; cohort++)
             {
-                int role = (cohort - r.Target % 3 + 3) % 3;
+                int role = (cohort - (r.StopNumber - 1) % 3 + 3) % 3;
                 bool boarding = role == 0;
                 bool alreadyExited = role == 1;
                 int count;
                 if (boarding)
-                    count = nearStop && r.Target < RunState.Stops.Length - 1 ? CrowdAt(r.Target) : 0;
+                    count = nearStop && r.Target != r.EndStation ? CrowdAt(r.Target) : 0;
                 else if (alreadyExited)
-                    count = r.Target >= 2 && trainTravel - lastStopTravel < 235 ? CrowdAt(r.Target - 2) : 0;
+                    count = r.StopNumber >= 3 && trainTravel - lastStopTravel < 235 ? CrowdAt(previous - direction) : 0;
                 else
-                    count = r.Served >= 0 && r.Target > 0 ? CrowdAt(r.Target - 1) : 0;
+                    count = r.Served >= 0 && r.StopNumber > 1 ? CrowdAt(previous) : 0;
 
                 for (int j = 0; j < Capacity; j++)
                 {
@@ -99,14 +100,14 @@ namespace LineFour.Oido
 
                     float doorZ = doors[Mathf.RoundToInt(j * (doors.Length - 1f) / (count - 1))];
                     float offset = (j % 3 - 1) * .18f;
-                    float trainZ = path.SourceAt(trainTravel + doorZ);
-                    int station = alreadyExited ? r.Target - 1 : r.Target;
-                    float side = path.PlatformOnRight(station) ? 1 : -1;
+                    float trainZ = trainTravel + doorZ;
+                    int station = alreadyExited ? previous : r.Target;
+                    float side = !r.Reverse && path.PlatformOnRight(station) ? 1 : -1;
                     var inside = new Vector3(side * .64f, 1.40f, trainZ + .6f);
                     var doorway = new Vector3(side * 1.51f, 1.30f, trainZ);
                     var wait = new Vector3(side * (3.08f + .17f * (j % 3)), 1.265f, stop + doorZ + .48f + offset);
                     float exitAcross = side > 0 ? 2.75f + .15f * (j % 4) : 4.1f + .20f * (j % 4);
-                    var exit = new Vector3(side * exitAcross, 1.265f, (alreadyExited ? previous : stop) + doorZ - 1.15f + offset);
+                    var exit = new Vector3(side * exitAcross, 1.265f, (alreadyExited ? lastStopTravel : stop) + doorZ - 1.15f + offset);
 
                     // Let alighting passengers clear the doors before the waiting group boards.
                     float delay = (boarding ? 1.4f : 0) + .045f * (j % 5);
@@ -125,8 +126,8 @@ namespace LineFour.Oido
                     {
                         WalkingCount++;
                         swing = Mathf.Sin(progress * Mathf.PI * (boarding ? 6 : 8)) * 23;
-                        Vector3 direction = Vector3.Lerp(doorway - start, end - doorway, progress);
-                        heading = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+                        Vector3 walkingDirection = Vector3.Lerp(doorway - start, end - doorway, progress);
+                        heading = Mathf.Atan2(walkingDirection.x, walkingDirection.z) * Mathf.Rad2Deg;
                     }
                     else if (boarding && progress == 0)
                     {
@@ -134,7 +135,8 @@ namespace LineFour.Oido
                     }
 
                     position.y += Mathf.Abs(swing) * .0008f;
-                    person.root.SetPositionAndRotation(CurveRoute.Map(position), CurveRoute.Heading(position.z) * Quaternion.Euler(0, heading, 0));
+                    var frame = CurveRoute.RunningFrame(direction * position.z, r.Reverse);
+                    person.root.SetPositionAndRotation(frame.Point(position.x, position.y), frame.Rotation * Quaternion.Euler(0, heading, 0));
                     if(person.skin && person.skin.sharedMesh.blendShapeCount>=2){
                         person.skin.SetBlendShapeWeight(0,Mathf.Max(0,swing)*4);
                         person.skin.SetBlendShapeWeight(1,Mathf.Max(0,-swing)*4);

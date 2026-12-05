@@ -28,7 +28,7 @@ namespace LineFour.EditorTools
             }
             if(File.Exists(VerifyRequest) && EditorApplication.isPlaying && Time.frameCount>12)
             {
-                var sim=UnityEngine.Object.FindFirstObjectByType<Line4Drive>();
+                var sim=UnityEngine.Object.FindAnyObjectByType<Line4Drive>();
                 if(!sim || !sim.cabCamera.isActiveAndEnabled || sim.consist.GetComponentsInChildren<LODGroup>().Length!=10) return;
                 File.Delete(VerifyRequest);
                 ScreenCapture.CaptureScreenshot(Path.GetFullPath("Library/Line4_Play.png"));

@@ -121,6 +121,11 @@ namespace LineFour.Oido
                 var path = elevation.path;
                 float start = path.PlanTravelAt(elevation.Start, onParallel);
                 float end = path.PlanTravelAt(elevation.End, onParallel);
+                if (end <= start)
+                {
+                    flat = raised = new[] { start };
+                    return;
+                }
                 int steps = Mathf.CeilToInt(end - start);
                 flat = new float[steps + 1];
                 raised = new float[steps + 1];

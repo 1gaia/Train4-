@@ -16,6 +16,9 @@ namespace LineFour.Oido
         readonly float[] stops;
         readonly float[] parallelStops;
         readonly List<Vector2> curves = new List<Vector2>();
+        Quaternion continuationRotation = Quaternion.identity;
+        Vector3 continuationOffset;
+        float mainTravelOffset, parallelTravelOffset;
 
         internal static MappedTrack Read(TextAsset asset, TrackFrame firstArrival, float firstLength, float firstParallelLength,
             bool precision = false, int firstSection = 1)
@@ -103,6 +106,7 @@ namespace LineFour.Oido
 
         internal bool TryCurve(float travel, float warningDistance, float trainLength, out float remaining)
         {
+            travel -= mainTravelOffset;
             int low = 0, high = curves.Count;
             while (low < high)
             {
@@ -117,13 +121,15 @@ namespace LineFour.Oido
         internal float TravelAt(float source, bool parallel)
         {
             float[] stationDistances = parallel ? parallelStops : stops;
+            float offset = parallel ? parallelTravelOffset : mainTravelOffset;
             int section = TrackPath.Section(source);
-            if (section >= segments.Length) return stationDistances[section] + source - RouteSchedule.Stops[section];
-            return stationDistances[section] + segments[section].TravelAt(source, parallel);
+            if (section >= segments.Length) return stationDistances[section] + source - RouteSchedule.Stops[section] + offset;
+            return stationDistances[section] + segments[section].TravelAt(source, parallel) + offset;
         }
 
         internal float SourceAt(float distance, bool parallel)
         {
+            distance -= parallel ? parallelTravelOffset : mainTravelOffset;
             float[] stationDistances = parallel ? parallelStops : stops;
             int section = FindStation(stationDistances, distance);
             if (section >= segments.Length) return RouteSchedule.Stops[section] + distance - stationDistances[section];
@@ -134,16 +140,29 @@ namespace LineFour.Oido
         {
             int section = Mathf.Min(TrackPath.Section(source), segments.Length - 1);
             var segment = segments[section];
-            return segment.Frame(segment.TravelAt(source, false));
+            return ApplyContinuation(segment.Frame(segment.TravelAt(source, false)));
         }
 
         internal TrackFrame AtTravel(float distance, bool parallel)
         {
+            distance -= parallel ? parallelTravelOffset : mainTravelOffset;
             float[] stationDistances = parallel ? parallelStops : stops;
             int section = Mathf.Min(FindStation(stationDistances, distance), segments.Length - 1);
             var segment = segments[section];
-            return segment.Frame(segment.MainAt(distance - stationDistances[section], parallel));
+            return ApplyContinuation(segment.Frame(segment.MainAt(distance - stationDistances[section], parallel)));
         }
+
+        internal void ConnectAt(float source, TrackFrame authoredEnd, float mainTravel, float parallelTravel)
+        {
+            var mappedEnd = Frame(source);
+            continuationRotation = authoredEnd.Rotation * Quaternion.Inverse(mappedEnd.Rotation);
+            continuationOffset = authoredEnd.Position - continuationRotation * mappedEnd.Position;
+            mainTravelOffset = mainTravel - TravelAt(source, false);
+            parallelTravelOffset = parallelTravel - TravelAt(source, true);
+        }
+
+        TrackFrame ApplyContinuation(TrackFrame frame) =>
+            new TrackFrame(continuationOffset + continuationRotation * frame.Position, continuationRotation * frame.Rotation);
 
         static int FindStation(float[] stationDistances, float distance)
         {

@@ -26,7 +26,7 @@ namespace LineFour.Oido.EditorTools
         [Serializable] sealed class Recipe
         {
             public string name, surface, base_color_map, normal_map, metallic_smoothness_map, occlusion_map;
-            public float[] base_color_linear, base_color_srgb;
+            public float[] base_color_linear, base_color_srgb, emission_linear;
             public float alpha = 1, metallic, smoothness = .4f, normal_scale = 1, alpha_clip_threshold = .5f;
         }
 
@@ -204,6 +204,13 @@ namespace LineFour.Oido.EditorTools
                 linear?.Length == 3 ? new Color(linear[0], linear[1], linear[2]).gamma : Color.white;
             color.a = recipe.alpha;
             material.color = color;
+            if (recipe.emission_linear?.Length == 3)
+            {
+                var emission = recipe.emission_linear;
+                material.SetColor("_EmissionColor", new Color(emission[0], emission[1], emission[2]).gamma);
+                material.EnableKeyword("_EMISSION");
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+            }
             material.mainTexture = LoadTexture(data, recipe.base_color_map, true, false);
             material.SetTexture("_BumpMap", LoadTexture(data, recipe.normal_map, false, true));
             material.SetTexture("_MetallicGlossMap", LoadTexture(data, recipe.metallic_smoothness_map, false, false));

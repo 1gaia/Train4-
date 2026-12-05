@@ -63,7 +63,7 @@ namespace LineFour.Streets
                         expected.y-=path.ElevationAt(source);
                         expected+=path.Frame(source).Rotation*Vector3.right*layout.GroundEdge(source,east);
                         expected.y=RouteSurfaceLayout.GroundHeight(source);
-                        var grounds=UnityEngine.Object.FindObjectsByType<MeshFilter>(FindObjectsInactive.Include,FindObjectsSortMode.None).Where(f=>f.name.EndsWith("_Ground")&&f.sharedMesh&&f.sharedMesh.isReadable);
+                        var grounds=UnityEngine.Object.FindObjectsByType<MeshFilter>(FindObjectsInactive.Include).Where(f=>f.name.EndsWith("_Ground")&&f.sharedMesh&&f.sharedMesh.isReadable);
                         float error=grounds.SelectMany(f=>f.sharedMesh.vertices.Select(f.transform.TransformPoint)).Min(p=>Vector3.Distance(p,expected));
                         if(error>.05f)throw new InvalidDataException("Rendered street/terrain border error "+error+" at "+Labels[sample]);
                         File.AppendAllText("Library/VisualQuality/"+label+".txt",Labels[sample]+" ground edge "+(east?"E":"W")+": "+(error*1000).ToString("F2")+"mm\n");
@@ -79,7 +79,7 @@ namespace LineFour.Streets
                     Shot(camera,"Library/VisualQuality/AfterNightCab.png");
                 }
                 if(sample==0)File.AppendAllText("Library/VisualQuality/"+label+".txt",SystemInfo.graphicsDeviceName+"\n");
-                int active=UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).Count(r=>r.enabled&&r.gameObject.activeInHierarchy);
+                int active=UnityEngine.Object.FindObjectsByType<MeshRenderer>().Count(r=>r.enabled&&r.gameObject.activeInHierarchy);
                 File.AppendAllText("Library/VisualQuality/"+label+".txt",Labels[sample]+": "+active+" active renderers, "+measuredFps.ToString("F1")+" editor FPS; "+(UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576)+" MB allocated.\n");
                 sample++;frame=warming=0;
                 if(sample==Samples.Length){

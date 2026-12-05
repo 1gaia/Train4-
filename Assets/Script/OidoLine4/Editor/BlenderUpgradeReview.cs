@@ -44,7 +44,7 @@ namespace LineFour.Oido.EditorTools
                     {
                         doors[i] = (PlatformScreenDoors)bindings.GetArrayElementAtIndex(i).objectReferenceValue;
                         if (!doors[i] || !doors[i].isActiveAndEnabled || doors[i].name != source.stations[i].name + "Station" ||
-                            doors[i].transform.root.name != "BlenderUpgrade - Oido to Gojan")
+                            doors[i].transform.root.name != BlenderUpgradeSetup.RootName)
                             throw new InvalidDataException("Wrong active screen door binding at stop " + i);
                     }
                 }
@@ -93,8 +93,8 @@ namespace LineFour.Oido.EditorTools
                         var first = curve.GetComponentsInChildren<MeshFilter>().Single(f => f.name == "Track chunk 0");
                         if (Vector3.Distance(first.transform.position, path.AtTravel(seam).Position) > .003f)
                             throw new InvalidDataException("Generated track entered BlenderUpgrade coverage.");
-                        Shoot(path, seam, "GojanJoin", -1);
-                        File.AppendAllText(BlenderUpgradeSetup.Report, "PASS Play: first generated rail chunk begins beyond the imported Gojan section.\n");
+                        Shoot(path, seam, source.stations[^1].name + "Join", -1);
+                        File.AppendAllText(BlenderUpgradeSetup.Report, "PASS Play: first generated rail chunk begins beyond the imported route.\n");
                         End(false);
                         return;
                     }
@@ -124,6 +124,7 @@ namespace LineFour.Oido.EditorTools
 
         static void Shoot(TrackPath path, float at, string stationName, float side)
         {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
             var camera = drive.cabCamera;
             var previous = camera.targetTexture;
             var active = RenderTexture.active;

@@ -100,7 +100,7 @@ namespace LineFour.Oido.EditorTools
         {
             File.WriteAllText(Report,"Beginning 51-stop service verification\n");ScoreTests();
             var scene=SceneManager.GetActiveScene();Check(scene.path==Line4Setup.SceneFile,"Open Oido_Run");
-            var sim=Object.FindFirstObjectByType<Line4Drive>();Check(sim,"Driving controller");
+            var sim=Object.FindAnyObjectByType<Line4Drive>();Check(sim,"Driving controller");
             var old=scene.GetRootGameObjects().First(o=>o.name=="Oido - Geumjeong").transform;
             sim.passengerDoors=DoorCenters(sim);sim.passengerFabric=AssetDatabase.LoadAssetAtPath<Shader>("Assets/Script/OidoLine4/PassengerFabric.shader");
             Check(sim.passengerFabric && sim.passengerFabric.isSupported,"Passenger shader");
@@ -121,7 +121,7 @@ namespace LineFour.Oido.EditorTools
         }
         static void PlayCheck()
         {
-            var sim=Object.FindFirstObjectByType<Line4Drive>();if(!sim||Time.frameCount<frame)return;
+            var sim=Object.FindAnyObjectByType<Line4Drive>();if(!sim||Time.frameCount<frame)return;
             var flow=sim.GetComponent<PassengerFlow>();if(!flow)return;
             if(stage==0){
                 Check(sim.Opening && flow.VisibleCount==18,"Opening with waiting passengers");sim.BeginRun();

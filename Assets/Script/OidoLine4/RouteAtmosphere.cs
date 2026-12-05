@@ -25,7 +25,7 @@ namespace LineFour.Oido
         void Start()
         {
             drive=GetComponent<Line4Drive>();
-            foreach(var light in FindObjectsByType<Light>(FindObjectsSortMode.None))
+            foreach(var light in FindObjectsByType<Light>())
                 if(light.type==LightType.Directional){sun=light;break;}
             if(sun){sun.shadows=LightShadows.Soft;sun.shadowStrength=.8f;sun.shadowBias=.025f;sun.shadowNormalBias=.18f;sun.shadowCustomResolution=2048;}
             cabin=new GameObject("Cab and saloon lighting",typeof(Light)).GetComponent<Light>();

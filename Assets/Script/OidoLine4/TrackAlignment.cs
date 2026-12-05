@@ -127,11 +127,19 @@ namespace LineFour.Oido
                 Upgrade = new AuthoredRouteChain(blenderUpgrade);
                 int station = Upgrade.LastStation;
                 var stop = Upgrade.Frame(Upgrade.StopDistance(station));
+                var end = Upgrade.Frame(Upgrade.End(false));
                 float lift = TrackElevation.OriginalHeightAt(elevationData, Upgrade.EndSource);
-                var planar = new TrackFrame(stop.Position - Vector3.up * lift, stop.Rotation);
-                upgradeGroundDatum = planar.Position.y;
+                upgradeGroundDatum = end.Position.y - lift;
+                var forward = stop.Rotation * Vector3.forward;
+                forward.y = 0;
+                var planar = new TrackFrame(new Vector3(stop.Position.x, upgradeGroundDatum, stop.Position.z), Quaternion.LookRotation(forward));
                 mapped = MappedTrack.Read(mappedTrack, planar, Upgrade.StopDistance(station), Upgrade.StopDistance(station, true), false, station);
-                if (mapped == null) throw new FormatException("BlenderUpgrade requires the existing route beyond Gojan.");
+                if (mapped == null) throw new FormatException("BlenderUpgrade requires a mapped route beyond the last imported station.");
+                forward = end.Rotation * Vector3.forward;
+                forward.y = 0;
+                mapped.ConnectAt(Upgrade.EndSource,
+                    new TrackFrame(new Vector3(end.Position.x, upgradeGroundDatum, end.Position.z), Quaternion.LookRotation(forward)),
+                    Upgrade.End(false), Upgrade.End(true));
                 elevation = new TrackElevation(this, elevationData, resumeSource: Upgrade.EndSource);
                 UsesPrecisionStations = true;
                 return;

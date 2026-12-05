@@ -1,0 +1,24 @@
+{
+  "unit": "metre",
+  "links": [
+    {
+      "neighbor_asset": "Line4_Choji_Gojan_Route_v1",
+      "shared_station": "Gojan",
+      "blender_new_root_xyz": [
+        -397.7876281738281,
+        1523.8670654296875,
+        0.0
+      ],
+      "blender_new_root_yaw_rad": 0.4562802314758301,
+      "unity_new_root_xyz": [
+        -397.787628,
+        0.0,
+        1523.867065
+      ],
+      "unity_new_root_yaw_deg": -26.142931538817326,
+      "double_station_to_disable": "Station_Gojan or GojanStation on the new route",
+      "marker_positions_compared": 12,
+      "max_marker_error_m": 3.0517578125e-05
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LineFour.Oido
@@ -9,6 +10,7 @@ namespace LineFour.Oido
         public static readonly string[] Names = RouteSchedule.Names;
         public const float Tolerance=4;
         public const float MaxSpeed = 100f / 3.6f;
+        const float OppositeStopOffset = 200f; // The supplied 10-car stop markers face opposite ends of the platform.
         public bool CurveBraking { get; private set; }
         internal bool[] ScreenDoorStops;
         float stopError;
@@ -24,9 +26,38 @@ namespace LineFour.Oido
         public DoorPhase Phase;
         public bool Doors => Phase!=DoorPhase.Closed;
         public bool Complete;
-        public float Remaining => CurveRoute.Path.TravelAt(Stops[Target]) - CurveRoute.Path.TravelAt(Distance);
+        public int StartStation { get; private set; }
+        public int EndStation { get; private set; } = Stops.Length - 1;
+        public int Direction => EndStation < StartStation ? -1 : 1;
+        public bool Reverse => Direction < 0;
+        public int StopCount => Mathf.Abs(EndStation - StartStation) + 1;
+        public int StopNumber => Mathf.Abs(Target - StartStation) + 1;
+
+        internal float StopTravel(int station)
+        {
+            var path = CurveRoute.Path;
+            float travelAtStop = path.TravelAt(Stops[station], Reverse);
+            return Reverse ? travelAtStop - OppositeStopOffset : travelAtStop;
+        }
+
+        internal float StopSource(int station) => Reverse
+            ? CurveRoute.Path.SourceAt(StopTravel(station), true) : Stops[station];
+
+        public float Remaining => Direction * (StopTravel(Target) - CurveRoute.Path.TravelAt(Distance, Reverse));
         public bool InZone => Mathf.Abs(Remaining) <= Tolerance;
         public bool Stopped => Speed < 0.01f;
+
+        internal void ConfigureService(int start, int end)
+        {
+            StartStation = start;
+            EndStation = end;
+            Served = -1;
+            Score = Misses = LastAccuracy = 0;
+            LastError = 0;
+            Receipt = "첫 승하차 대기";
+            Phase = DoorPhase.Closed;
+            RestartSection();
+        }
 
         public void Step(float dt, bool power, bool brake, bool emergency)
         {
@@ -46,8 +77,8 @@ namespace LineFour.Oido
                     LastAccuracy=Mathf.RoundToInt(100*Mathf.Clamp01(1-Mathf.Abs(LastError)/Tolerance));
                     Score+=225+LastAccuracy;
                     Receipt=Names[Target]+"  승하차 +200  ·  정차 +"+LastAccuracy+"  ·  닫기 +25";
-                    Complete=Target==Stops.Length-1;
-                    if(!Complete) Target++;
+                    Complete = Target == EndStation;
+                    if (!Complete) Target += Direction;
                 }
                 return;
             }
@@ -60,10 +91,10 @@ namespace LineFour.Oido
             if (path != runningPath || Distance != lastDistance)
             {
                 runningPath = path;
-                travel = path.TravelAt(Distance);
+                travel = path.TravelAt(Distance, Reverse);
             }
-            float predictedTravel = (float)(travel + (previous + Speed) * .5f * dt);
-            if (CurveRoute.TryCurveLimitAtTravel(predictedTravel, out float toCurve, out int limitKmh))
+            float predictedTravel = (float)(travel + Direction * (previous + Speed) * .5f * dt);
+            if (CurveRoute.TryCurveLimitAtTravel(predictedTravel, out float toCurve, out int limitKmh, Reverse))
             {
                 const float approachDeceleration = .8f;
                 float limit = limitKmh / 3.6f;
@@ -71,8 +102,8 @@ namespace LineFour.Oido
                 CurveBraking = Speed > allowed;
                 Speed = Mathf.Min(Speed, allowed);
             }
-            travel += (previous + Speed) * .5f * dt;
-            Distance = lastDistance = path.SourceAt((float)travel);
+            travel += Direction * (previous + Speed) * .5f * dt;
+            Distance = lastDistance = path.SourceAt((float)travel, Reverse);
             if (Remaining < -Tolerance) {
                 Score-=100;Misses++;Missed=true;Speed=0;Receipt=Names[Target]+"  무정차 통과 −100";
             }
@@ -83,7 +114,8 @@ namespace LineFour.Oido
             if (Complete || Missed || !Stopped || !InZone) return;
             if (Phase==DoorPhase.Closed) {
                 stopError = -Remaining;
-                if (ScreenDoorStops != null && Target < ScreenDoorStops.Length && ScreenDoorStops[Target])
+                if (Reverse) Distance = StopSource(Target);
+                else if (ScreenDoorStops != null && Target < ScreenDoorStops.Length && ScreenDoorStops[Target])
                     Distance = Stops[Target];
                 Phase=DoorPhase.Opening; Dwell=0; Speed=0;
             }
@@ -94,8 +126,11 @@ namespace LineFour.Oido
         {
             if(Doors)return;
             if (Complete) { Served=-1; Score=Misses=LastAccuracy=0;LastError=0;Receipt="첫 승하차 대기"; }
-            Target=Served+1; Distance=Stops[Mathf.Max(0,Served)]; Speed=0;
-            if(Missed) Distance=Stops[Target]-24;
+            Target = Served < 0 ? StartStation : Served + Direction;
+            Distance = StopSource(Served < 0 ? StartStation : Served);
+            Speed = 0;
+            if (Missed && Served >= 0)
+                Distance = CurveRoute.Path.SourceAt(StopTravel(Target) - Direction * 24, Reverse);
             runningPath=null;
             Missed=false;
             DoorTravel=0; Dwell=0; Phase=DoorPhase.Closed; Complete=false;
@@ -118,8 +153,25 @@ namespace LineFour.Oido
         Vector3 screenDoorDirection;
         PassengerFlow passengers;
         CurveRoute curve;
+        RouteAudio routeAudio;
         public bool Opening { get; private set; }=true;
         float titleTime;
+        static readonly (int Start, int End)[] Services = { (0, 50), (50, 0), (0, 23), (23, 3), (0, 47) };
+        static readonly string[] ServiceLabels = System.Array.ConvertAll(Services, service => RunState.Names[service.End] + "행");
+        static readonly string[] StationLabels = System.Array.ConvertAll(RouteSchedule.Ids, id =>
+            id + "  " + RouteSchedule.Names[System.Array.IndexOf(RouteSchedule.Ids, id)]);
+        static readonly string[] StationViewLabels = { "승강장", "상공" };
+        int selectedService = -1;
+        int selectedStart;
+        GUIStyle serviceButton;
+        GUIStyle stationSearchStyle;
+        internal bool ViewingStation { get; private set; }
+        int viewedStation;
+        bool aerialStationView;
+        Pose cameraBeforeStationView;
+        string stationSearch = "";
+        Vector2 stationScroll;
+        readonly List<int> stationMatches = new List<int>();
         public readonly RunState run = new RunState();
         public int View { get; private set; }
         private Vector3 origin;
@@ -147,20 +199,44 @@ namespace LineFour.Oido
             curve = gameObject.AddComponent<CurveRoute>();
             curve.Prepare(this);
             gameObject.AddComponent<RouteAtmosphere>();
-            gameObject.AddComponent<RouteAudio>();
+            routeAudio = gameObject.AddComponent<RouteAudio>();
             UpdateCamera();
         }
         public void BeginRun()
         {
+            if (!Opening) return;
+            var service = Services[Mathf.Max(0, selectedService)];
+            StartService(selectedService < 0 ? service.Start : selectedStart, service.End);
+        }
+
+        void StartService(int start, int end)
+        {
+            if (movingScreenDoors) movingScreenDoors.SetOpening(0, screenDoorDirection);
+            movingScreenDoors = null;
+            if (lastDoorWeight > 0)
+            {
+                for (int i = 0; i < doorCars.Length; i++)
+                    doorCars[i].SetBlendShapeWeight(openingRight ? 1 - platformShapes[i] : platformShapes[i], 0);
+            }
+            lastDoorWeight = 0;
+            power = brake = emergency = false;
+            ViewingStation = false;
+            run.ConfigureService(start, end);
+            if (routeAudio) routeAudio.ResetForRun();
+            consist.position = origin + Vector3.forward * run.Distance;
+            curve.PlaceTrain(consist.position, run.Reverse);
+            curve.ShowTrack(consist.position.z, cabCamera.farClipPlane);
             Opening = false;
             View = 1;
             yaw = pitch = 0;
+            ReleaseMouse();
             UpdateCamera();
         }
         public void ReplayOpening()
         {
             if(!run.Complete)return;
             run.RestartSection();consist.position=origin;Opening=true;View=0;yaw=pitch=titleTime=0;
+            selectedService = -1;
             curve.PlaceTrain(origin);
             curve.ShowTrack(origin.z, cabCamera.farClipPlane);
             ReleaseMouse();passengers.Display(run);
@@ -187,14 +263,21 @@ namespace LineFour.Oido
 
         void Update()
         {
+            if (ViewingStation)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape)) CloseStationView();
+                return;
+            }
+            if (Input.GetKeyDown(KeyCode.M))
+            {
+                OpenStationView();
+                return;
+            }
             if(Opening) {
                 titleTime+=Time.deltaTime;
                 Vector3 eye=Vector3.Lerp(new Vector3(-6.8f,3.5f,6),new Vector3(-5.6f,3.25f,4),Mathf.PingPong(titleTime*.07f,1));
                 cabCamera.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(new Vector3(0,2,-4)-eye));
-                float k=Mathf.Min(Screen.width/1200f,Screen.height/680f);
-                Vector2 mouse=new Vector2(Input.mousePosition.x/k,(Screen.height-Input.mousePosition.y)/k);
-                if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter)||
-                    (Input.GetMouseButtonDown(0)&&StartButton(Screen.height/k).Contains(mouse)))BeginRun();
+                if (selectedService >= 0 && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))) BeginRun();
                 passengers.Display(run); return;
             }
             if (Input.GetKeyDown(KeyCode.C)) CycleView();
@@ -223,9 +306,9 @@ namespace LineFour.Oido
                 // Closing the last few millimeters can advance the target to the next station.
                 if (weight > 0 && lastDoorWeight <= 0)
                 {
-                    movingScreenDoors = run.Target < screenDoors.Length ? screenDoors[run.Target] : null;
+                    movingScreenDoors = !run.Reverse && run.Target < screenDoors.Length ? screenDoors[run.Target] : null;
                     screenDoorDirection = CurveRoute.Heading(RunState.Stops[run.Target]) * Vector3.forward;
-                    openingRight = CurveRoute.Path.PlatformOnRight(run.Target);
+                    openingRight = !run.Reverse && CurveRoute.Path.PlatformOnRight(run.Target);
                 }
                 for (int i = 0; i < doorCars.Length; i++)
                     doorCars[i].SetBlendShapeWeight(openingRight ? 1 - platformShapes[i] : platformShapes[i], weight);
@@ -234,7 +317,7 @@ namespace LineFour.Oido
                 lastDoorWeight=weight;
             }
             consist.position=origin+Vector3.forward*run.Distance;
-            curve.PlaceTrain(consist.position);
+            curve.PlaceTrain(consist.position, run.Reverse);
             curve.ShowTrack(consist.position.z, cabCamera.farClipPlane);
             passengers.Display(run);
             rolling.volume=0;
@@ -256,11 +339,12 @@ namespace LineFour.Oido
 
         void UpdateCamera()
         {
+            if (ViewingStation) return;
             Vector3 nose=consist.position;
             if (View == 0)
             {
                 curve.ResetLods();
-                TrackFrame frame = CurveRoute.AtOffset(nose.z, -18);
+                TrackFrame frame = CurveRoute.AtOffset(nose.z, -18, run.Reverse);
                 Vector3 aim = frame.Point(nose.x, nose.y + 1.9f);
                 Vector3 orbit = Quaternion.Euler(-Mathf.Clamp(39 + pitch, 10, 79), 20 + yaw, 0) * Vector3.forward * orbitDistance;
                 orbit = frame.Rotation * orbit;
@@ -270,7 +354,7 @@ namespace LineFour.Oido
             bool saloon = View == 2;
             Vector3 eye = saloon ? saloonEye : new Vector3(.36f, CabEyeHeight, cabEyeZ - .16f);
             Vector3 facing = saloon ? new Vector3(0, -.02f, -1) : new Vector3(0, -.13f, 1);
-            Vector3 position = curve.CameraOnTrain(nose, eye, saloon, out Quaternion heading);
+            Vector3 position = curve.CameraOnTrain(nose, eye, saloon, out Quaternion heading, run.Reverse);
             cabCamera.transform.SetPositionAndRotation(position, heading * Quaternion.LookRotation(facing) * Quaternion.Euler(pitch, yaw, 0));
         }
         public void TurnView(float horizontal,float vertical)
@@ -290,6 +374,7 @@ namespace LineFour.Oido
 
         void RectColor(float x,float y,float w,float h,Color c)
         {
+            if (Event.current.type != EventType.Repaint) return;
             GUI.color=c; GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture); GUI.color=Color.white;
         }
         void Label(float x,float y,float w,float h,string msg,int size,Color color,bool bold=false)
@@ -297,6 +382,109 @@ namespace LineFour.Oido
             style.fontSize=size; style.fontStyle=bold?FontStyle.Bold:FontStyle.Normal; style.normal.textColor=color;
             GUI.Label(new Rect(x,y,w,h),msg,style);
         }
+
+        void OpenStationView()
+        {
+            ReleaseMouse();
+            cameraBeforeStationView = new Pose(cabCamera.transform.position, cabCamera.transform.rotation);
+            ViewingStation = true;
+            viewedStation = Opening ? selectedStart : run.Target;
+            aerialStationView = false;
+            stationSearch = "";
+            RefreshStationMatches();
+            stationScroll.y = Mathf.Max(0, viewedStation * 30 - 60);
+            ShowStation();
+        }
+
+        void CloseStationView()
+        {
+            ViewingStation = false;
+            cabCamera.transform.SetPositionAndRotation(cameraBeforeStationView.position, cameraBeforeStationView.rotation);
+            curve.ShowTrack(consist.position.z, cabCamera.farClipPlane);
+        }
+
+        int StationViewDestination()
+        {
+            int destination = Opening ? Services[Mathf.Max(0, selectedService)].End : run.EndStation;
+            if (destination != viewedStation) return destination;
+            int jinjeop = RouteSchedule.Stops.Length - 1;
+            return viewedStation == jinjeop ? 0 : jinjeop;
+        }
+
+        internal static Pose StationCameraPose(TrackPath path, int station, bool aerial)
+        {
+            // Stops are at the front of the consist. Frame the platform near its middle.
+            var center = path.AtTravel(path.TravelAt(RouteSchedule.Stops[station]) - 100f);
+            float side = path.PlatformOnRight(station) ? 1 : -1;
+            Vector3 eye = aerial ? center.Point(side * 62, 58) - center.Rotation * Vector3.forward * 44 :
+                center.Point(side * 3.2f, 3.05f) - center.Rotation * Vector3.forward * 34;
+            Vector3 target = aerial ? center.Point(0, 1.5f) : center.Point(side * 2.4f, 2.1f);
+            return new Pose(eye, Quaternion.LookRotation(target - eye));
+        }
+
+        void ShowStation()
+        {
+            var pose = StationCameraPose(CurveRoute.Path, viewedStation, aerialStationView);
+            cabCamera.transform.SetPositionAndRotation(pose.position, pose.rotation);
+            curve.ShowTrack(RouteSchedule.Stops[viewedStation], cabCamera.farClipPlane);
+        }
+
+        void RefreshStationMatches()
+        {
+            stationMatches.Clear();
+            string query = stationSearch.Trim();
+            for (int i = 0; i < StationLabels.Length; i++)
+            {
+                if (StationLabels[i].IndexOf(query, System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    RouteSchedule.English[i].IndexOf(query, System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    stationMatches.Add(i);
+            }
+        }
+
+        void DrawStationView(float h)
+        {
+            RectColor(24,22,310,h-46,Ink);
+            Label(42,30,170,32,"역 둘러보기",21,Color.white,true);
+            if (GUI.Button(new Rect(214,32,102,27), "돌아가기 · Esc", serviceButton))
+            {
+                CloseStationView();
+                return;
+            }
+            Label(42,67,274,23,"역 이름 또는 역 번호",14,Pale);
+            string query = GUI.TextField(new Rect(42,91,274,27), stationSearch, 40, stationSearchStyle);
+            if (query != stationSearch)
+            {
+                stationSearch = query;
+                stationScroll = Vector2.zero;
+                RefreshStationMatches();
+            }
+            Label(42,123,274,24,StationLabels[viewedStation],17,Blue,true);
+            int view = GUI.SelectionGrid(new Rect(42,151,274,30), aerialStationView ? 1 : 0, StationViewLabels, 2, serviceButton);
+            if ((view == 1) != aerialStationView)
+            {
+                aerialStationView = view == 1;
+                ShowStation();
+            }
+            if (stationMatches.Count == 0) Label(42,191,274,28,"검색 결과 없음",14,Pale);
+            stationScroll = GUI.BeginScrollView(new Rect(42,191,274,h-295), stationScroll,
+                new Rect(0,0,255,stationMatches.Count*30));
+            for (int i = 0; i < stationMatches.Count; i++)
+            {
+                int station = stationMatches[i];
+                if (GUI.Toggle(new Rect(0,i*30,255,27), station == viewedStation, StationLabels[station], serviceButton) &&
+                    station != viewedStation)
+                {
+                    viewedStation = station;
+                    ShowStation();
+                }
+            }
+            GUI.EndScrollView();
+            int destination = StationViewDestination();
+            Label(42,h-97,274,25,RunState.Names[destination] + "행으로 새 운행",14,Pale);
+            if (GUI.Button(new Rect(42,h-66,274,30), "이 역으로 열차 이동", serviceButton))
+                StartService(viewedStation, destination);
+        }
+
         static Rect StartButton(float h) => new Rect(56,h*.5f+146,365,48);
         void Title(float h)
         {
@@ -304,31 +492,60 @@ namespace LineFour.Oido
             RectColor(26,y,444,451,Ink);RectColor(26,y,444,5,Blue);
             Label(56,y+26,375,28,"SEOUL METRO     /     LINE 04",16,Blue,true);
             Label(53,y+63,395,83,"4호선 운전실",48,Color.white,true);
-            Label(56,y+151,370,34,"오이도  →  진접      51개 역 각역정차",20,Pale,true);
+            Label(56,y+132,375,24,"행선지를 선택하세요",16,Color.white,true);
+            int service = GUI.SelectionGrid(new Rect(56,y+162,365,35), selectedService, ServiceLabels, ServiceLabels.Length, serviceButton);
+            if (service >= 0 && service != selectedService)
+            {
+                selectedService = service;
+                selectedStart = Services[service].Start;
+            }
             RectColor(56,y+202,363,1,new Color(.27f,.39f,.44f));
             Label(56,y+213,375,29,"정차 표지 ±4 m 안에서 멈추세요.",17,Color.white,true);
-            Label(56,y+248,380,26,"승하차 +200   ·   정차 오차 보너스 0~100",16,Pale);
-            Label(56,y+278,380,26,"문 열기 +25   ·   닫기 +25   ·   통과 −100",16,Pale);
+            bool enabled = GUI.enabled;
+            if (selectedService >= 0)
+            {
+                int destination = Services[selectedService].End;
+                GUI.enabled = enabled && selectedStart > (destination == 0 ? 1 : 0);
+                if (GUI.Button(new Rect(56,y+250,33,32), "‹", serviceButton))
+                    selectedStart -= selectedStart - 1 == destination ? 2 : 1;
+                GUI.enabled = enabled && selectedStart < (destination == RunState.Stops.Length - 1 ? destination - 1 : RunState.Stops.Length - 1);
+                if (GUI.Button(new Rect(388,y+250,33,32), "›", serviceButton))
+                    selectedStart += selectedStart + 1 == destination ? 2 : 1;
+                GUI.enabled = enabled;
+                Label(99,y+250,283,32,RunState.Names[selectedStart]+"  →  "+RunState.Names[destination],20,Color.white,true);
+                Label(56,y+286,365,26,"출발역 변경    ·    "+(Mathf.Abs(destination-selectedStart)+1)+"개 역",15,Pale);
+            }
             Label(56,y+324,385,27,"W 가속    S 제동    E 출입문    C 시점",15,Color.white);
-            Rect b=StartButton(h);RectColor(b.x,b.y,b.width,b.height,Blue);
-            Label(b.x+18,b.y,340,48,"운행 시작                         ENTER  ↵",20,Ink,true);
+            GUI.enabled = enabled && selectedService >= 0;
+            if (GUI.Button(StartButton(h), "운행 시작  ·  Enter", serviceButton)) BeginRun();
+            GUI.enabled = enabled;
         }
         void OnGUI()
         {
-            if (Event.current.type!=EventType.Repaint) return;
+            if (!curve) return;
             if(style==null) style=new GUIStyle(GUI.skin.label){font=font,alignment=TextAnchor.MiddleLeft,padding=new RectOffset()};
+            if (serviceButton == null) serviceButton = new GUIStyle(GUI.skin.button) { font = font, fontSize = 14 };
+            if (stationSearchStyle == null) stationSearchStyle = new GUIStyle(GUI.skin.textField) { font = font, fontSize = 15 };
             float s=Mathf.Min(Screen.width/1200f,Screen.height/680f), w=Screen.width/s, h=Screen.height/s;
             Matrix4x4 saved=GUI.matrix; GUI.matrix=Matrix4x4.Scale(new Vector3(s,s,1));
-            if(Opening){Title(h);GUI.matrix=saved;return;}
+            if (ViewingStation) DrawStationView(h);
+            else if (GUI.Button(new Rect(w-185,h-135,161,30), "역 둘러보기 · M", serviceButton)) OpenStationView();
+            else if (Opening) Title(h);
+            else if (Event.current.type == EventType.Repaint) DrawDrivingHud(w, h);
+            GUI.matrix=saved;
+        }
+
+        void DrawDrivingHud(float w, float h)
+        {
             float remaining=run.Remaining;
             RectColor(24,22,262,64,Ink); RectColor(24,22,5,64,Blue);
             Label(43,24,220,22,"SEOUL METRO   /   LINE 04",13,Blue,true);
-            Label(43,44,235,34,"오이도 → 진접",22,Color.white,true);
+            Label(43,44,235,34,RunState.Names[run.EndStation]+"행",22,Color.white,true);
             RectColor(24,94,382,64,Ink);
             Label(42,96,350,27,"운행 점수   "+run.Score.ToString("N0")+" 점",18,Blue,true);
             Label(42,124,355,28,run.Receipt,14,Pale);
             RectColor(w-360,22,336,64,Ink);
-            Label(w-343,25,250,22,run.Complete?"운행 종료":(run.Served<0?"출발역":"정차역")+"   "+(run.Target+1)+" / "+RunState.Stops.Length,13,Blue,true);
+            Label(w-343,25,250,22,run.Complete?"운행 종료":(run.Served<0?"출발역":"정차역")+"   "+run.StopNumber+" / "+run.StopCount,13,Blue,true);
             Label(w-343,44,225,31,RunState.Names[run.Target],21,Color.white,true);
             Label(w-127,43,100,30,(Mathf.Abs(remaining)<12?remaining.ToString("0.00"):Mathf.RoundToInt(remaining).ToString())+" m",19,Pale);
             if(Mathf.Abs(remaining)<100){
@@ -338,7 +555,13 @@ namespace LineFour.Oido
                 RectColor(x-1,117,2,16,Color.white);
                 RectColor(x-Mathf.Clamp(remaining,-12,12)*8.7f-2,116,4,19,Color.yellow);
             }
-            if (!run.Complete && !run.Missed && CurveRoute.TryCurveLimit(run.Distance, out float toCurve, out int curveLimit))
+            string announcement = routeAudio ? routeAudio.ApproachStatus : null;
+            if (!string.IsNullOrEmpty(announcement))
+            {
+                RectColor(w-360,151,336,34,Ink);
+                Label(w-343,151,305,34,announcement,15,Blue,true);
+            }
+            if (!run.Complete && !run.Missed && CurveRoute.TryCurveLimit(run.Distance, out float toCurve, out int curveLimit, run.Reverse))
             {
                 RectColor(24,166,292,58,Ink);
                 Label(42,168,255,25,"곡선 구간   제한 " + curveLimit + " km/h",17,Color.yellow,true);
@@ -353,7 +576,7 @@ namespace LineFour.Oido
                 run.Missed?"통과 −100   ·   R  재접근":
                 run.InZone && run.Stopped?"정위치 정차   ·   E  문 열기":
                 remaining <= run.Speed*run.Speed/2.46f+12?"정차 지점 접근   ·   S  제동":
-                run.Distance<2?"W  길게 눌러 출발":"정차 표지 ±4 m 이내에 정차";
+                run.Served == run.StartStation && Mathf.Abs(run.Distance - run.StopSource(run.StartStation)) < 2 ? "W  길게 눌러 출발":"정차 표지 ±4 m 이내에 정차";
             RectColor(24,h-112,433,88,Ink); RectColor(24,h-112,433,3,Blue);
             Label(43,h-101,83,55,Mathf.RoundToInt(run.Speed*3.6f).ToString("00"),38,Color.white,true);
             Label(104,h-92,73,34,"km/h",15,Pale);
@@ -362,15 +585,14 @@ namespace LineFour.Oido
             RectColor(43,h-44,113,4,new Color(.23f,.32f,.37f)); RectColor(43,h-44,113*run.Speed/RunState.MaxSpeed,4,Blue);
             RectColor(w-442,h-97,418,73,Ink);
             Label(w-425,h-94,397,31,View==2?"WASD 객실 이동    ↑ 가속    ↓ 제동    E 승하차":"W 가속     S 제동     Space 비상 제동     E 승하차",15,Color.white,true);
-            Label(w-425,h-61,410,26,View==0?"우클릭 회전   휠 거리   F 초기화   C 운전석":"C 시점    우클릭 드래그 둘러보기    F 정면    R 재시작",14,Pale);
+            Label(w-425,h-61,397,26,View==0?"우클릭 회전   휠 거리   F 초기화   C 운전석":"C 시점    우클릭 드래그 둘러보기    F 정면    R 재시작",14,Pale);
             if(run.Complete){
                 float x=w*.5f-207,y=h*.5f-86;
                 RectColor(x,y,414,172,Ink);
-                Label(x+22,y+12,370,28,"진접 종착   /   51개 역 승하차 완료",19,Blue,true);
+                Label(x+22,y+12,370,28,RunState.Names[run.EndStation]+" 종착   /   "+run.StopCount+"개 역 운행 완료",19,Blue,true);
                 Label(x+22,y+49,365,61,run.Score.ToString("N0")+" 점",38,Color.white,true);
                 Label(x+22,y+119,375,30,"통과 "+run.Misses+"회     R  새 운행",17,Pale);
             }
-            GUI.matrix=saved;
         }
     }
 }

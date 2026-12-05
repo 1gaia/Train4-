@@ -1,0 +1,32 @@
+{
+  "previous": "Line4_Sangnoksu_Banwol_Route_v3_DoorFix",
+  "root_position": [
+    0,
+    0,
+    0
+  ],
+  "unity_root_yaw": 0.0,
+  "pairs": [
+    [
+      "Outlet_Daeyami_T02",
+      "Join_Banwol_T02"
+    ],
+    [
+      "Outlet_Daeyami_T01",
+      "Join_Banwol_T01"
+    ]
+  ],
+  "driving_paths": {
+    "Line4_BanwolJoin_To_Surisan": {
+      "length_m": 4552.821055474397,
+      "csv": "Line4_BanwolJoin_To_Surisan_Unity.csv",
+      "track": "Up"
+    },
+    "Line4_Surisan_To_BanwolJoin": {
+      "length_m": 4558.517518254775,
+      "csv": "Line4_Surisan_To_BanwolJoin_Unity.csv",
+      "track": "Down"
+    }
+  },
+  "zero_scale": "Unit metres, root scale 1; remove the duplicated CSV endpoint at join"
+}

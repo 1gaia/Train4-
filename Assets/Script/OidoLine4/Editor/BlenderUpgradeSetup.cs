@@ -11,10 +11,20 @@ namespace LineFour.Oido.EditorTools
     public static class BlenderUpgradeSetup
     {
         const string Data = "Assets/BlenderUpgrade";
-        const string RootName = "BlenderUpgrade - Oido to Gojan";
+        internal const string RootName = "BlenderUpgrade - Oido to Beomgye";
         internal const string Report = "Library/BlenderUpgrade/Unity.txt";
 
-        internal static bool Installed(Scene scene) => scene.isLoaded && scene.GetRootGameObjects().Any(r => r.name == RootName);
+        static GameObject FindRoute(Scene scene) =>
+            scene.GetRootGameObjects().SingleOrDefault(r => r.name == RootName ||
+                r.name == "BlenderUpgrade - Oido to Surisan" || r.name == "BlenderUpgrade - Oido to Gojan");
+
+        internal static bool Installed(Scene scene) => scene.isLoaded && FindRoute(scene);
+
+        public static void ApplySavedScene()
+        {
+            EditorSceneManager.OpenScene(OidoJeongwangSetup.ScenePath);
+            Apply();
+        }
 
         public static void ApplyAndReview()
         {
@@ -39,7 +49,7 @@ namespace LineFour.Oido.EditorTools
             BlenderUpgradeReview.Begin();
         }
 
-        [MenuItem("Tools/Line 4/Apply BlenderUpgrade Oido to Gojan")]
+        [MenuItem("Tools/Line 4/Apply BlenderUpgrade route")]
         public static void Apply()
         {
             var scene = SceneManager.GetSceneByPath(OidoJeongwangSetup.ScenePath);
@@ -49,11 +59,14 @@ namespace LineFour.Oido.EditorTools
             File.WriteAllText(Report, $"Unity {Application.unityVersion}\n");
             var manifest = AssetDatabase.LoadAssetAtPath<TextAsset>(Data + "/RouteChain.json");
             var source = JsonUtility.FromJson<BlenderUpgradeManifest>(manifest.text);
+            var group = FindRoute(scene);
             var imports = source.segments.Select(model =>
             {
                 string folder = Data + "/" + model.asset;
                 var fbx = folder + "/" + model.asset + ".fbx";
-                var asset = OidoJeongwangSetup.ImportModel(fbx, folder);
+                var asset = group && group.transform.Find(model.asset)
+                    ? AssetDatabase.LoadAssetAtPath<GameObject>(fbx)
+                    : OidoJeongwangSetup.ImportModel(fbx, folder);
                 CheckInventory(model, asset, fbx);
                 return asset;
             }).ToArray();
@@ -71,12 +84,16 @@ namespace LineFour.Oido.EditorTools
                 serializedPath.FindProperty("blenderUpgrade").objectReferenceValue = manifest;
                 serializedPath.ApplyModifiedProperties();
                 var path = alignment.Build();
-                var group = scene.GetRootGameObjects().SingleOrDefault(r => r.name == RootName);
                 if (!group)
                 {
                     group = new GameObject(RootName, typeof(AuthoredOidoRoute));
                     SceneManager.MoveGameObjectToScene(group, scene);
                     Undo.RegisterCreatedObjectUndo(group, "Add BlenderUpgrade route");
+                }
+                else if (group.name != RootName)
+                {
+                    Undo.RecordObject(group, "Update imported route name");
+                    group.name = RootName;
                 }
 
                 var models = new Transform[imports.Length];
@@ -100,24 +117,35 @@ namespace LineFour.Oido.EditorTools
                     models[i] = holder;
                 }
 
-                var oldRoute = scene.GetRootGameObjects().Single(r => r.name == "Oido - Geumjeong");
+                var legacyStations = scene.GetRootGameObjects().Where(r =>
+                    r.name == "Oido - Geumjeong" || r.name == "Geumjeong - Jinjeop")
+                    .SelectMany(r => r.transform.Cast<Transform>()).ToArray();
                 foreach (var previous in scene.GetRootGameObjects().Where(r => r != group && r.GetComponent<AuthoredOidoRoute>()))
                     Disable(previous.transform);
                 var drive = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Line4Drive>(true)).Single();
                 var driveSettings = new SerializedObject(drive);
                 var bindings = driveSettings.FindProperty("screenDoors");
+                if (bindings.arraySize < source.stations.Length) bindings.arraySize = source.stations.Length;
                 for (int i = 0; i < source.stations.Length; i++)
                 {
                     var station = source.stations[i];
                     var model = group.GetComponentsInChildren<Transform>().Single(t => t.name == station.name + "Station");
                     if (!model.IsChildOf(models[station.model])) throw new InvalidDataException("Wrong owner for shared station " + station.name);
-                    var frame = path.Frame(RouteSchedule.Stops[i]);
-                    var marker = model.GetComponentsInChildren<Transform>().Single(t => t.name == station.stop);
-                    float error = Vector3.Distance(marker.position, frame.Point(0, TrackMesh.RailTop));
+                    float stopTravel = path.TravelAt(RouteSchedule.Stops[i]);
+                    var frame = path.AtTravel(stopTravel);
+                    var markerRoot = station.frontOffset == 0 ? model : models[station.model];
+                    var marker = markerRoot.GetComponentsInChildren<Transform>().Single(t => t.name == station.stop);
+                    var markerFrame = path.AtTravel(stopTravel - station.frontOffset);
+                    float error = Vector3.Distance(marker.position, markerFrame.Point(0, TrackMesh.RailTop));
                     if (error > .006f) throw new InvalidDataException($"{station.name} stop displaced by {error:F5}m.");
-                    var doors = OidoJeongwangSetup.BindDoors(model, $"{station.name}_PSD_T{station.track:00}_", frame.Rotation * Vector3.forward);
+                    string prefix = string.IsNullOrEmpty(station.doorPrefix) ? $"{station.name}_PSD_T{station.track:00}_" : station.doorPrefix;
+                    var doors = OidoJeongwangSetup.BindDoors(model, prefix, frame.Rotation * Vector3.forward);
+                    var leaf = (Transform)new SerializedObject(doors).FindProperty("frontLeaves").GetArrayElementAtIndex(0).objectReferenceValue;
+                    float side = PlatformSideAtDoor(path, stopTravel, leaf.position);
+                    if (Mathf.Abs(side) < 1 || (side > 0) != station.right)
+                        throw new InvalidDataException($"{station.name} platform and train doors are on different sides ({side:F2}m).");
                     bindings.GetArrayElementAtIndex(i).objectReferenceValue = doors;
-                    Disable(oldRoute.transform.Cast<Transform>().Single(t => t.name.StartsWith(RouteSchedule.Ids[i] + " ", StringComparison.Ordinal)));
+                    Disable(legacyStations.Single(t => t.name.StartsWith(RouteSchedule.Ids[i] + " ", StringComparison.Ordinal)));
                     File.AppendAllText(Report, $"PASS {station.name}, T{station.track:00}, {path.TravelAt(RouteSchedule.Stops[i]):F2}m, stop error {error * 1000:F2}mm, doors {(station.right ? "right" : "left")}.\n");
                 }
                 driveSettings.ApplyModifiedProperties();
@@ -141,6 +169,22 @@ namespace LineFour.Oido.EditorTools
             }
         }
 
+        static float PlatformSideAtDoor(TrackPath path, float stopTravel, Vector3 door)
+        {
+            // On a curved platform the door and front of the train have different track normals.
+            float nearest = float.PositiveInfinity;
+            float side = 0;
+            for (float distance = stopTravel - 210; distance <= stopTravel + 2; distance += 1)
+            {
+                var frame = path.AtTravel(distance);
+                var delta = door - frame.Position;
+                if (delta.sqrMagnitude >= nearest) continue;
+                nearest = delta.sqrMagnitude;
+                side = Vector3.Dot(delta, frame.Rotation * Vector3.right);
+            }
+            return side;
+        }
+
         static void Disable(Transform item)
         {
             Undo.RecordObject(item.gameObject, "Suppress overlapping display");
@@ -161,17 +205,37 @@ namespace LineFour.Oido.EditorTools
         {
             for (int i = 1; i < models.Length; i++)
             {
-                var station = source.stations[i];
-                var left = models[i - 1].GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith(station.name + "_Track_") && t.name.Contains("_End_"));
+                var previous = models[i - 1].GetComponentsInChildren<Transform>(true);
                 var right = models[i].GetComponentsInChildren<Transform>(true).ToLookup(t => t.name);
-                var offsets = left.Select(t => Vector3.Distance(t.position, right[t.name].Single().position)).ToArray();
-                if (offsets.Length < 4 || offsets.Max() > .006f) throw new InvalidDataException("Blender handoff does not agree: " + station.name);
-                File.AppendAllText(Report, $"PASS {station.name} shared station: {offsets.Length} track markers, max {offsets.Max() * 1000:F2}mm.\n");
+                var handoff = source.handoffs?.SingleOrDefault(link => link.model == i);
+                float[] offsets;
+                if (handoff != null)
+                {
+                    if (handoff.previous.Length < 2 || handoff.previous.Length != handoff.next.Length)
+                        throw new InvalidDataException("Missing Blender handoff marker pairs for " + models[i].name);
+                    var left = previous.ToLookup(t => t.name);
+                    offsets = handoff.previous.Select((name, index) =>
+                        Vector3.Distance(left[name].Single().position, right[handoff.next[index]].Single().position)).ToArray();
+                }
+                else
+                {
+                    string prefix = source.stations[i].name + "_Track_";
+                    offsets = previous.Where(t => t.name.StartsWith(prefix) && t.name.Contains("_End_"))
+                        .Select(t => Vector3.Distance(t.position, right[t.name].Single().position)).ToArray();
+                }
+                if (offsets.Length < 2 || offsets.Max() > .006f) throw new InvalidDataException("Blender handoff does not agree: " + models[i].name);
+                File.AppendAllText(Report, $"PASS {models[i].name} join: {offsets.Length} track markers, max {offsets.Max() * 1000:F2}mm.\n");
             }
-            float seam = path.GeneratedTrackStart;
-            float distance = Vector3.Distance(path.AtTravel(seam - .02f).Position, path.AtTravel(seam + .02f).Position);
-            if (Mathf.Abs(distance - .04f) > .008f) throw new InvalidDataException($"Generated route join at Gojan: distance {distance:F5}m across 4cm.");
-            File.AppendAllText(Report, $"PASS Gojan to existing line: {distance * 1000:F2}mm across a 40mm path interval.\n");
+            float sourceAtSeam = path.SourceAt(path.GeneratedTrackStart);
+            foreach (bool parallel in new[] { false, true })
+            {
+                float seam = path.TravelAt(sourceAtSeam, parallel);
+                var before = path.AtTravel(seam - .02f, parallel);
+                var after = path.AtTravel(seam + .02f, parallel);
+                if (Vector3.Distance(before.Position + before.Rotation * Vector3.forward * .04f, after.Position) > .008f)
+                    throw new InvalidDataException($"Generated route is disconnected after {source.stations[^1].name} on track {(parallel ? 2 : 1)}.");
+                File.AppendAllText(Report, $"PASS {source.stations[^1].name} to existing line, track {(parallel ? 2 : 1)}.\n");
+            }
         }
     }
 }

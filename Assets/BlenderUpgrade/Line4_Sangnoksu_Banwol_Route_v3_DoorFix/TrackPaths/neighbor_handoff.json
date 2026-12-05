@@ -1,0 +1,19 @@
+{
+  "neighbor": "Line4_Jungang_Handaeap_Route_v3",
+  "unity_root_position_xyz": [
+    0,
+    0,
+    0
+  ],
+  "unity_root_yaw_deg": 0.0,
+  "common_frame": "Line4_RouteRoot",
+  "outlet_names": [
+    "Outlet_Sangnoksu_T2",
+    "Outlet_Sangnoksu_T3"
+  ],
+  "join_names": [
+    "Join_Handaeap_T2",
+    "Join_Handaeap_T3"
+  ],
+  "note": "V3 terminates before Sangnoksu. Follow its outlet into this segment in the same frame."
+}

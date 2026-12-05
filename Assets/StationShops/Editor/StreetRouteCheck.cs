@@ -19,8 +19,8 @@ namespace LineFour.Streets
         {
             if(!File.Exists(Request)||!EditorApplication.isPlaying || EditorApplication.isCompiling || Time.frameCount<8)return;
             try{
-                var sim=UnityEngine.Object.FindFirstObjectByType<LineFour.Oido.Line4Drive>();
-                var scenery=UnityEngine.Object.FindFirstObjectByType<RouteStreetVisibility>();
+                var sim=UnityEngine.Object.FindAnyObjectByType<LineFour.Oido.Line4Drive>();
+                var scenery=UnityEngine.Object.FindAnyObjectByType<RouteStreetVisibility>();
                 if(!sim||!scenery)throw new InvalidDataException("Missing controller or route scenery");
                 var stops=RouteSchedule.Stops;
                 int i=Stations[sample];

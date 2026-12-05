@@ -36,10 +36,17 @@ namespace LineFour.Oido
 
         public static Vector3 Map(Vector3 source) => Path.Frame(source.z).Point(source.x, source.y);
 
-        public static TrackFrame AtOffset(float source, float offset) => Path.AtTravel(Path.TravelAt(source) + offset);
+        public static TrackFrame AtOffset(float source, float offset, bool reverse = false) =>
+            RunningFrame(Path.TravelAt(source, reverse) + (reverse ? -offset : offset), reverse);
 
-        public static bool TryCurveLimit(float source, out float remaining, out int limitKmh) =>
-            TryCurveLimitAtTravel(Path.TravelAt(source), out remaining, out limitKmh);
+        internal static TrackFrame RunningFrame(float travel, bool reverse)
+        {
+            var frame = Path.AtTravel(travel, reverse);
+            return reverse ? new TrackFrame(frame.Position, frame.Rotation * Quaternion.Euler(0, 180, 0)) : frame;
+        }
+
+        public static bool TryCurveLimit(float source, out float remaining, out int limitKmh, bool reverse = false) =>
+            TryCurveLimitAtTravel(Path.TravelAt(source, reverse), out remaining, out limitKmh, reverse);
 
 
         static int GetCurveSpeed(float radius)
@@ -52,7 +59,7 @@ namespace LineFour.Oido
             return 100;
         }
 
-        static float GetCurveRadius(TrackPath path, float travel)
+        static float GetCurveRadius(TrackPath path, float travel, bool reverse)
         {
             const float halfWindow = 25f;
 
@@ -60,10 +67,10 @@ namespace LineFour.Oido
             float b = travel + halfWindow;
 
             Vector3 forwardA =
-                path.AtTravel(a).Rotation * Vector3.forward;
+                path.AtTravel(a, reverse).Rotation * Vector3.forward;
 
             Vector3 forwardB =
-                path.AtTravel(b).Rotation * Vector3.forward;
+                path.AtTravel(b, reverse).Rotation * Vector3.forward;
 
             forwardA.y = 0f;
             forwardB.y = 0f;
@@ -84,7 +91,8 @@ namespace LineFour.Oido
         internal static bool TryCurveLimitAtTravel(
             float travel,
             out float remaining,
-            out int limitKmh)
+            out int limitKmh,
+            bool reverse = false)
         {
             const float lookAhead = 450f;
             const float sampleStep = 20f;
@@ -101,12 +109,12 @@ namespace LineFour.Oido
                  ahead <= lookAhead;
                  ahead += sampleStep)
             {
-                float sample = travel + ahead;
+                float sample = travel + (reverse ? -ahead : ahead);
 
                 if (sample < 0f)
                     continue;
 
-                float radius = GetCurveRadius(path, sample);
+                float radius = GetCurveRadius(path, sample, reverse);
                 int limit = GetCurveSpeed(radius);
 
                 if (limit >= 100)
@@ -207,22 +215,23 @@ namespace LineFour.Oido
             if(mesh)generated.Add(mesh);
         }
 
-        public void PlaceTrain(Vector3 nose)
+        public void PlaceTrain(Vector3 nose, bool reverse = false)
         {
-            float travel = Path.TravelAt(nose.z);
+            float travel = Path.TravelAt(nose.z, reverse);
+            int direction = reverse ? -1 : 1;
             foreach (var car in cars)
             {
-                float center = travel + car.Center.z;
+                float center = travel + direction * car.Center.z;
                 float across = nose.x + car.Center.x;
                 float height = nose.y + car.Center.y;
-                Vector3 front = Path.AtTravel(center + HalfBogieSpacing).Point(across, height);
-                Vector3 rear = Path.AtTravel(center - HalfBogieSpacing).Point(across, height);
+                Vector3 front = RunningFrame(center + direction * HalfBogieSpacing, reverse).Point(across, height);
+                Vector3 rear = RunningFrame(center - direction * HalfBogieSpacing, reverse).Point(across, height);
                 car.RouteRotation = Quaternion.LookRotation(front - rear);
                 car.Lod.transform.SetPositionAndRotation((front + rear) * .5f, car.RouteRotation * car.RestRotation);
             }
         }
 
-        public Vector3 CameraOnTrain(Vector3 nose, Vector3 eye, bool saloon, out Quaternion rotation)
+        public Vector3 CameraOnTrain(Vector3 nose, Vector3 eye, bool saloon, out Quaternion rotation, bool reverse = false)
         {
             Car nearest = null;
             float distance = float.MaxValue;
@@ -234,9 +243,9 @@ namespace LineFour.Oido
                 nearest = car;
                 distance = gap;
             }
-            rotation = nearest != null ? nearest.RouteRotation : AtOffset(nose.z, eye.z).Rotation;
+            rotation = nearest != null ? nearest.RouteRotation : AtOffset(nose.z, eye.z, reverse).Rotation;
             return nearest != null ? nearest.Lod.transform.position + rotation * (eye - nearest.Center) :
-                AtOffset(nose.z, eye.z).Point(nose.x + eye.x, nose.y + eye.y);
+                AtOffset(nose.z, eye.z, reverse).Point(nose.x + eye.x, nose.y + eye.y);
         }
 
         public void ResetLods()

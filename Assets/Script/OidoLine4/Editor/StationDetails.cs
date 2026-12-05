@@ -86,7 +86,7 @@ namespace LineFour.Oido.EditorTools
             bool bridge=i==0||i==3||i==4||i==6||i==12||i==13;
             if(bridge){
                 // Stair flights land flush with the passenger footbridge.
-                float deck=8.1f,landing=hallZ+8;
+                float landing=hallZ+8;
                 for(int step=0;step<34;step++){
                     float rise=.20f*(step+1);
                     g.Box(hub,1.24f+rise*.5f,landing-13.4f+step*.40f,2.12f,rise,.415f,9);

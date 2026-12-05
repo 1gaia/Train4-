@@ -55,7 +55,7 @@ namespace LineFour.Oido.EditorTools
             }
             if(File.Exists(VerifyRequest) && EditorApplication.isPlaying && Time.frameCount>12)
             {
-                var sim=UnityEngine.Object.FindFirstObjectByType<Line4Drive>();
+                var sim=UnityEngine.Object.FindAnyObjectByType<Line4Drive>();
                 if(!sim || !sim.cabCamera.isActiveAndEnabled || sim.consist.GetComponentsInChildren<LODGroup>().Length!=10) return;
                 if(verificationStage==0) {
                     if(sim.Opening) sim.BeginRun();
@@ -241,7 +241,7 @@ namespace LineFour.Oido.EditorTools
             var scene=SceneManager.GetActiveScene();
             Require(scene.path==SceneFile,"Open the Oido driving scene before the route upgrade");
             var old=scene.GetRootGameObjects().Single(o=>o.name=="Oido - Hanyang Univ. at Ansan"||o.name=="Oido - Geumjeong");
-            var sim=UnityEngine.Object.FindFirstObjectByType<Line4Drive>();
+            var sim=UnityEngine.Object.FindAnyObjectByType<Line4Drive>();
             Require(sim && sim.consist && sim.doorCars.Length==30,"Original consist missing");
             string data=AssetDatabase.GenerateUniqueAssetPath(Folder+"/GeumjeongStations");
             AssetDatabase.CreateFolder(Folder,Path.GetFileName(data));

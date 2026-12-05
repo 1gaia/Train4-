@@ -18,7 +18,7 @@ namespace LineFour.Streets
         public static void Run()
         {
             var scene=EditorSceneManager.OpenScene(ScenePath);
-            var sim=Object.FindFirstObjectByType<LineFour.Oido.Line4Drive>();
+            var sim=Object.FindAnyObjectByType<LineFour.Oido.Line4Drive>();
             var body=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Line4_Sliding.fbx");
             var cab=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"ApprovedConsoles.fbx");
             var atlas=AssetDatabase.LoadAssetAtPath<Texture2D>(Folder+"Line4_Palette.png");
@@ -72,11 +72,11 @@ namespace LineFour.Streets
             }
             StationShopBuilder.Build();
             var city=scene.GetRootGameObjects().Single(x=>x.name=="역세권 상가");
-            if(city.GetComponentsInChildren<MeshFilter>().Length<1800 || !Object.FindFirstObjectByType<PlatformScreenDoors>())
+            if(city.GetComponentsInChildren<MeshFilter>().Length<1800 || !Object.FindAnyObjectByType<PlatformScreenDoors>())
                 throw new InvalidDataException("Scenery or platform doors missing");
             AssetDatabase.SaveAssets();
             EditorSceneManager.OpenScene(ScenePath);
-            sim=Object.FindFirstObjectByType<LineFour.Oido.Line4Drive>();
+            sim=Object.FindAnyObjectByType<LineFour.Oido.Line4Drive>();
             if(sim.doorCars.Any(r=>!r || !r.sharedMesh || r.sharedMesh.blendShapeCount!=2))throw new InvalidDataException("Saved train");
             var camera=sim.cabCamera;
             camera.transform.position=new Vector3(.54f,2.89f,sim.cabEyeZ);
@@ -101,7 +101,7 @@ namespace LineFour.Streets
             int stage=SessionState.GetInt("CityPlayStage",0);
             if(stage==0 || !EditorApplication.isPlaying || Time.frameCount<Math.Max(12,frame))return;
             try{
-                var sim=Object.FindFirstObjectByType<LineFour.Oido.Line4Drive>();
+                var sim=Object.FindAnyObjectByType<LineFour.Oido.Line4Drive>();
                 if(stage==1){
                     sim.BeginRun();while(sim.View!=1)sim.CycleView();
                     sim.run.Service();frame=Time.frameCount+8;

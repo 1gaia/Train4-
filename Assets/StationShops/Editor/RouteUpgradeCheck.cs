@@ -176,7 +176,7 @@ public static class RouteUpgradeCheck {
         int stage=SessionState.GetInt("RouteCheck",0);
         if(stage==0||!EditorApplication.isPlaying||Time.frameCount<Math.Max(25,frame))return;
         try{
-            var sim=Object.FindFirstObjectByType<LineFour.Oido.Line4Drive>();
+            var sim=Object.FindAnyObjectByType<LineFour.Oido.Line4Drive>();
             var weather=sim.GetComponent<RouteAtmosphere>();
             if(stage==1){
                 Check(sim.GetComponent<CurveRoute>() && weather && sim.GetComponent<RouteAudio>(),"Runtime components");

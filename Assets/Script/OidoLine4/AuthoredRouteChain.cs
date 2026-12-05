@@ -17,9 +17,16 @@ namespace LineFour.Oido
 
         [Serializable] public sealed class Station
         {
-            public string name, stop;
+            public string name, stop, doorPrefix;
             public int model, track;
             public bool right;
+            public float frontOffset;
+        }
+
+        [Serializable] public sealed class Handoff
+        {
+            public int model;
+            public string[] previous, next;
         }
 
         [Serializable] public sealed class Track
@@ -31,6 +38,7 @@ namespace LineFour.Oido
 
         public Model[] segments;
         public Station[] stations;
+        public Handoff[] handoffs;
         public Track main, parallel;
     }
 
@@ -48,9 +56,9 @@ namespace LineFour.Oido
             stations = data.stations;
             if (stations.Length < 2 || data.main.stops.Length != stations.Length || data.parallel.stops.Length != stations.Length)
                 throw new FormatException("Blender route stations and distances do not agree.");
-            main = new Line(data.main);
-            parallel = new Line(data.parallel);
-            EndSource = RouteSchedule.Stops[LastStation] + main.End - main.Stops[LastStation];
+            EndSource = RouteSchedule.Stops[LastStation] + (data.main.samples[^1].distance - data.main.stops[^1]);
+            main = new Line(data.main, EndSource);
+            parallel = new Line(data.parallel, EndSource);
             var end = main.Frame(main.End);
             var delta = Quaternion.Inverse(end.Rotation) * (parallel.Frame(parallel.End).Position - end.Position);
             if (delta.x <= 0 || Mathf.Abs(delta.z) > .01f || Mathf.Abs(delta.y) > .01f)
@@ -76,9 +84,10 @@ namespace LineFour.Oido
             internal readonly float[] Stops;
             readonly float[] distances;
             readonly TrackFrame[] frames;
+            readonly float exitScale;
             internal float End => distances[^1];
 
-            internal Line(BlenderUpgradeManifest.Track track)
+            internal Line(BlenderUpgradeManifest.Track track, float endSource)
             {
                 Stops = track.stops;
                 distances = new float[track.samples.Length];
@@ -91,6 +100,8 @@ namespace LineFour.Oido
                     var heading = Quaternion.LookRotation(sample.forward);
                     frames[i] = new TrackFrame(sample.position - heading * Vector3.up * TrackMesh.RailTop, heading);
                 }
+                exitScale = (End - Stops[^1]) / (endSource - RouteSchedule.Stops[Stops.Length - 1]);
+                if (!float.IsFinite(exitScale) || exitScale <= 0) throw new FormatException("Invalid Blender route exit distance.");
             }
 
             internal TrackFrame Frame(float travel)
@@ -104,7 +115,7 @@ namespace LineFour.Oido
             {
                 if (source <= 0) return source;
                 int n = TrackPath.Section(source);
-                if (n >= Stops.Length - 1) return Stops[^1] + source - RouteSchedule.Stops[Stops.Length - 1];
+                if (n >= Stops.Length - 1) return Stops[^1] + (source - RouteSchedule.Stops[Stops.Length - 1]) * exitScale;
                 float offset = source - RouteSchedule.Stops[n];
                 float stretchEnd = RouteSchedule.Stops[n + 1] - RouteSchedule.Stops[n] - 225;
                 float t = Mathf.InverseLerp(60, stretchEnd, offset);
@@ -119,7 +130,8 @@ namespace LineFour.Oido
                 n = ~n - 1;
                 float offset = travel - Stops[n];
                 float start = RouteSchedule.Stops[n];
-                if (n == Stops.Length - 1 || offset <= 60) return start + offset;
+                if (n == Stops.Length - 1) return start + offset / exitScale;
+                if (offset <= 60) return start + offset;
                 float end = RouteSchedule.Stops[n + 1] - 225;
                 if (offset >= end - start + Extra(n)) return start + offset - Extra(n);
                 float low = start + 60, high = end;

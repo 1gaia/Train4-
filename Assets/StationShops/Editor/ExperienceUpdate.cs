@@ -56,14 +56,14 @@ public static class ExperienceUpdate {
                 filter.transform.position+=Vector3.right*(filter.transform.position.x<0?-85:85);moved++;
             }
         }
-        var camera=Object.FindFirstObjectByType<LineFour.Oido.Line4Drive>().cabCamera;
+        var camera=Object.FindAnyObjectByType<LineFour.Oido.Line4Drive>().cabCamera;
         camera.transform.position=new Vector3(-65,36,RouteSchedule.Stops[2]-70);
         camera.transform.LookAt(new Vector3(-20,6,RouteSchedule.Stops[2]-93));
         Shot(camera,"RestoredStation");
         // The imported Blender files only contribute the original architecture.
         // The existing platforms, track and animated screen doors stay in the scene.
-        var sim=Object.FindFirstObjectByType<LineFour.Oido.Line4Drive>();
-        if(!sim || !Object.FindFirstObjectByType<PlatformScreenDoors>())throw new InvalidDataException("Missing original station components");
+        var sim=Object.FindAnyObjectByType<LineFour.Oido.Line4Drive>();
+        if(!sim || !Object.FindAnyObjectByType<PlatformScreenDoors>())throw new InvalidDataException("Missing original station components");
         EditorSceneManager.MarkSceneDirty(scene);AssetDatabase.SaveAssets();
         if(!EditorSceneManager.SaveScene(scene))throw new IOException("Save");
         File.WriteAllText("Library/ExperienceCheck.txt","Station streets moved: "+moved+"\n");
@@ -76,7 +76,7 @@ public static class ExperienceUpdate {
         int stage=SessionState.GetInt("ExperienceStage",0);
         if(stage==0||!EditorApplication.isPlaying||Time.frameCount<Math.Max(15,frame))return;
         try{
-            var sim=Object.FindFirstObjectByType<LineFour.Oido.Line4Drive>();
+            var sim=Object.FindAnyObjectByType<LineFour.Oido.Line4Drive>();
             if(stage==1){
                 sim.BeginRun();
                 var forward=sim.cabCamera.transform.forward;

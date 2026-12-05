@@ -5,16 +5,35 @@ namespace LineFour.Oido
 {
     public sealed class RouteAudio : MonoBehaviour
     {
+        const float AnnouncementDistance = 400f;
+
         AudioSource ride,voice,rain;
         Line4Drive drive;
         RouteAtmosphere atmosphere;
         readonly Queue<AudioClip> announcements=new Queue<AudioClip>();
         readonly AudioClip[] stations=new AudioClip[51];
         AudioClip closing,welcome,terminal;
-        int next=-1;
-        bool announced,started;
+        int announcementTarget = -1;
+        bool started, announced, viewingStation;
         DoorPhase previous;
         public int SpokenStations {get;private set;}
+        string approachStatus;
+        internal string ApproachStatus => voice && voice.isPlaying ? approachStatus : null;
+
+        AudioClip StationClip => drive.run.Target == drive.run.EndStation && drive.run.EndStation == stations.Length - 1
+            ? terminal : stations[drive.run.Target];
+
+        internal void ResetForRun()
+        {
+            if (voice) voice.Stop();
+            announcements.Clear();
+            approachStatus = null;
+            previous = DoorPhase.Closed;
+            announcementTarget = -1;
+            announced = false;
+            started = false;
+        }
+
         AudioSource Source(bool loop,float volume)
         {
             var source=gameObject.AddComponent<AudioSource>();
@@ -34,17 +53,50 @@ namespace LineFour.Oido
         }
         void Update()
         {
-            if(drive.Opening)return;
-            if(!started){announcements.Enqueue(welcome);started=true;}
-            var r=drive.run;
-            if(next!=r.Target){next=r.Target;announced=false;}
-            float remaining=r.Remaining;
-            if(!announced && remaining<210 && remaining>=-RunState.Tolerance){
-                announcements.Enqueue(r.Target==50?terminal:stations[r.Target]);announced=true;SpokenStations++;
+            if (viewingStation != drive.ViewingStation)
+            {
+                viewingStation = drive.ViewingStation;
+                if (viewingStation) { voice.Pause(); ride.Pause(); rain.Pause(); }
+                else { voice.UnPause(); ride.UnPause(); rain.UnPause(); }
             }
+            if (viewingStation) return;
+            if (drive.Opening)
+            {
+                if (started) ResetForRun();
+                return;
+            }
+            var r=drive.run;
+            if (!started)
+            {
+                if (r.StartStation == 0 && r.EndStation == stations.Length - 1) announcements.Enqueue(welcome);
+                if (r.StartStation == 0 && r.Target == 0) announcements.Enqueue(stations[0]);
+                started = true;
+            }
+            if (announcementTarget != r.Target)
+            {
+                announcementTarget = r.Target;
+                announced = false;
+            }
+
             if(r.Phase==DoorPhase.Closing && previous!=DoorPhase.Closing)announcements.Enqueue(closing);
             previous=r.Phase;
-            if(!voice.isPlaying && announcements.Count>0){voice.clip=announcements.Dequeue();if(voice.clip)voice.Play();}
+            float remaining = !announced && r.Served >= 0 && !r.Complete && !r.Missed
+                ? r.Remaining : float.PositiveInfinity;
+            var approach = remaining >= -RunState.Tolerance && remaining <= AnnouncementDistance ? StationClip : null;
+            if (approach)
+            {
+                voice.clip = approach;
+                voice.Play();
+                approachStatus = RunState.Names[r.Target] + " 안내방송   ·   " + Mathf.RoundToInt(Mathf.Max(0, remaining)) + " m";
+                announced = true;
+                SpokenStations++;
+            }
+            else if (!voice.isPlaying && announcements.Count > 0)
+            {
+                approachStatus = null;
+                voice.clip = announcements.Dequeue();
+                if (voice.clip) voice.Play();
+            }
             float speed=r.Speed/18;
             float duck=voice.isPlaying?.38f:1;
             ride.volume=Mathf.Lerp(ride.volume,Mathf.Clamp01(speed*3)*(.11f+.18f*speed)*duck,Time.deltaTime*3);
