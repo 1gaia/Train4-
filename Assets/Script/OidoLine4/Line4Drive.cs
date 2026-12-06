@@ -149,6 +149,7 @@ namespace LineFour.Oido
         public float[] passengerDoors;
         public Shader passengerFabric;
         [SerializeField] PlatformScreenDoors[] screenDoors = System.Array.Empty<PlatformScreenDoors>();
+        [SerializeField] Vector2 longTunnelCameraRange;
         PlatformScreenDoors movingScreenDoors;
         Vector3 screenDoorDirection;
         PassengerFlow passengers;
@@ -175,6 +176,7 @@ namespace LineFour.Oido
         public readonly RunState run = new RunState();
         public int View { get; private set; }
         private Vector3 origin;
+        private float normalFarClip;
         private Font font;
         private GUIStyle style;
         private AudioSource rolling, chime;
@@ -187,6 +189,7 @@ namespace LineFour.Oido
         void Start()
         {
             origin = consist.position;
+            normalFarClip = cabCamera.farClipPlane;
             run.ScreenDoorStops = new bool[screenDoors.Length];
             for (int i = 0; i < screenDoors.Length; i++)
                 run.ScreenDoorStops[i] = screenDoors[i] != null;
@@ -237,6 +240,7 @@ namespace LineFour.Oido
             if(!run.Complete)return;
             run.RestartSection();consist.position=origin;Opening=true;View=0;yaw=pitch=titleTime=0;
             selectedService = -1;
+            UpdateCameraFarClip();
             curve.PlaceTrain(origin);
             curve.ShowTrack(origin.z, cabCamera.farClipPlane);
             ReleaseMouse();passengers.Display(run);
@@ -340,6 +344,7 @@ namespace LineFour.Oido
         void UpdateCamera()
         {
             if (ViewingStation) return;
+            UpdateCameraFarClip();
             Vector3 nose=consist.position;
             if (View == 0)
             {
@@ -356,6 +361,16 @@ namespace LineFour.Oido
             Vector3 facing = saloon ? new Vector3(0, -.02f, -1) : new Vector3(0, -.13f, 1);
             Vector3 position = curve.CameraOnTrain(nose, eye, saloon, out Quaternion heading, run.Reverse);
             cabCamera.transform.SetPositionAndRotation(position, heading * Quaternion.LookRotation(facing) * Quaternion.Euler(pitch, yaw, 0));
+        }
+
+        void UpdateCameraFarClip()
+        {
+            // Keep the far end of the long authored bore visible from the cab on either track.
+            const float tunnelFarClip = 750f;
+            bool longTunnelView = !Opening && !ViewingStation && View == 1 &&
+                run.Distance >= longTunnelCameraRange.x && run.Distance < longTunnelCameraRange.y;
+            float distance = longTunnelView ? Mathf.Max(normalFarClip, tunnelFarClip) : normalFarClip;
+            if (cabCamera.farClipPlane != distance) cabCamera.farClipPlane = distance;
         }
         public void TurnView(float horizontal,float vertical)
         {
@@ -400,6 +415,7 @@ namespace LineFour.Oido
         {
             ViewingStation = false;
             cabCamera.transform.SetPositionAndRotation(cameraBeforeStationView.position, cameraBeforeStationView.rotation);
+            UpdateCameraFarClip();
             curve.ShowTrack(consist.position.z, cabCamera.farClipPlane);
         }
 
@@ -424,6 +440,7 @@ namespace LineFour.Oido
 
         void ShowStation()
         {
+            UpdateCameraFarClip();
             var pose = StationCameraPose(CurveRoute.Path, viewedStation, aerialStationView);
             cabCamera.transform.SetPositionAndRotation(pose.position, pose.rotation);
             curve.ShowTrack(RouteSchedule.Stops[viewedStation], cabCamera.farClipPlane);
