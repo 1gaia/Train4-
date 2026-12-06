@@ -7,6 +7,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Art01_UrbanBrick
+    second: {fileID: 2100000, guid: 96524c12d10645348a1494d19bc693f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanPanel
+    second: {fileID: 2100000, guid: dd2a67fea48af904395dfbfd58ca3ce9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanStone
+    second: {fileID: 2100000, guid: 50a61a2208d795843a61f4d1b528ee56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Jeongwang_district_brick
     second: {fileID: 2100000, guid: 411cd0211c43d2b4aaf2712205230c76, type: 2}
   - first:

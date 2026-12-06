@@ -1,1 +1,1044 @@
-{"materials":[{"base_color_linear":[1,1,1],"surface":"Opaque","alpha":1,"alpha_clip_threshold":0.4,"smoothness":0.31,"metallic":0,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_Jungang_Sign_Ink_BaseColor_ebf6c6f5b66a.png","emission_strength":0,"name":"Line4_Jungang_Sign_Ink"},{"base_color_linear":[1,1,1],"surface":"Opaque","alpha":1,"alpha_clip_threshold":0.4,"smoothness":0.31,"metallic":0,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_Jungang_Sign_LED_BaseColor_405401585891.png","emission_strength":1.2,"name":"Line4_Jungang_Sign_LED"},{"base_color_linear":[0.11699999868869781,0.12700000405311584,0.13199999928474426],"metallic":0.0,"smoothness":0.0899999737739563,"alpha":1.0,"surface":"Opaque","name":"Line4_asphalt"},{"base_color_linear":[1,1,1],"metallic":0,"smoothness":0.09999999999999998,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_ballast_BaseColor_51bb41ddb8cb.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_ballast_Normal_37bde6cb262d.png","name":"Line4_ballast"},{"base_color_linear":[0.115,0.28,0.37],"metallic":0.21,"smoothness":0.39,"surface":"Opaque","alpha":1,"name":"Line4_blue"},{"base_color_linear":[1,1,1],"metallic":0,"smoothness":0.18000000000000005,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_brick_BaseColor_7ab2e9bd6963.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_brick_Normal_5ff8a774fd6b.png","name":"Line4_brick"},{"base_color_linear":[0.24,0.15,0.08],"metallic":0.54,"smoothness":0.51,"surface":"Opaque","alpha":1,"name":"Line4_bronze"},{"base_color_linear":[1,1,1],"metallic":0.02,"smoothness":0.18999999999999995,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_concrete_BaseColor_1ffbe8df9dba.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_concrete_Normal_b36aaf0f7898.png","name":"Line4_concrete"},{"base_color_linear":[0.038,0.052,0.066],"metallic":0.17,"smoothness":0.31000000000000005,"surface":"Opaque","alpha":1,"name":"Line4_dark"},{"base_color_linear":[0.008,0.014,0.012],"metallic":0.12,"smoothness":0.6599999999999999,"surface":"Opaque","alpha":1,"name":"Line4_display"},{"base_color_linear":[1,1,1],"metallic":0.03,"smoothness":0.29000000000000004,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_facade_BaseColor_1dc7b7948467.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_facade_Normal_3621680cbc21.png","name":"Line4_facade"},{"base_color_linear":[1,1,1],"metallic":0.03,"smoothness":0.28,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_facade_shadow_BaseColor_3b30bfd7b5d3.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_facade_shadow_Normal_3f688696e0db.png","name":"Line4_facade_shadow"},{"base_color_linear":[0.12,0.075,0.047],"metallic":0.39,"smoothness":0.31999999999999995,"surface":"Opaque","alpha":1,"name":"Line4_fastener"},{"base_color_linear":[0.15,0.28,0.09],"metallic":0,"smoothness":0.06999999999999995,"surface":"Opaque","alpha":1,"name":"Line4_foliage"},{"base_color_linear":[0.285,0.304,0.3],"metallic":0.62,"smoothness":0.49,"surface":"Opaque","alpha":1,"name":"Line4_galvanized"},{"base_color_linear":[0.63,0.78,0.77],"metallic":0.04,"smoothness":0.895,"surface":"Transparent","alpha":0.19,"name":"Line4_glass"},{"base_color_linear":[0.055,0.064,0.081],"metallic":0.22,"smoothness":0.61,"surface":"Opaque","alpha":1,"name":"Line4_gojan_awning"},{"base_color_linear":[0.047,0.147,0.108],"metallic":0.12,"smoothness":0.73,"surface":"Transparent","alpha":0.67,"name":"Line4_gojan_clerestory"},{"base_color_linear":[0.081,0.259,0.225],"metallic":0.22,"smoothness":0.33999999999999997,"surface":"Opaque","alpha":1,"name":"Line4_gojan_frame"},{"base_color_linear":[0.017,0.077,0.157],"metallic":0.14,"smoothness":0.51,"surface":"Opaque","alpha":1,"name":"Line4_gojan_indigo"},{"base_color_linear":[0.108,0.344,0.177],"metallic":0.06,"smoothness":0.79,"surface":"Transparent","alpha":0.45,"name":"Line4_gojan_outer_glazing"},{"base_color_linear":[0.72,0.56,0.105],"metallic":0.06,"smoothness":0.42000000000000004,"surface":"Opaque","alpha":1,"name":"Line4_gojan_pale_gold"},{"base_color_linear":[0.47,0.437,0.362],"metallic":0.03,"smoothness":0.30000000000000004,"surface":"Opaque","alpha":1,"name":"Line4_gojan_portal_stone"},{"base_color_linear":[0.61,0.64,0.56],"metallic":0.32,"smoothness":0.56,"surface":"Opaque","alpha":1,"name":"Line4_gojan_silver"},{"base_color_linear":[0.058,0.108,0.086],"metallic":0.31,"smoothness":0.77,"surface":"Transparent","alpha":0.76,"name":"Line4_gojan_smoke_glass"},{"base_color_linear":[0.116,0.088,0.057],"metallic":0,"smoothness":0.08999999999999997,"surface":"Opaque","alpha":1,"name":"Line4_gojan_soil"},{"base_color_linear":[0.087,0.164,0.097],"metallic":0,"smoothness":0.10999999999999999,"surface":"Opaque","alpha":1,"name":"Line4_gojan_tree_deep"},{"base_color_linear":[0.145,0.226,0.127],"metallic":0,"smoothness":0.09999999999999998,"surface":"Opaque","alpha":1,"name":"Line4_gojan_tree_mid"},{"base_color_linear":[1,1,1],"metallic":0.38,"smoothness":0.38,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_gojan_vent_BaseColor_9605445c6f23.png","name":"Line4_gojan_vent"},{"base_color_linear":[0.159,0.268,0.195],"metallic":0.08,"smoothness":0.33999999999999997,"surface":"Opaque","alpha":1,"name":"Line4_gojan_weathered_green"},{"base_color_linear":[0.125,0.21,0.085],"metallic":0,"smoothness":0.07999999999999996,"surface":"Opaque","alpha":1,"name":"Line4_green"},{"base_color_linear":[0.16,0.31,0.24],"metallic":0.26,"smoothness":0.42000000000000004,"surface":"Opaque","alpha":1,"name":"Line4_green_frame"},{"base_color_linear":[1,1,1],"metallic":0,"smoothness":0.06000000000000005,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_ground_BaseColor_dd5a6f20af69.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_ground_Normal_a2ca6da560fe.png","name":"Line4_ground"},{"base_color_linear":[0.014,0.169,0.37],"metallic":0.08,"smoothness":0.54,"alpha":1,"surface":"Opaque","name":"Line4_jn_blue"},{"base_color_linear":[0.46,0.26,0.195],"metallic":0.26,"smoothness":0.36,"alpha":1,"surface":"Opaque","name":"Line4_jn_copper"},{"base_color_linear":[0.76,0.742,0.671],"metallic":0.13,"smoothness":0.36,"alpha":1,"surface":"Opaque","name":"Line4_jn_cream"},{"base_color_linear":[0.65,0.093,0.046],"metallic":0.12,"smoothness":0.55,"alpha":1,"surface":"Opaque","name":"Line4_jn_emergency"},{"base_color_linear":[0.215,0.215,0.187],"metallic":0.02,"smoothness":0.12,"alpha":1,"surface":"Opaque","name":"Line4_jn_floor_service"},{"base_color_linear":[0.44,0.39,0.245],"metallic":0.43,"smoothness":0.54,"alpha":1,"surface":"Opaque","name":"Line4_jn_foil"},{"base_color_linear":[0.184,0.309,0.247],"metallic":0.24,"smoothness":0.38,"alpha":1,"surface":"Opaque","name":"Line4_jn_framing"},{"base_color_linear":[0.078,0.237,0.202],"metallic":0.24,"smoothness":0.8049999999999999,"alpha":0.43,"surface":"Transparent","name":"Line4_jn_glazing"},{"base_color_linear":[0.235,0.245,0.203],"metallic":0.16,"smoothness":0.21999999999999997,"alpha":1,"surface":"Opaque","name":"Line4_jn_join"},{"base_color_linear":[0.068,0.241,0.215],"metallic":0.24,"smoothness":0.55,"alpha":1,"surface":"Opaque","name":"Line4_jn_ribbon"},{"base_color_linear":[0.117,0.263,0.304],"metallic":0.39,"smoothness":0.43000000000000005,"alpha":1,"surface":"Opaque","name":"Line4_jn_roof"},{"base_color_linear":[0.54,0.64,0.61],"metallic":0.07,"smoothness":0.75,"alpha":0.24,"surface":"Transparent","name":"Line4_jn_rooflight"},{"base_color_linear":[0.10000000149011612,0.1599999964237213,0.18199999630451202],"metallic":0.0,"smoothness":0.5399999916553497,"alpha":1.0,"surface":"Opaque","name":"Line4_jn_route_windows"},{"base_color_linear":[0.148,0.178,0.126],"metallic":0.12,"smoothness":0.77,"alpha":0.29,"surface":"Transparent","name":"Line4_jn_shopglass"},{"base_color_linear":[0.356,0.335,0.288],"metallic":0.09,"smoothness":0.6,"alpha":1,"surface":"Opaque","name":"Line4_jn_staircap"},{"base_color_linear":[0.099,0.207,0.09],"metallic":0,"smoothness":0.07999999999999996,"alpha":1,"surface":"Opaque","name":"Line4_jn_tree1"},{"base_color_linear":[0.164,0.28,0.118],"metallic":0,"smoothness":0.08999999999999997,"alpha":1,"surface":"Opaque","name":"Line4_jn_tree2"},{"base_color_linear":[0.24,0.325,0.139],"metallic":0,"smoothness":0.09999999999999998,"alpha":1,"surface":"Opaque","name":"Line4_jn_tree3"},{"base_color_linear":[1,0.3,0.027],"metallic":0,"smoothness":0.64,"surface":"Opaque","alpha":1,"name":"Line4_led_amber"},{"base_color_linear":[0.88,0.92,0.9],"metallic":0,"smoothness":0.64,"surface":"Opaque","alpha":1,"name":"Line4_light"},{"base_color_linear":[0.008,0.32,0.57],"metallic":0.02,"smoothness":0.47,"surface":"Opaque","alpha":1,"name":"Line4_line4"},{"base_color_linear":[0.35,0.43,0.44],"metallic":0.02,"smoothness":0.19999999999999996,"surface":"Opaque","alpha":1,"name":"Line4_muted"},{"base_color_linear":[1,1,1],"metallic":0,"smoothness":0.20999999999999996,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_paving_BaseColor_77bdab5350bc.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_paving_Normal_d78a6bd83bf2.png","name":"Line4_paving"},{"base_color_linear":[0.11,0.15,0.17],"metallic":0.36,"smoothness":0.52,"surface":"Opaque","alpha":1,"name":"Line4_psd_powder"},{"base_color_linear":[0.32,0.34,0.35],"metallic":0.7,"smoothness":0.71,"surface":"Opaque","alpha":1,"name":"Line4_rail"},{"base_color_linear":[0.13,0.084,0.052],"metallic":0.43,"smoothness":0.31999999999999995,"surface":"Opaque","alpha":1,"name":"Line4_rail_web"},{"base_color_linear":[0.66,0.08,0.055],"metallic":0.02,"smoothness":0.36,"surface":"Opaque","alpha":1,"name":"Line4_red"},{"base_color_linear":[1,1,1],"metallic":0.3,"smoothness":0.52,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_roof_BaseColor_7b6e33e0282e.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_roof_Normal_2aa629196b4f.png","name":"Line4_roof"},{"base_color_linear":[1,1,1],"metallic":0.34,"smoothness":0.5,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_roof_panel_BaseColor_8548c2deecea.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_roof_panel_Normal_09b09944e299.png","name":"Line4_roof_panel"},{"base_color_linear":[0.08500000089406967,0.06300000101327896,0.04100000113248825],"metallic":0.0,"smoothness":0.06999999284744263,"alpha":1.0,"surface":"Opaque","name":"Line4_route_bark"},{"base_color_linear":[0.07699999958276749,0.1469999998807907,0.04399999976158142],"metallic":0.0,"smoothness":0.1499999761581421,"alpha":1.0,"surface":"Opaque","name":"Line4_route_leaf_0"},{"base_color_linear":[0.11500000208616257,0.17000000178813934,0.061000000685453415],"metallic":0.0,"smoothness":0.1600000262260437,"alpha":1.0,"surface":"Opaque","name":"Line4_route_leaf_1"},{"base_color_linear":[0.11699999868869781,0.17900000512599945,0.07599999755620956],"metallic":0.0,"smoothness":0.06000000238418579,"alpha":1.0,"surface":"Opaque","name":"Line4_route_meadow"},{"base_color_linear":[0.20399999618530273,0.23999999463558197,0.2460000067949295],"metallic":0.0,"smoothness":0.19999998807907104,"alpha":1.0,"surface":"Opaque","name":"Line4_route_roof"},{"base_color_linear":[0.4099999964237213,0.4359999895095825,0.4410000145435333],"metallic":0.0,"smoothness":0.25,"alpha":1.0,"surface":"Opaque","name":"Line4_route_wall_silver"},{"base_color_linear":[0.3799999952316284,0.39399999380111694,0.36899998784065247],"metallic":0.0,"smoothness":0.23000001907348633,"alpha":1.0,"surface":"Opaque","name":"Line4_route_wall_stone"},{"base_color_linear":[0.3779999911785126,0.3160000145435333,0.257999986410141],"metallic":0.0,"smoothness":0.18000000715255737,"alpha":1.0,"surface":"Opaque","name":"Line4_route_wall_warm"},{"base_color_linear":[0.027,0.033,0.034],"metallic":0.01,"smoothness":0.18999999999999995,"surface":"Opaque","alpha":1,"name":"Line4_rubber"},{"base_color_linear":[0.025,0.16,0.245],"metallic":0.02,"smoothness":0.36,"surface":"Opaque","alpha":1,"name":"Line4_sign"},{"base_color_linear":[0.018,0.028,0.031],"metallic":0,"smoothness":0.36,"surface":"Opaque","alpha":1,"name":"Line4_sign_ink"},{"base_color_linear":[0.24,0.23,0.21],"metallic":0,"smoothness":0.12,"surface":"Opaque","alpha":1,"name":"Line4_sleeper"},{"base_color_linear":[0.36,0.41,0.42],"metallic":0.58,"smoothness":0.6699999999999999,"surface":"Opaque","alpha":1,"name":"Line4_steel"},{"base_color_linear":[1,1,1],"metallic":0,"smoothness":0.28,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_tactile_BaseColor_26b3d00b90b9.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_tactile_Normal_363139e69dcb.png","name":"Line4_tactile"},{"base_color_linear":[1,1,1],"metallic":0,"smoothness":0.26,"surface":"Opaque","alpha":1,"base_color_map":"Assets/BlenderUpgrade/Textures/Line4_tile_BaseColor_89b9b812adc9.png","normal_map":"Assets/BlenderUpgrade/Textures/Line4_tile_Normal_2b13f108fe05.png","name":"Line4_tile"},{"base_color_linear":[0.72,0.76,0.76],"metallic":0.02,"smoothness":0.28,"surface":"Opaque","alpha":1,"name":"Line4_white"},{"base_color_linear":[0.061,0.105,0.129],"metallic":0.22,"smoothness":0.835,"surface":"Opaque","alpha":1,"name":"Line4_window_dark"},{"base_color_linear":[0.24,0.142,0.083],"metallic":0,"smoothness":0.17000000000000004,"surface":"Opaque","alpha":1,"name":"Line4_wood"},{"base_color_linear":[0.88,0.58,0.045],"metallic":0.04,"smoothness":0.28,"surface":"Opaque","alpha":1,"name":"Line4_yellow"}]}
+{
+  "materials": [
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "surface": "Opaque",
+      "alpha": 1,
+      "alpha_clip_threshold": 0.4,
+      "smoothness": 0.31,
+      "metallic": 0,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_Jungang_Sign_Ink_BaseColor_ebf6c6f5b66a.png",
+      "emission_strength": 0,
+      "name": "Line4_Jungang_Sign_Ink"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "surface": "Opaque",
+      "alpha": 1,
+      "alpha_clip_threshold": 0.4,
+      "smoothness": 0.31,
+      "metallic": 0,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_Jungang_Sign_LED_BaseColor_405401585891.png",
+      "emission_strength": 1.2,
+      "name": "Line4_Jungang_Sign_LED"
+    },
+    {
+      "base_color_linear": [
+        0.11699999868869781,
+        0.12700000405311584,
+        0.13199999928474426
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.0899999737739563,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_asphalt"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_58ba44e16fa0e7cf.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_ea5dcd84603d827a.png",
+      "name": "Line4_ballast"
+    },
+    {
+      "base_color_linear": [
+        0.115,
+        0.28,
+        0.37
+      ],
+      "metallic": 0.21,
+      "smoothness": 0.39,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_blue"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "smoothness": 0.18000000000000005,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_brick_BaseColor_7ab2e9bd6963.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Line4_brick_Normal_5ff8a774fd6b.png",
+      "name": "Line4_brick"
+    },
+    {
+      "base_color_linear": [
+        0.24,
+        0.15,
+        0.08
+      ],
+      "metallic": 0.54,
+      "smoothness": 0.51,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_bronze"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.19,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_681346a190d2bddf.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_0c544458b5315cac.png",
+      "name": "Line4_concrete"
+    },
+    {
+      "base_color_linear": [
+        0.038,
+        0.052,
+        0.066
+      ],
+      "metallic": 0.17,
+      "smoothness": 0.31000000000000005,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_dark"
+    },
+    {
+      "base_color_linear": [
+        0.008,
+        0.014,
+        0.012
+      ],
+      "metallic": 0.12,
+      "smoothness": 0.6599999999999999,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_display"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.03,
+      "smoothness": 0.29000000000000004,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_facade_BaseColor_1dc7b7948467.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Line4_facade_Normal_3621680cbc21.png",
+      "name": "Line4_facade"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.03,
+      "smoothness": 0.28,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_facade_shadow_BaseColor_3b30bfd7b5d3.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Line4_facade_shadow_Normal_3f688696e0db.png",
+      "name": "Line4_facade_shadow"
+    },
+    {
+      "base_color_linear": [
+        0.12,
+        0.075,
+        0.047
+      ],
+      "metallic": 0.39,
+      "smoothness": 0.31999999999999995,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_fastener"
+    },
+    {
+      "base_color_linear": [
+        0.15,
+        0.28,
+        0.09
+      ],
+      "metallic": 0,
+      "smoothness": 0.06999999999999995,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_foliage"
+    },
+    {
+      "base_color_linear": [
+        0.285,
+        0.304,
+        0.3
+      ],
+      "metallic": 0.62,
+      "smoothness": 0.49,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_galvanized"
+    },
+    {
+      "base_color_linear": [
+        0.63,
+        0.78,
+        0.77
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.895,
+      "surface": "Transparent",
+      "alpha": 0.19,
+      "name": "Line4_glass"
+    },
+    {
+      "base_color_linear": [
+        0.055,
+        0.064,
+        0.081
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.61,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_awning"
+    },
+    {
+      "base_color_linear": [
+        0.047,
+        0.147,
+        0.108
+      ],
+      "metallic": 0.12,
+      "smoothness": 0.73,
+      "surface": "Transparent",
+      "alpha": 0.67,
+      "name": "Line4_gojan_clerestory"
+    },
+    {
+      "base_color_linear": [
+        0.081,
+        0.259,
+        0.225
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.33999999999999997,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_frame"
+    },
+    {
+      "base_color_linear": [
+        0.017,
+        0.077,
+        0.157
+      ],
+      "metallic": 0.14,
+      "smoothness": 0.51,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_indigo"
+    },
+    {
+      "base_color_linear": [
+        0.108,
+        0.344,
+        0.177
+      ],
+      "metallic": 0.06,
+      "smoothness": 0.79,
+      "surface": "Transparent",
+      "alpha": 0.45,
+      "name": "Line4_gojan_outer_glazing"
+    },
+    {
+      "base_color_linear": [
+        0.72,
+        0.56,
+        0.105
+      ],
+      "metallic": 0.06,
+      "smoothness": 0.42000000000000004,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_pale_gold"
+    },
+    {
+      "base_color_linear": [
+        0.47,
+        0.437,
+        0.362
+      ],
+      "metallic": 0.03,
+      "smoothness": 0.30000000000000004,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_portal_stone"
+    },
+    {
+      "base_color_linear": [
+        0.61,
+        0.64,
+        0.56
+      ],
+      "metallic": 0.32,
+      "smoothness": 0.56,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_silver"
+    },
+    {
+      "base_color_linear": [
+        0.058,
+        0.108,
+        0.086
+      ],
+      "metallic": 0.31,
+      "smoothness": 0.77,
+      "surface": "Transparent",
+      "alpha": 0.76,
+      "name": "Line4_gojan_smoke_glass"
+    },
+    {
+      "base_color_linear": [
+        0.116,
+        0.088,
+        0.057
+      ],
+      "metallic": 0,
+      "smoothness": 0.08999999999999997,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_soil"
+    },
+    {
+      "base_color_linear": [
+        0.087,
+        0.164,
+        0.097
+      ],
+      "metallic": 0,
+      "smoothness": 0.10999999999999999,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_tree_deep"
+    },
+    {
+      "base_color_linear": [
+        0.145,
+        0.226,
+        0.127
+      ],
+      "metallic": 0,
+      "smoothness": 0.09999999999999998,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_tree_mid"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.38,
+      "smoothness": 0.38,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_gojan_vent_BaseColor_9605445c6f23.png",
+      "name": "Line4_gojan_vent"
+    },
+    {
+      "base_color_linear": [
+        0.159,
+        0.268,
+        0.195
+      ],
+      "metallic": 0.08,
+      "smoothness": 0.33999999999999997,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_gojan_weathered_green"
+    },
+    {
+      "base_color_linear": [
+        0.125,
+        0.21,
+        0.085
+      ],
+      "metallic": 0,
+      "smoothness": 0.07999999999999996,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_green"
+    },
+    {
+      "base_color_linear": [
+        0.16,
+        0.31,
+        0.24
+      ],
+      "metallic": 0.26,
+      "smoothness": 0.42000000000000004,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_green_frame"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.06,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_546ac9155cce9025.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_156aa3a5c7a88cb7.png",
+      "name": "Line4_ground"
+    },
+    {
+      "base_color_linear": [
+        0.014,
+        0.169,
+        0.37
+      ],
+      "metallic": 0.08,
+      "smoothness": 0.54,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_blue"
+    },
+    {
+      "base_color_linear": [
+        0.46,
+        0.26,
+        0.195
+      ],
+      "metallic": 0.26,
+      "smoothness": 0.36,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_copper"
+    },
+    {
+      "base_color_linear": [
+        0.76,
+        0.742,
+        0.671
+      ],
+      "metallic": 0.13,
+      "smoothness": 0.36,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_cream"
+    },
+    {
+      "base_color_linear": [
+        0.65,
+        0.093,
+        0.046
+      ],
+      "metallic": 0.12,
+      "smoothness": 0.55,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_emergency"
+    },
+    {
+      "base_color_linear": [
+        0.215,
+        0.215,
+        0.187
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.12,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_floor_service"
+    },
+    {
+      "base_color_linear": [
+        0.44,
+        0.39,
+        0.245
+      ],
+      "metallic": 0.43,
+      "smoothness": 0.54,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_foil"
+    },
+    {
+      "base_color_linear": [
+        0.184,
+        0.309,
+        0.247
+      ],
+      "metallic": 0.24,
+      "smoothness": 0.38,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_framing"
+    },
+    {
+      "base_color_linear": [
+        0.078,
+        0.237,
+        0.202
+      ],
+      "metallic": 0.24,
+      "smoothness": 0.8049999999999999,
+      "alpha": 0.43,
+      "surface": "Transparent",
+      "name": "Line4_jn_glazing"
+    },
+    {
+      "base_color_linear": [
+        0.235,
+        0.245,
+        0.203
+      ],
+      "metallic": 0.16,
+      "smoothness": 0.21999999999999997,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_join"
+    },
+    {
+      "base_color_linear": [
+        0.068,
+        0.241,
+        0.215
+      ],
+      "metallic": 0.24,
+      "smoothness": 0.55,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_ribbon"
+    },
+    {
+      "base_color_linear": [
+        0.117,
+        0.263,
+        0.304
+      ],
+      "metallic": 0.39,
+      "smoothness": 0.43000000000000005,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_roof"
+    },
+    {
+      "base_color_linear": [
+        0.54,
+        0.64,
+        0.61
+      ],
+      "metallic": 0.07,
+      "smoothness": 0.75,
+      "alpha": 0.24,
+      "surface": "Transparent",
+      "name": "Line4_jn_rooflight"
+    },
+    {
+      "base_color_linear": [
+        0.10000000149011612,
+        0.1599999964237213,
+        0.18199999630451202
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5399999916553497,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_jn_route_windows"
+    },
+    {
+      "base_color_linear": [
+        0.148,
+        0.178,
+        0.126
+      ],
+      "metallic": 0.12,
+      "smoothness": 0.77,
+      "alpha": 0.29,
+      "surface": "Transparent",
+      "name": "Line4_jn_shopglass"
+    },
+    {
+      "base_color_linear": [
+        0.356,
+        0.335,
+        0.288
+      ],
+      "metallic": 0.09,
+      "smoothness": 0.6,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_staircap"
+    },
+    {
+      "base_color_linear": [
+        0.099,
+        0.207,
+        0.09
+      ],
+      "metallic": 0,
+      "smoothness": 0.07999999999999996,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_tree1"
+    },
+    {
+      "base_color_linear": [
+        0.164,
+        0.28,
+        0.118
+      ],
+      "metallic": 0,
+      "smoothness": 0.08999999999999997,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_tree2"
+    },
+    {
+      "base_color_linear": [
+        0.24,
+        0.325,
+        0.139
+      ],
+      "metallic": 0,
+      "smoothness": 0.09999999999999998,
+      "alpha": 1,
+      "surface": "Opaque",
+      "name": "Line4_jn_tree3"
+    },
+    {
+      "base_color_linear": [
+        1,
+        0.3,
+        0.027
+      ],
+      "metallic": 0,
+      "smoothness": 0.64,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_led_amber"
+    },
+    {
+      "base_color_linear": [
+        0.88,
+        0.92,
+        0.9
+      ],
+      "metallic": 0,
+      "smoothness": 0.64,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_light"
+    },
+    {
+      "base_color_linear": [
+        0.008,
+        0.32,
+        0.57
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.47,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_line4"
+    },
+    {
+      "base_color_linear": [
+        0.35,
+        0.43,
+        0.44
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.19999999999999996,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_muted"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.21,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_55fe676ef01944e4.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_684646bdab671594.png",
+      "name": "Line4_paving"
+    },
+    {
+      "base_color_linear": [
+        0.11,
+        0.15,
+        0.17
+      ],
+      "metallic": 0.36,
+      "smoothness": 0.52,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_psd_powder"
+    },
+    {
+      "base_color_linear": [
+        0.32,
+        0.34,
+        0.35
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.67,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_rail"
+    },
+    {
+      "base_color_linear": [
+        0.13,
+        0.084,
+        0.052
+      ],
+      "metallic": 0.43,
+      "smoothness": 0.31999999999999995,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_rail_web"
+    },
+    {
+      "base_color_linear": [
+        0.66,
+        0.08,
+        0.055
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.36,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_red"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.3,
+      "smoothness": 0.52,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_roof_BaseColor_7b6e33e0282e.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Line4_roof_Normal_2aa629196b4f.png",
+      "name": "Line4_roof"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.34,
+      "smoothness": 0.5,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_roof_panel_BaseColor_8548c2deecea.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Line4_roof_panel_Normal_09b09944e299.png",
+      "name": "Line4_roof_panel"
+    },
+    {
+      "base_color_linear": [
+        0.08500000089406967,
+        0.06300000101327896,
+        0.04100000113248825
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.06999999284744263,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_route_bark"
+    },
+    {
+      "base_color_linear": [
+        0.07699999958276749,
+        0.1469999998807907,
+        0.04399999976158142
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1499999761581421,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_route_leaf_0"
+    },
+    {
+      "base_color_linear": [
+        0.11500000208616257,
+        0.17000000178813934,
+        0.061000000685453415
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1600000262260437,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_route_leaf_1"
+    },
+    {
+      "base_color_linear": [
+        0.11699999868869781,
+        0.17900000512599945,
+        0.07599999755620956
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.06000000238418579,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_route_meadow"
+    },
+    {
+      "base_color_linear": [
+        0.20399999618530273,
+        0.23999999463558197,
+        0.2460000067949295
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.19999998807907104,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_route_roof"
+    },
+    {
+      "base_color_linear": [
+        0.4099999964237213,
+        0.4359999895095825,
+        0.4410000145435333
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.25,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_route_wall_silver"
+    },
+    {
+      "base_color_linear": [
+        0.3799999952316284,
+        0.39399999380111694,
+        0.36899998784065247
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.23000001907348633,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_route_wall_stone"
+    },
+    {
+      "base_color_linear": [
+        0.3779999911785126,
+        0.3160000145435333,
+        0.257999986410141
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.18000000715255737,
+      "alpha": 1.0,
+      "surface": "Opaque",
+      "name": "Line4_route_wall_warm"
+    },
+    {
+      "base_color_linear": [
+        0.027,
+        0.033,
+        0.034
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.18999999999999995,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_rubber"
+    },
+    {
+      "base_color_linear": [
+        0.025,
+        0.16,
+        0.245
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.36,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_sign"
+    },
+    {
+      "base_color_linear": [
+        0.018,
+        0.028,
+        0.031
+      ],
+      "metallic": 0,
+      "smoothness": 0.36,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_sign_ink"
+    },
+    {
+      "base_color_linear": [
+        0.24,
+        0.23,
+        0.21
+      ],
+      "metallic": 0,
+      "smoothness": 0.12,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_sleeper"
+    },
+    {
+      "base_color_linear": [
+        0.36,
+        0.41,
+        0.42
+      ],
+      "metallic": 0.58,
+      "smoothness": 0.6699999999999999,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_steel"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "smoothness": 0.28,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Textures/Line4_tactile_BaseColor_26b3d00b90b9.png",
+      "normal_map": "Assets/BlenderUpgrade/Textures/Line4_tactile_Normal_363139e69dcb.png",
+      "name": "Line4_tactile"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.26,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_a9b0c9bb594e025d.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_333b63af67063bba.png",
+      "name": "Line4_tile"
+    },
+    {
+      "base_color_linear": [
+        0.72,
+        0.76,
+        0.76
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.28,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_white"
+    },
+    {
+      "base_color_linear": [
+        0.061,
+        0.105,
+        0.129
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.835,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_window_dark"
+    },
+    {
+      "base_color_linear": [
+        0.24,
+        0.142,
+        0.083
+      ],
+      "metallic": 0,
+      "smoothness": 0.17000000000000004,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_wood"
+    },
+    {
+      "base_color_linear": [
+        0.88,
+        0.58,
+        0.045
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.28,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_yellow"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.27,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_8ccb6c46f34f6662.png",
+      "name": "Art01_UrbanPanel"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.27,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_76ebc24f2918c034.png",
+      "name": "Art01_UrbanStone"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.27,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_af8908e81ed4174b.png",
+      "name": "Art01_UrbanBrick"
+    }
+  ]
+}

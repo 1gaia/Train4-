@@ -7,6 +7,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Art01_UrbanBrick
+    second: {fileID: 2100000, guid: 3b728761c0375f5419e4b83f216abaff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanPanel
+    second: {fileID: 2100000, guid: 425bfeddaeabd5247930761573d35a2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanStone
+    second: {fileID: 2100000, guid: f0565d26e6acc3b4c81ce29cd6f95903, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Line4_Jungang_Sign_Ink
     second: {fileID: 2100000, guid: d9d8e2085af79334d943db495ceb374f, type: 2}
   - first:

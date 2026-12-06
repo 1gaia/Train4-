@@ -1,18 +1,139 @@
 {
   "materials": [
     {
-      "name": "Line4_asphalt",
       "base_color_linear": [
         1,
         1,
         1
       ],
-      "metallic": 0,
+      "metallic": 0.0,
       "smoothness": 0.09,
       "surface": "Opaque",
       "alpha": 1,
-      "base_color_map": "Textures/Line4_asphalt_BaseColor.png",
-      "normal_map": "Assets/BlenderUpgrade/Textures/Line4_asphalt_Normal_216cd472ed8a.png"
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_ad45d434d661351a.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_2d271fbf60063388.png",
+      "name": "Line4_asphalt"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_58ba44e16fa0e7cf.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_ea5dcd84603d827a.png",
+      "name": "Line4_ballast"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.19,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_681346a190d2bddf.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_0c544458b5315cac.png",
+      "name": "Line4_concrete"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.06,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_546ac9155cce9025.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_156aa3a5c7a88cb7.png",
+      "name": "Line4_ground"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.21,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_55fe676ef01944e4.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_684646bdab671594.png",
+      "name": "Line4_paving"
+    },
+    {
+      "base_color_linear": [
+        0.32,
+        0.34,
+        0.35
+      ],
+      "metallic": 0.78,
+      "smoothness": 0.67,
+      "surface": "Opaque",
+      "alpha": 1,
+      "name": "Line4_rail"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.26,
+      "surface": "Opaque",
+      "alpha": 1,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_a9b0c9bb594e025d.png",
+      "normal_map": "Assets/BlenderUpgrade/Art01Textures/normal_333b63af67063bba.png",
+      "name": "Line4_tile"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.27,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_8ccb6c46f34f6662.png",
+      "name": "Art01_UrbanPanel"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.27,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_76ebc24f2918c034.png",
+      "name": "Art01_UrbanStone"
+    },
+    {
+      "base_color_linear": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.27,
+      "surface": "Opaque",
+      "alpha": 1.0,
+      "base_color_map": "Assets/BlenderUpgrade/Art01Textures/color_af8908e81ed4174b.png",
+      "name": "Art01_UrbanBrick"
     }
   ]
 }

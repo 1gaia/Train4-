@@ -7,6 +7,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Art01_UrbanBrick
+    second: {fileID: 2100000, guid: 7ad1f5e75bffc784eb3acd9c039ca28c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanPanel
+    second: {fileID: 2100000, guid: c9af770570cef6244b1cd7a61b781284, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanStone
+    second: {fileID: 2100000, guid: 06b3b2d7f268f57488d9bd7c8a57eb9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Line4_asphalt
     second: {fileID: 2100000, guid: 01deff4aa5043c74b9beef83a7da1a8d, type: 2}
   - first:

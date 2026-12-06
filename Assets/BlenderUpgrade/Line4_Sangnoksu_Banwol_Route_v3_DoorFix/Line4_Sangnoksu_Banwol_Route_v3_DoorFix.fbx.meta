@@ -7,6 +7,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Art01_UrbanBrick
+    second: {fileID: 2100000, guid: 7865d2874278523448df292c0f59d0c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanPanel
+    second: {fileID: 2100000, guid: 7d7f5a5bcf4bf9d41aa0a43612cec3f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanStone
+    second: {fileID: 2100000, guid: 03c18802547d885439f41659e2620d16, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Banwol_Line4_ballast
     second: {fileID: 2100000, guid: 431a7509fdb806f4b8ca92e98c50fe5d, type: 2}
   - first:

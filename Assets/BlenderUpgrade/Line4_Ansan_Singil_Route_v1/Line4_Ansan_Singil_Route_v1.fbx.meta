@@ -62,6 +62,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Art01_UrbanBrick
+    second: {fileID: 2100000, guid: 33f05749a69044341b77cc8e2e9b67b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanPanel
+    second: {fileID: 2100000, guid: a525c2a8a1d9e564ba56b8cb96f66ad6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Art01_UrbanStone
+    second: {fileID: 2100000, guid: 9ff130e830b35414dbf9547beabb674e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Line4_Ansan_Canopy_Frame
     second: {fileID: 2100000, guid: a0cf21ace5b3fe045b0797b40f1333cc, type: 2}
   - first:

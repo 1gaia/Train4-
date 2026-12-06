@@ -1,8 +1,12 @@
 # 서울 지하철 4호선 운전 시뮬레이터
 
-Unity `6000.6.8f1`에서 확인한 프로젝트입니다. Unity Hub에서 프로젝트 폴더를 열고, Project 창에서 `Assets/Scene/Oido_Run.unity`를 더블 클릭한 뒤 **Play**를 누릅니다. Game 탭에서 **운행 시작**을 누르거나 `Enter`를 누르면 오이도역에서 시작합니다.
+Unity `6000.6.8f1`에서 확인한 프로젝트입니다. Unity Hub에서 프로젝트 폴더를 열고, Project 창에서 `Assets/Scene/Oido_Run.unity`를 더블 클릭한 뒤 **Play**를 누릅니다. Game 탭에서 행선지를 고른 뒤 **운행 시작**을 누르거나 `Enter`를 누릅니다.
 
-오이도역에서 `E`로 문을 열고 3초 뒤 `E`로 닫으면 `W`로 출발할 수 있습니다. `S`는 제동, `Space`는 비상 제동, `C`는 시점 변경, `R`은 구간 재시도입니다.
+시작 화면에서 진접행·오이도행·사당행·안산행·불암산행과 출발역을 선택합니다. 출발역에서 `E`로 문을 열고 3초 뒤 `E`로 닫으면 `W`로 출발할 수 있습니다. `S`는 제동, `Space`는 비상 제동, `C`는 시점 변경, `R`은 구간 재시도입니다. 종착역에서 승하차가 끝나면 `R`로 행선지 선택 화면을 다시 엽니다.
+
+오이도에서 시작하는 운행에는 오이도 안내가 나옵니다. 오이도 출발 후 정왕역부터, 다음 역 정차 지점까지 400m 이내로 접근하면 안내방송이 우선 재생됩니다. 안내 중에는 재생을 시작한 거리가 화면에 표시됩니다.
+
+Game 창의 **역 둘러보기** 또는 `M`으로 51개 역을 검색해 바로 볼 수 있습니다. **승강장**과 **상공** 시점을 고를 수 있고, `Esc` 또는 **돌아가기**를 누르면 같은 위치와 상태에서 운행을 이어갑니다. **이 역으로 열차 이동**을 누르면 선택한 역에 정차한 상태로 새 운행을 시작합니다. 버튼 위에 새 행선지가 표시됩니다.
 
 ## 1. 코드
 
@@ -83,6 +87,10 @@ Project 창에서 [OidoAlignment](Assets/Resources/OidoAlignment.asset)를 선�
 | [Line4_Palette.png](Assets/Blender/Line4_Palette.png) | 두 열차 모델의 Unity 재질에 쓰는 색상 텍스처 |
 | [Untitled.blend](Assets/Blender/Untitled.blend) | 선로 원본. Blender의 Scripting 작업 공간에서 `Text` 블록에 생성 코드가 있음 |
 | [RailwayModule.fbx](Assets/Blender/RailwayModule.fbx) | 원본 코드로 만든 40m 직선 복선 모듈. 3개 역 씬과 에디터의 기본 환경에 사용 |
+
+### BlenderUpgrade 오이도~범계
+
+`Oido_Run`의 `BlenderUpgrade - Oido to Beomgye`에는 원본 FBX와 양방향 주행 경로가 배치돼 있습니다. [RouteChain.json](Assets/BlenderUpgrade/RouteChain.json)은 수리산 이후 산본~금정 통합본과 금정~범계 연결본을 잇습니다. 금정역 임시 승강장 부품은 기존 씬 인스턴스에서 비활성화하고, 범계의 평촌 방향 접속점부터 매핑된 선로를 이어 사용합니다.
 
 ### 초지·고잔·중앙역 모델
 
