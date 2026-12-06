@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scene/Line4_Run.unity
     guid: 48dadef8eed928a4fb9dd040a9b17458
+  - enabled: 1
+    path: Assets/Scene/TunnelHorror.unity
+    guid: 2257bef6712e6814da1ee865dd3dfab1
   m_configObjects: {}

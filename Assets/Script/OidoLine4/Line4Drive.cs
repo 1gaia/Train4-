@@ -169,6 +169,7 @@ namespace LineFour.Oido
         internal bool ViewingStation { get; private set; }
         int viewedStation;
         bool aerialStationView;
+        bool horrorIntroduction, loadingHorror;
         Pose cameraBeforeStationView;
         string stationSearch = "";
         Vector2 stationScroll;
@@ -210,6 +211,12 @@ namespace LineFour.Oido
             if (!Opening) return;
             var service = Services[Mathf.Max(0, selectedService)];
             StartService(selectedService < 0 ? service.Start : selectedStart, service.End);
+        }
+
+        internal void BeginHorrorIntroduction()
+        {
+            horrorIntroduction = true;
+            StartService(16, 17);
         }
 
         void StartService(int start, int end)
@@ -272,7 +279,7 @@ namespace LineFour.Oido
                 if (Input.GetKeyDown(KeyCode.Escape)) CloseStationView();
                 return;
             }
-            if (Input.GetKeyDown(KeyCode.M))
+            if (!horrorIntroduction && Input.GetKeyDown(KeyCode.M))
             {
                 OpenStationView();
                 return;
@@ -546,10 +553,21 @@ namespace LineFour.Oido
             float s=Mathf.Min(Screen.width/1200f,Screen.height/680f), w=Screen.width/s, h=Screen.height/s;
             Matrix4x4 saved=GUI.matrix; GUI.matrix=Matrix4x4.Scale(new Vector3(s,s,1));
             if (ViewingStation) DrawStationView(h);
-            else if (GUI.Button(new Rect(w-185,h-135,161,30), "역 둘러보기 · M", serviceButton)) OpenStationView();
+            else if (!horrorIntroduction && GUI.Button(new Rect(w-185,h-135,161,30), "역 둘러보기 · M", serviceButton)) OpenStationView();
+            else if (Opening && !loadingHorror && GUI.Button(new Rect(w-185,h-174,161,30), "터널 생존", serviceButton))
+                OpenHorrorMode();
             else if (Opening) Title(h);
             else if (Event.current.type == EventType.Repaint) DrawDrivingHud(w, h);
             GUI.matrix=saved;
+        }
+
+        void OpenHorrorMode()
+        {
+            var load = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("TunnelHorror",
+                UnityEngine.SceneManagement.LoadSceneMode.Additive);
+            if (load == null) return;
+            loadingHorror = true;
+            load.completed += _ => { if (this) loadingHorror = false; };
         }
 
         void DrawDrivingHud(float w, float h)

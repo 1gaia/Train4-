@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f5eb569924705489228cd56484c560, type: 3}
+  m_Name: Door
+  m_EditorClassIdentifier: Assembly-CSharp::LineFour.Horror.HorrorEvent
+  label: "\uAC1D\uC2E4 \uCD9C\uC785\uBB38 \uC624\uC791\uB3D9"
+  effect: 6
+  probability: 0.48
+  startDistance: 1020
+  endDistance: 1030
+  earliestSecond: 110
+  cooldown: 45
+  intensity: 4
+  duration: 5
+  repeat: 0
+  requiresStopped: 1
+  exploringOnly: 1
+  message: "\uC815\uCC28\uD55C \uC5F4\uCC28\uC758 \uBB38\uC774 \uD63C\uC790 \uC5F4\uB838\uB2E4."

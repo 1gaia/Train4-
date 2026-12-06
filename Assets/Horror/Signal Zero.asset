@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81013cec237545844834dd87aa61ca4d, type: 3}
+  m_Name: Signal Zero
+  m_EditorClassIdentifier: Assembly-CSharp::LineFour.Horror.HorrorChapterSettings
+  sections:
+  - use: 3
+    length: 320
+    turnDegrees: 0
+    halfWidth: 7.65
+    secondTrack: 1
+  - use: 1
+    length: 280
+    turnDegrees: -39
+    halfWidth: 6.85
+    secondTrack: 1
+  - use: 7
+    length: 200
+    turnDegrees: 0
+    halfWidth: 6.25
+    secondTrack: 0
+  - use: 9
+    length: 256
+    turnDegrees: 0
+    halfWidth: 15
+    secondTrack: 0
+  - use: 10
+    length: 128
+    turnDegrees: 0
+    halfWidth: 11.25
+    secondTrack: 0
+  - use: 2
+    length: 192
+    turnDegrees: 61
+    halfWidth: 6.6
+    secondTrack: 0
+  - use: 4
+    length: 192
+    turnDegrees: 0
+    halfWidth: 5.55
+    secondTrack: 0
+  - use: 6
+    length: 192
+    turnDegrees: 13
+    halfWidth: 12.4
+    secondTrack: 1
+  - use: 11
+    length: 144
+    turnDegrees: 0
+    halfWidth: 6.25
+    secondTrack: 0
+  - use: 8
+    length: 144
+    turnDegrees: 0
+    halfWidth: 7.2
+    secondTrack: 0
+  - use: 5
+    length: 144
+    turnDegrees: 0
+    halfWidth: 8.45
+    secondTrack: 0
+  - use: 0
+    length: 192
+    turnDegrees: 0
+    halfWidth: 6.8
+    secondTrack: 0
+  - use: 12
+    length: 144
+    turnDegrees: 0
+    halfWidth: 6.8
+    secondTrack: 0
+  events:
+  - {fileID: 11400000, guid: f7a7558a80ef54144878bdeb2941fa19, type: 2}
+  - {fileID: 11400000, guid: c4c4c39271996344487b9f6eeb0391c7, type: 2}
+  - {fileID: 11400000, guid: 5f82ac445821e894ea2e5d473b25c7f5, type: 2}
+  - {fileID: 11400000, guid: f0bcea81128cba548851d6ab5ff6ea78, type: 2}
+  - {fileID: 11400000, guid: 70c16d57f4c83f9498d80fdda86077bd, type: 2}
+  - {fileID: 11400000, guid: c8a1b040b3eafb346be3c21b14bda846, type: 2}
+  - {fileID: 11400000, guid: 6181e6e761c2dae4097adcd4bc83cfa8, type: 2}
+  - {fileID: 11400000, guid: 632e3ada0491dfa4aaf928ea884c3f8c, type: 2}
+  items:
+  - {fileID: 11400000, guid: 5fdf5a54a606ba74d8bfe694bc16d8a9, type: 2}
+  - {fileID: 11400000, guid: efa5b4f2f5e0f994f88a84815299543b, type: 2}
+  - {fileID: 11400000, guid: 1dff9ea7e2dc26343a158db2dc382ef7, type: 2}
+  - {fileID: 11400000, guid: cce1b749f1ee8b6489774165c13ed7e7, type: 2}
+  - {fileID: 11400000, guid: f406fcf47a1791340a018e1ed1b1ea20, type: 2}
+  - {fileID: 11400000, guid: 7d85f284b67ec3f49bb21424831ba6e3, type: 2}
+  trainPrefab: {fileID: 9055183651052767643, guid: e9a3a6ca7b1b1cc48bc115888f5b6d85, type: 3}
+  creaturePrefab: {fileID: 4768472104064289686, guid: 6dd05789dd5ae354db3a691c8bec0608, type: 3}
+  servicePrefabricated: {fileID: 1230675376687471928, guid: cecdd2998e312c647acd45aa18ea5abc, type: 3}
+  lining: {fileID: 2100000, guid: 294df4d4c43a03144a71eb15887820fb, type: 2}
+  darkConcrete: {fileID: 2100000, guid: a1e30e6104ace2341bc44f1f3221d5a5, type: 2}
+  rail: {fileID: 2100000, guid: eafd02cde45d9ae4abdd6fb49f44b7a8, type: 2}
+  bed: {fileID: 2100000, guid: 9dc34534aa087b2478dad6996502b3e3, type: 2}
+  sleeper: {fileID: 2100000, guid: 48c7e49397b77b74f9277cacb7e393f1, type: 2}
+  cable: {fileID: 2100000, guid: 6d1c31fe30bc33b4aae8d376ce3eb6da, type: 2}
+  lightHousing: {fileID: 2100000, guid: 2bbb8080f2fd8ce4b839200f0876e03a, type: 2}
+  emergencyGlass: {fileID: 2100000, guid: 65313e43095e8874f94e9a6d0ac51133, type: 2}
+  sign: {fileID: 2100000, guid: 03276bff7da8b6f4ea2aa4066e053dae, type: 2}
+  mixer: {fileID: 24100000, guid: 78effef673096174fb7d36a97bd520ab, type: 2}
+  trainLoop: {fileID: 8300000, guid: f77cd4ff9e6e45f4fa2b3c5f67023bb6, type: 3}
+  strangeVoice: {fileID: 8300000, guid: 89ce5a494128d24448b884e6cdfccb7b, type: 3}
+  stopDistance: 1025
+  endDistance: 2495
+  obstructionMask:
+    serializedVersion: 2
+    m_Bits: 1
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 256
+  liveSave: 1

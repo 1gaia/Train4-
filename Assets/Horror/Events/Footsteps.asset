@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f5eb569924705489228cd56484c560, type: 3}
+  m_Name: Footsteps
+  m_EditorClassIdentifier: Assembly-CSharp::LineFour.Horror.HorrorEvent
+  label: "\uBE48 \uAC1D\uC2E4\uC758 \uBC1C\uC18C\uB9AC"
+  effect: 3
+  probability: 0.58
+  startDistance: 700
+  endDistance: 1040
+  earliestSecond: 73
+  cooldown: 45
+  intensity: 3
+  duration: 5
+  repeat: 1
+  requiresStopped: 0
+  exploringOnly: 0
+  message: "\uB4A4\uCABD \uAC1D\uC2E4\uC5D0\uC11C \uBC1C\uC18C\uB9AC\uAC00 \uB0AC\uB2E4."
